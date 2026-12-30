@@ -1,0 +1,17 @@
+# .NET / C#
+bin/
+obj/
+*.user
+*.suo
+*.cache
+.vs/
+
+# Engine 3D (preparo futuro)
+.godot/
+.mono/
+export_presets.cfg
+
+# Sistema operacional e temporários
+.DS_Store
+Thumbs.db
+*.log

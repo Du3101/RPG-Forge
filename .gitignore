@@ -9,7 +9,6 @@ obj/
 # Engine 3D (preparo futuro)
 .godot/
 .mono/
-export_presets.cfg
 
 # Sistema operacional e temporários
 .DS_Store
@@ -20,3 +19,4 @@ Thumbs.db
 TestResults/
 __pycache__/
 *.pyc
+dist/

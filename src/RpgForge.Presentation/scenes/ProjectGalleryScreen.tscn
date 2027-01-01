@@ -176,6 +176,12 @@ visible = false
 layout_mode = 2
 size_flags_vertical = 3
 
+[node name="SessionsTab" type="VBoxContainer" parent="OuterMargin/RootVBox/HubTabs"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
 [node name="ToastBanner" type="PanelContainer" parent="."]
 unique_name_in_owner = true
 visible = false

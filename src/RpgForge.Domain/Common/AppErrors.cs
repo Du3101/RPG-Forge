@@ -49,7 +49,39 @@ public enum ErrorCode
     ImportUnsafePathReference,
     ImportExternalResourceMissing,
     ImportModelCorrupted,
-    ImportedAssetNotFound
+    ImportedAssetNotFound,
+    SessionNotFound,
+    SessionFileCorrupted,
+    SessionNameEmpty,
+    SessionNameTooLong,
+    SessionRequiresScene,
+    TokenNotFound,
+    TokenNameEmpty,
+    TokenNameTooLong,
+    TokenTrackerLimitExceeded,
+    TokenTrackerInvalid,
+    TokenConditionLimitExceeded,
+    TokenConditionDuplicate,
+    TokenConditionEmpty,
+    TokenConditionTooLong,
+    TokenInvalidScale,
+    TokenInvalidPosition,
+    TokenNotesTooLong,
+    InitiativeEntryNotFound,
+    InitiativeNameEmpty,
+    InitiativeOrderLabelTooLong,
+    DiceExpressionEmpty,
+    DiceExpressionTooLong,
+    DiceParenthesisDepthExceeded,
+    DiceCountOutOfRange,
+    DiceFacesOutOfRange,
+    DiceTotalCountExceeded,
+    DiceSelectionInvalid,
+    DiceLabelTooLong,
+    DiceDivisionByZero,
+    DiceNumericOverflow,
+    DiceSyntaxInvalid,
+    SessionActiveSceneMissing
 }
 
 public enum WarningCode
@@ -64,7 +96,13 @@ public enum WarningCode
     MissingSceneAssetFallbackApplied,
     ShadowBudgetAutoDisabled,
     CatalogFavoritesCorrupted,
-    ImportedAssetsIndexCorrupted
+    ImportedAssetsIndexCorrupted,
+    SomeSessionsCorrupted,
+    MissingSessionBaseScene,
+    MissingSessionCharacterReference,
+    MissingSessionCreatureReference,
+    SessionTokenFloorFallbackApplied,
+    QuickSheetSharedByMultipleTokens
 }
 
 public sealed record AppError(

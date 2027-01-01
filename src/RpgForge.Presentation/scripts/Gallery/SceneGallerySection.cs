@@ -71,7 +71,7 @@ public sealed class SceneGallerySection
         _cardsGrid.Columns = width >= 1580 ? 4 : width >= 1120 ? 3 : 2;
     }
 
-    public async void RefreshAsync()
+    public async Task RefreshAsync()
     {
         if (_services?.Workspace.CurrentState.CurrentProject is null)
         {

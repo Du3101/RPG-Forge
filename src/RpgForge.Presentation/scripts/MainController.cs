@@ -2,9 +2,11 @@ using Godot;
 using RpgForge.Domain.Characters;
 using RpgForge.Domain.Common;
 using RpgForge.Domain.Scenes;
+using RpgForge.Domain.Sessions;
 using RpgForge.Presentation.Gallery;
 using RpgForge.Presentation.Home;
 using RpgForge.Presentation.SceneBuilder;
+using RpgForge.Presentation.SessionMode;
 using RpgForge.Presentation.Workspace;
 
 namespace RpgForge.Presentation;
@@ -24,6 +26,7 @@ public partial class MainController : Control
     private ProjectGalleryController _galleryScreen = null!;
     private CharacterEditorController _editorScreen = null!;
     private SceneEditorController _sceneEditorScreen = null!;
+    private SessionModeController _sessionModeScreen = null!;
     private ConfirmationDialog _unsavedDialog = null!;
     private PendingNavigation _pendingNavigation = PendingNavigation.None;
 
@@ -36,6 +39,7 @@ public partial class MainController : Control
         _galleryScreen = GetNode<ProjectGalleryController>("%ProjectGalleryScreen");
         _editorScreen = GetNode<CharacterEditorController>("%CharacterEditorScreen");
         _sceneEditorScreen = GetNode<SceneEditorController>("%SceneEditorScreen");
+        _sessionModeScreen = GetNode<SessionModeController>("%SessionModeScreen");
         _unsavedDialog = GetNode<ConfirmationDialog>("%UnsavedChangesDialog");
 
         _unsavedDialog.Title = Tr("workspace.unsaved_title");
@@ -52,13 +56,28 @@ public partial class MainController : Control
         _galleryScreen.RequestBackHome += () => RequestNavigation(PendingNavigation.BackHome);
         _galleryScreen.CharacterOpenRequested += ShowEditor;
         _galleryScreen.SceneOpenRequested += ShowSceneEditor;
+        _galleryScreen.SessionOpenRequested += ShowSessionMode;
         _editorScreen.RequestBackGallery += () => RequestNavigation(PendingNavigation.BackGallery);
         _sceneEditorScreen.RequestBackGallery += () => RequestNavigation(PendingNavigation.BackGallery);
+        _sessionModeScreen.RequestBackGallery += () => RequestNavigation(PendingNavigation.BackGallery);
+        _sessionModeScreen.RequestGoToScenes += () =>
+        {
+            if (_sessionModeScreen.HasUnsavedChanges)
+            {
+                RequestNavigation(PendingNavigation.BackGallery);
+                return;
+            }
+
+            _services.SessionMode.CloseSession();
+            ShowGallery();
+            _galleryScreen.SelectScenesTab();
+        };
 
         _homeScreen.Initialize(_services);
         _galleryScreen.Initialize(_services);
         _editorScreen.Initialize(_services);
         _sceneEditorScreen.Initialize(_services);
+        _sessionModeScreen.Initialize(_services);
 
         ShowHome();
     }
@@ -105,6 +124,17 @@ public partial class MainController : Control
                 return;
             }
         }
+        else if (_sessionModeScreen.Visible)
+        {
+            _sessionModeScreen.FlushPendingTextEdits();
+            if (_sessionModeScreen.HasUnsavedChanges)
+            {
+                _pendingNavigation = target;
+                _unsavedDialog.DialogText = Tr("session.unsaved_message");
+                _unsavedDialog.PopupCentered();
+                return;
+            }
+        }
 
         ExecuteNavigation(target);
     }
@@ -119,6 +149,10 @@ public partial class MainController : Control
         else if (_sceneEditorScreen.Visible)
         {
             saved = await _sceneEditorScreen.TrySaveAsync();
+        }
+        else if (_sessionModeScreen.Visible)
+        {
+            saved = await _sessionModeScreen.TrySaveAsync();
         }
 
         if (!saved)
@@ -145,6 +179,10 @@ public partial class MainController : Control
             {
                 _services.SceneEditor.DiscardUnsavedChanges();
             }
+            else if (_sessionModeScreen.Visible)
+            {
+                _services.SessionMode.DiscardUnsavedChanges();
+            }
 
             _unsavedDialog.Hide();
             var next = _pendingNavigation;
@@ -160,11 +198,13 @@ public partial class MainController : Control
             case PendingNavigation.BackGallery:
                 if (_editorScreen.Visible) _services.Editor.CloseEditor();
                 if (_sceneEditorScreen.Visible) _services.SceneEditor.CloseEditor();
+                if (_sessionModeScreen.Visible) _services.SessionMode.CloseSession();
                 ShowGallery();
                 break;
             case PendingNavigation.BackHome:
                 if (_editorScreen.Visible) _services.Editor.CloseEditor();
                 if (_sceneEditorScreen.Visible) _services.SceneEditor.CloseEditor();
+                if (_sessionModeScreen.Visible) _services.SessionMode.CloseSession();
                 _services.Workspace.CloseProject();
                 ShowHome();
                 break;
@@ -178,6 +218,7 @@ public partial class MainController : Control
     {
         _editorScreen.Visible = false;
         _sceneEditorScreen.Visible = false;
+        _sessionModeScreen.Visible = false;
         _galleryScreen.Visible = false;
         _homeScreen.Visible = true;
         _homeScreen.RefreshRecents();
@@ -188,6 +229,7 @@ public partial class MainController : Control
         _homeScreen.Visible = false;
         _editorScreen.Visible = false;
         _sceneEditorScreen.Visible = false;
+        _sessionModeScreen.Visible = false;
         _galleryScreen.Visible = true;
         _galleryScreen.RefreshGallery();
     }
@@ -197,6 +239,7 @@ public partial class MainController : Control
         _homeScreen.Visible = false;
         _galleryScreen.Visible = false;
         _sceneEditorScreen.Visible = false;
+        _sessionModeScreen.Visible = false;
         _editorScreen.Visible = true;
         _editorScreen.OpenEditor(character, initialWarnings);
     }
@@ -206,7 +249,18 @@ public partial class MainController : Control
         _homeScreen.Visible = false;
         _galleryScreen.Visible = false;
         _editorScreen.Visible = false;
+        _sessionModeScreen.Visible = false;
         _sceneEditorScreen.Visible = true;
         _sceneEditorScreen.OpenEditor(scene);
+    }
+
+    private void ShowSessionMode(SessionDocument session)
+    {
+        _homeScreen.Visible = false;
+        _galleryScreen.Visible = false;
+        _editorScreen.Visible = false;
+        _sceneEditorScreen.Visible = false;
+        _sessionModeScreen.Visible = true;
+        _sessionModeScreen.OpenSession(session);
     }
 }

@@ -58,6 +58,26 @@ public sealed class SceneAssetLoader
             return cached;
         }
 
+        var def = _catalog.FindById(assetId);
+        var packRoot = _catalog.ResolvePackRoot(assetId);
+        if (def is not null &&
+            !string.IsNullOrWhiteSpace(packRoot) &&
+            !string.IsNullOrWhiteSpace(def.ThumbnailRelativePath))
+        {
+            var packFolder = Path.GetFileName(packRoot.TrimEnd('/', '\\'));
+            var normalizedRel = def.ThumbnailRelativePath.Replace('\\', '/').TrimStart('/');
+            var priorityResPath = $"res://assets/packs/{packFolder}/{normalizedRel}";
+            if (ResourceLoader.Exists(priorityResPath))
+            {
+                var resTex = ResourceLoader.Load<Texture2D>(priorityResPath);
+                if (resTex is not null)
+                {
+                    _thumbnailCache[assetId] = resTex;
+                    return resTex;
+                }
+            }
+        }
+
         var diskPath = _catalog.ResolveThumbnailPath(assetId);
         if (string.IsNullOrWhiteSpace(diskPath) || !File.Exists(diskPath))
         {
@@ -83,6 +103,24 @@ public sealed class SceneAssetLoader
             _thumbnailCache[assetId] = null;
             return null;
         }
+    }
+
+    public bool IsRoofObject(SceneObject obj)
+    {
+        if (obj.AssetSource == SceneAssetSource.InternalCatalog)
+        {
+            var def = _catalog.FindById(obj.AssetId);
+            return def is not null &&
+                   SceneSlotNames.TryParse(def.Slot, out var slot) &&
+                   slot == SceneStructuralSlot.Roof;
+        }
+
+        if (Guid.TryParse(obj.AssetId, out var impId))
+        {
+            return _importService?.CurrentItems.FirstOrDefault(i => i.Id == impId)?.Slot == SceneStructuralSlot.Roof;
+        }
+
+        return false;
     }
 
     public (Node3D Instance, bool IsMissing, AssetDefinition? Definition) InstantiateSceneObject(SceneObject obj)
@@ -187,6 +225,74 @@ public sealed class SceneAssetLoader
         return node;
     }
 
+    public (Node3D Instance, bool IsMissing) InstantiateCreatureToken(
+        Guid tokenId,
+        string assetId,
+        bool isProjectImport,
+        Color? tintColor)
+    {
+        Node3D? node = null;
+        if (isProjectImport)
+        {
+            var (inst, found) = InstantiateImportedModel(assetId);
+            if (found && inst is not null)
+            {
+                node = inst;
+            }
+        }
+        else
+        {
+            var packed = LoadInternalPackedScene(assetId);
+            if (packed?.Instantiate() is Node3D inst)
+            {
+                node = inst;
+                var fallbackTint = tintColor ?? new Color(0.75f, 0.75f, 0.78f);
+                PsxVisualHelper.ApplyPsxShaderRecursive(node, _psxSurfaceShader, fallbackTint);
+            }
+        }
+
+        if (node is null)
+        {
+            return (CreateMissingAssetMarker(tokenId), true);
+        }
+
+        if (tintColor.HasValue)
+        {
+            ApplyTintOverrideRecursive(node, tintColor.Value);
+        }
+
+        return (node, false);
+    }
+
+    private static void ApplyTintOverrideRecursive(Node node, Color tint)
+    {
+        if (node is MeshInstance3D meshInst && meshInst.Mesh is not null)
+        {
+            var count = meshInst.Mesh.GetSurfaceCount();
+            for (var s = 0; s < count; s++)
+            {
+                var mat = meshInst.GetActiveMaterial(s);
+                if (mat is ShaderMaterial sm)
+                {
+                    var cloned = (ShaderMaterial)sm.Duplicate();
+                    cloned.SetShaderParameter("albedo_color", new Color(tint.R, tint.G, tint.B, 1.0f));
+                    meshInst.SetSurfaceOverrideMaterial(s, cloned);
+                }
+                else if (mat is StandardMaterial3D std)
+                {
+                    var cloned = (StandardMaterial3D)std.Duplicate();
+                    cloned.AlbedoColor = new Color(tint.R, tint.G, tint.B, 1.0f);
+                    meshInst.SetSurfaceOverrideMaterial(s, cloned);
+                }
+            }
+        }
+
+        foreach (var child in node.GetChildren())
+        {
+            ApplyTintOverrideRecursive(child, tint);
+        }
+    }
+
     public static void ApplyDoorPreviewRotation(Node root, bool isOpen)
     {
         var pivot = FindNodeByNameContains(root, "DoorPivot");
@@ -239,18 +345,28 @@ public sealed class SceneAssetLoader
             return null;
         }
 
-        var fullDisk = Path.Combine(packRoot, def.ModelRelativePath.Replace('/', Path.DirectorySeparatorChar));
-        if (!File.Exists(fullDisk))
+        var packFolder = Path.GetFileName(packRoot.TrimEnd('/', '\\'));
+        var normalizedRel = def.ModelRelativePath.Replace('\\', '/').TrimStart('/');
+        var priorityResPath = $"res://assets/packs/{packFolder}/{normalizedRel}";
+        PackedScene? packed = null;
+
+        // Prioritize res:// inside exported .pck builds before probing disk paths.
+        if (ResourceLoader.Exists(priorityResPath))
         {
-            _internalCache[assetId] = null;
-            return null;
+            packed = ResourceLoader.Load<PackedScene>(priorityResPath);
         }
 
-        var resPath = ProjectSettings.LocalizePath(fullDisk);
-        PackedScene? packed = null;
-        if (resPath.StartsWith("res://", StringComparison.OrdinalIgnoreCase) && ResourceLoader.Exists(resPath))
+        if (packed is null)
         {
-            packed = ResourceLoader.Load<PackedScene>(resPath);
+            var fullDisk = Path.Combine(packRoot, normalizedRel.Replace('/', Path.DirectorySeparatorChar));
+            if (File.Exists(fullDisk))
+            {
+                var resPath = ProjectSettings.LocalizePath(fullDisk);
+                if (resPath.StartsWith("res://", StringComparison.OrdinalIgnoreCase) && ResourceLoader.Exists(resPath))
+                {
+                    packed = ResourceLoader.Load<PackedScene>(resPath);
+                }
+            }
         }
 
         _internalCache[assetId] = packed;

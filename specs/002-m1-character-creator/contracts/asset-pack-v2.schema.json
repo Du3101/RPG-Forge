@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rpgforge.local/schemas/asset-pack.v2.schema.json",
+  "title": "RPG Forge Asset Pack Manifest (v2 - Character Creator M1)",
+  "description": "Contrato estendido de pack.json suportando cabeças, camadas faciais 64x64, 4 segmentos deformáveis, 5 slots de acessórios com hidesHair e presets de aparência.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "packId",
+    "packVersion",
+    "displayNameKey",
+    "license",
+    "assets"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "packId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$" },
+    "packVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "displayNameKey": { "type": "string", "minLength": 1 },
+    "license": { "type": "string", "minLength": 1 },
+    "rigContractVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/assetDefinition" }
+    },
+    "presets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/appearancePreset" }
+    }
+  },
+  "$defs": {
+    "assetCategory": {
+      "type": "string",
+      "enum": [
+        "CharacterSilhouette",
+        "CharacterHead",
+        "FaceLayer",
+        "CharacterSegment",
+        "CharacterAccessory",
+        "SceneStructure",
+        "SceneProp",
+        "Creature"
+      ]
+    },
+    "relativeModelPath": {
+      "type": "string",
+      "pattern": "^(?!/)(?!\\\\)(?![A-Za-z]:)(?!.*\\.\\.)[A-Za-z0-9_./-]+\\.(glb|gltf)$"
+    },
+    "relativeTexturePath": {
+      "type": "string",
+      "pattern": "^(?!/)(?!\\\\)(?![A-Za-z]:)(?!.*\\.\\.)[A-Za-z0-9_./-]+\\.png$"
+    },
+    "assetDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "displayNameKey",
+        "category",
+        "settingTags",
+        "license",
+        "author"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,99}$" },
+        "displayNameKey": { "type": "string", "minLength": 1 },
+        "category": { "$ref": "#/$defs/assetCategory" },
+        "settingTags": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z0-9_-]+$" }
+        },
+        "slot": {
+          "type": "string",
+          "enum": [
+            "upper",
+            "lower",
+            "hands",
+            "feet",
+            "hair",
+            "headwear",
+            "facewear",
+            "back",
+            "right_hand",
+            "eyes",
+            "eyebrows",
+            "mouth",
+            "detail"
+          ]
+        },
+        "compatibleSilhouettes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "enum": ["body_a", "body_b"] }
+        },
+        "attachBone": {
+          "type": "string",
+          "enum": ["Head", "Chest", "Hand.R"]
+        },
+        "hidesHair": {
+          "type": "boolean",
+          "default": false
+        },
+        "modelRelativePath": { "$ref": "#/$defs/relativeModelPath" },
+        "modelPathsBySilhouette": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "body_a": { "$ref": "#/$defs/relativeModelPath" },
+            "body_b": { "$ref": "#/$defs/relativeModelPath" }
+          }
+        },
+        "textureRelativePath": { "$ref": "#/$defs/relativeTexturePath" },
+        "license": { "type": "string", "minLength": 1 },
+        "author": { "type": "string", "minLength": 1 },
+        "sourceNotes": { "type": "string" }
+      },
+      "anyOf": [
+        { "required": ["modelRelativePath"] },
+        { "required": ["modelPathsBySilhouette"] },
+        { "required": ["textureRelativePath"] }
+      ]
+    },
+    "appearancePreset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "displayNameKey", "settingTags", "templateAppearance"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,99}$" },
+        "displayNameKey": { "type": "string", "minLength": 1 },
+        "settingTags": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z0-9_-]+$" }
+        },
+        "templateAppearance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "silhouetteId",
+            "heightScale",
+            "face",
+            "upperPartId",
+            "lowerPartId",
+            "handsPartId",
+            "feetPartId",
+            "activeAccessoryIds",
+            "colors"
+          ],
+          "properties": {
+            "silhouetteId": { "type": "string", "enum": ["body_a", "body_b"] },
+            "heightScale": { "type": "number", "minimum": 0.85, "maximum": 1.15 },
+            "face": { "$ref": "character-document.schema.json#/$defs/faceConfig" },
+            "upperPartId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,99}$" },
+            "lowerPartId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,99}$" },
+            "handsPartId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,99}$" },
+            "feetPartId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,99}$" },
+            "activeAccessoryIds": {
+              "type": "array",
+              "maxItems": 5,
+              "uniqueItems": true,
+              "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,99}$" }
+            },
+            "colors": { "$ref": "character-document.schema.json#/$defs/colorPalette" }
+          }
+        }
+      }
+    }
+  }
+}

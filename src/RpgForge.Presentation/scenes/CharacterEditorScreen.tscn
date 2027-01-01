@@ -1,0 +1,224 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/Workspace/CharacterEditorController.cs" id="1_ed"]
+[ext_resource type="PackedScene" path="res://scenes/Viewport3DScene.tscn" id="2_vp3d"]
+[ext_resource type="Shader" path="res://shaders/psx_post.gdshader" id="3_post"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_post"]
+shader = ExtResource("3_post")
+shader_parameter/dither_strength = 0.0
+shader_parameter/color_levels = 0.0
+shader_parameter/pixel_scale = 1.0
+
+[node name="CharacterEditorScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ed")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.07, 0.08, 0.1, 1)
+
+[node name="MainVBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="TopBar" type="PanelContainer" parent="MainVBox"]
+layout_mode = 2
+
+[node name="TopRow" type="HBoxContainer" parent="MainVBox/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BackGalleryButton" type="Button" parent="MainVBox/TopBar/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TitleBox" type="VBoxContainer" parent="MainVBox/TopBar/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CharacterTitleLabel" type="Label" parent="MainVBox/TopBar/TopRow/TitleBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+
+[node name="EditorSubtitleLabel" type="Label" parent="MainVBox/TopBar/TopRow/TitleBox"]
+unique_name_in_owner = true
+modulate = Color(0.64, 0.7, 0.8, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+
+[node name="UndoButton" type="Button" parent="MainVBox/TopBar/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="RedoButton" type="Button" parent="MainVBox/TopBar/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ExportButton" type="Button" parent="MainVBox/TopBar/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="StatusBadgeLabel" type="Label" parent="MainVBox/TopBar/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="SaveButton" type="Button" parent="MainVBox/TopBar/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="WarningBanner" type="PanelContainer" parent="MainVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="WarningRow" type="HBoxContainer" parent="MainVBox/WarningBanner"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="WarningLabel" type="Label" parent="MainVBox/WarningBanner/WarningRow"]
+unique_name_in_owner = true
+modulate = Color(1, 0.86, 0.52, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="DismissWarningButton" type="Button" parent="MainVBox/WarningBanner/WarningRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BodySplit" type="HBoxContainer" parent="MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="LeftPanel" type="PanelContainer" parent="MainVBox/BodySplit"]
+custom_minimum_size = Vector2(390, 0)
+layout_mode = 2
+
+[node name="EditorTabs" type="TabContainer" parent="MainVBox/BodySplit/LeftPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="AppearanceTab" type="ScrollContainer" parent="MainVBox/BodySplit/LeftPanel/EditorTabs"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="AppearanceContent" type="VBoxContainer" parent="MainVBox/BodySplit/LeftPanel/EditorTabs/AppearanceTab"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="ColorsTab" type="ScrollContainer" parent="MainVBox/BodySplit/LeftPanel/EditorTabs"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="ColorsContent" type="VBoxContainer" parent="MainVBox/BodySplit/LeftPanel/EditorTabs/ColorsTab"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="PosesTab" type="ScrollContainer" parent="MainVBox/BodySplit/LeftPanel/EditorTabs"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="PosesContent" type="VBoxContainer" parent="MainVBox/BodySplit/LeftPanel/EditorTabs/PosesTab"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="SheetTab" type="ScrollContainer" parent="MainVBox/BodySplit/LeftPanel/EditorTabs"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="SheetContent" type="VBoxContainer" parent="MainVBox/BodySplit/LeftPanel/EditorTabs/SheetTab"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="ViewportHost" type="Control" parent="MainVBox/BodySplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ViewportContainer" type="SubViewportContainer" parent="MainVBox/BodySplit/ViewportHost"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="MainVBox/BodySplit/ViewportHost/ViewportContainer"]
+handle_input_locally = false
+size = Vector2i(890, 650)
+render_target_update_mode = 4
+
+[node name="Viewport3DScene" parent="MainVBox/BodySplit/ViewportHost/ViewportContainer/SubViewport" instance=ExtResource("2_vp3d")]
+unique_name_in_owner = true
+
+[node name="PostOverlay" type="ColorRect" parent="MainVBox/BodySplit/ViewportHost"]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_post")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ToastBanner" type="PanelContainer" parent="MainVBox/BodySplit/ViewportHost"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -320.0
+offset_top = 14.0
+offset_right = -14.0
+offset_bottom = 58.0
+grow_horizontal = 0
+
+[node name="ToastLabel" type="Label" parent="MainVBox/BodySplit/ViewportHost/ToastBanner"]
+unique_name_in_owner = true
+modulate = Color(0.6, 0.92, 0.7, 1)
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ErrorDialog" type="AcceptDialog" parent="."]
+unique_name_in_owner = true
+size = Vector2i(460, 150)

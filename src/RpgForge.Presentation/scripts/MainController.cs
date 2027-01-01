@@ -1,4 +1,7 @@
 using Godot;
+using RpgForge.Domain.Characters;
+using RpgForge.Domain.Common;
+using RpgForge.Presentation.Gallery;
 using RpgForge.Presentation.Home;
 using RpgForge.Presentation.Workspace;
 
@@ -9,13 +12,15 @@ public partial class MainController : Control
     private enum PendingNavigation
     {
         None,
+        BackGallery,
         BackHome,
         QuitApp
     }
 
     private AppServices _services = null!;
     private HomeScreenController _homeScreen = null!;
-    private WorkspaceController _workspaceScreen = null!;
+    private ProjectGalleryController _galleryScreen = null!;
+    private CharacterEditorController _editorScreen = null!;
     private ConfirmationDialog _unsavedDialog = null!;
     private PendingNavigation _pendingNavigation = PendingNavigation.None;
 
@@ -25,11 +30,12 @@ public partial class MainController : Control
         _services = AppBootstrap.Initialize();
 
         _homeScreen = GetNode<HomeScreenController>("%HomeScreen");
-        _workspaceScreen = GetNode<WorkspaceController>("%WorkspaceScreen");
+        _galleryScreen = GetNode<ProjectGalleryController>("%ProjectGalleryScreen");
+        _editorScreen = GetNode<CharacterEditorController>("%CharacterEditorScreen");
         _unsavedDialog = GetNode<ConfirmationDialog>("%UnsavedChangesDialog");
 
         _unsavedDialog.Title = Tr("workspace.unsaved_title");
-        _unsavedDialog.DialogText = Tr("workspace.unsaved_message");
+        _unsavedDialog.DialogText = Tr("editor.unsaved_message");
         _unsavedDialog.OkButtonText = Tr("workspace.unsaved_save");
         _unsavedDialog.CancelButtonText = Tr("workspace.unsaved_cancel");
         _unsavedDialog.AddButton(Tr("workspace.unsaved_discard"), right: false, action: "discard");
@@ -38,11 +44,14 @@ public partial class MainController : Control
         _unsavedDialog.CustomAction += OnUnsavedCustomAction;
         _unsavedDialog.Canceled += () => _pendingNavigation = PendingNavigation.None;
 
-        _homeScreen.ProjectOpened += ShowWorkspace;
-        _workspaceScreen.RequestBackHome += () => RequestNavigation(PendingNavigation.BackHome);
+        _homeScreen.ProjectOpened += ShowGallery;
+        _galleryScreen.RequestBackHome += () => RequestNavigation(PendingNavigation.BackHome);
+        _galleryScreen.CharacterOpenRequested += ShowEditor;
+        _editorScreen.RequestBackGallery += () => RequestNavigation(PendingNavigation.BackGallery);
 
         _homeScreen.Initialize(_services);
-        _workspaceScreen.Initialize(_services);
+        _galleryScreen.Initialize(_services);
+        _editorScreen.Initialize(_services);
 
         ShowHome();
     }
@@ -67,11 +76,15 @@ public partial class MainController : Control
 
     private void RequestNavigation(PendingNavigation target)
     {
-        if (_workspaceScreen.Visible && _services.Workspace.CurrentState.IsDirty)
+        if (_editorScreen.Visible)
         {
-            _pendingNavigation = target;
-            _unsavedDialog.PopupCentered();
-            return;
+            _editorScreen.FlushPendingTextEdits();
+            if (_editorScreen.HasUnsavedChanges)
+            {
+                _pendingNavigation = target;
+                _unsavedDialog.PopupCentered();
+                return;
+            }
         }
 
         ExecuteNavigation(target);
@@ -79,10 +92,10 @@ public partial class MainController : Control
 
     private async void OnUnsavedSaveConfirmed()
     {
-        var saved = await _workspaceScreen.TrySaveAsync();
+        var saved = await _editorScreen.TrySaveAsync();
         if (!saved)
         {
-            // Keep workspace open with unsaved edits preserved on save error.
+            // Keep editor open with unsaved edits preserved on validation/save error.
             _pendingNavigation = PendingNavigation.None;
             return;
         }
@@ -96,7 +109,7 @@ public partial class MainController : Control
     {
         if (action == "discard")
         {
-            _services.Workspace.DiscardUnsavedChanges();
+            _services.Editor.DiscardUnsavedChanges();
             _unsavedDialog.Hide();
             var next = _pendingNavigation;
             _pendingNavigation = PendingNavigation.None;
@@ -108,7 +121,12 @@ public partial class MainController : Control
     {
         switch (target)
         {
+            case PendingNavigation.BackGallery:
+                _services.Editor.CloseEditor();
+                ShowGallery();
+                break;
             case PendingNavigation.BackHome:
+                _services.Editor.CloseEditor();
                 _services.Workspace.CloseProject();
                 ShowHome();
                 break;
@@ -120,15 +138,25 @@ public partial class MainController : Control
 
     private void ShowHome()
     {
-        _workspaceScreen.Visible = false;
+        _editorScreen.Visible = false;
+        _galleryScreen.Visible = false;
         _homeScreen.Visible = true;
         _homeScreen.RefreshRecents();
     }
 
-    private void ShowWorkspace()
+    private void ShowGallery()
     {
         _homeScreen.Visible = false;
-        _workspaceScreen.Visible = true;
-        _workspaceScreen.RefreshFromCurrentState();
+        _editorScreen.Visible = false;
+        _galleryScreen.Visible = true;
+        _galleryScreen.RefreshGallery();
+    }
+
+    private void ShowEditor(CharacterDocument character, IReadOnlyList<AppWarning> initialWarnings)
+    {
+        _homeScreen.Visible = false;
+        _galleryScreen.Visible = false;
+        _editorScreen.Visible = true;
+        _editorScreen.OpenEditor(character, initialWarnings);
     }
 }

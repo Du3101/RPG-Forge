@@ -23,7 +23,8 @@ void vertex() {
 
 void fragment() {
 	vec4 tex = texture(albedo_texture, UV);
-	ALBEDO = tex.rgb * albedo_color.rgb;
+	// Alpha channel is a tint mask (1.0 = tint by albedo_color, 0.0 = keep original fixed detail).
+	ALBEDO = mix(tex.rgb, tex.rgb * albedo_color.rgb, tex.a);
 	ROUGHNESS = roughness_value;
 	SPECULAR = specular_value;
 }

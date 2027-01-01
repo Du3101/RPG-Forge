@@ -1,4 +1,12 @@
+using RpgForge.Domain.Characters;
+
 namespace RpgForge.Domain.Assets;
+
+public sealed record AppearancePresetDefinition(
+    string Id,
+    string DisplayNameKey,
+    IReadOnlyList<string> SettingTags,
+    CharacterAppearance TemplateAppearance);
 
 public sealed record AssetPackManifest(
     int SchemaVersion,
@@ -7,9 +15,13 @@ public sealed record AssetPackManifest(
     string DisplayNameKey,
     string License,
     string? RigContractVersion,
-    IReadOnlyList<AssetDefinition> Assets)
+    IReadOnlyList<AssetDefinition> Assets,
+    IReadOnlyList<AppearancePresetDefinition>? Presets = null)
 {
     public const int CurrentSchemaVersion = 1;
+
+    public IReadOnlyList<AppearancePresetDefinition> ResolvedPresets =>
+        Presets ?? Array.Empty<AppearancePresetDefinition>();
 }
 
 public sealed record AssetDefinition(
@@ -24,7 +36,9 @@ public sealed record AssetDefinition(
     IReadOnlyDictionary<string, string>? ModelPathsBySilhouette,
     string License,
     string Author,
-    string? SourceNotes = null)
+    string? SourceNotes = null,
+    bool HidesHair = false,
+    string? TextureRelativePath = null)
 {
     public bool IsCompatibleWith(string silhouetteId) =>
         CompatibleSilhouettes.Any(s => string.Equals(s, silhouetteId, StringComparison.Ordinal));

@@ -24,17 +24,26 @@ public sealed class JsonAssetCatalog : IAssetCatalog
     };
 
     private readonly Dictionary<string, AssetDefinition> _byId;
+    private readonly Dictionary<string, string> _packRootByAssetId;
     private readonly List<AssetDefinition> _assets;
+    private readonly List<AppearancePresetDefinition> _presets;
 
-    public AssetPackManifest Manifest { get; }
+    public IReadOnlyList<AssetPackManifest> Manifests { get; }
+    public AssetPackManifest Manifest => Manifests[0];
     public string PackRootDirectory { get; }
 
-    private JsonAssetCatalog(AssetPackManifest manifest, string packRootDirectory)
+    private JsonAssetCatalog(
+        IReadOnlyList<AssetPackManifest> manifests,
+        IReadOnlyList<(AssetDefinition Asset, string PackRoot)> entries,
+        IReadOnlyList<AppearancePresetDefinition> presets,
+        string primaryPackRoot)
     {
-        Manifest = manifest;
-        PackRootDirectory = Path.GetFullPath(packRootDirectory);
-        _assets = manifest.Assets.ToList();
+        Manifests = manifests;
+        PackRootDirectory = Path.GetFullPath(primaryPackRoot);
+        _assets = entries.Select(e => e.Asset).ToList();
         _byId = _assets.ToDictionary(a => a.Id, StringComparer.Ordinal);
+        _packRootByAssetId = entries.ToDictionary(e => e.Asset.Id, e => Path.GetFullPath(e.PackRoot), StringComparer.Ordinal);
+        _presets = presets.ToList();
     }
 
     public static Result<JsonAssetCatalog> LoadFromFile(string manifestPath)
@@ -54,6 +63,67 @@ public sealed class JsonAssetCatalog : IAssetCatalog
         {
             return Result<JsonAssetCatalog>.Failure(ErrorCode.CatalogLoadFailed, "manifest_read_error");
         }
+    }
+
+    public static Result<JsonAssetCatalog> LoadFromPacksDirectory(string packsRootDirectory)
+    {
+        if (string.IsNullOrWhiteSpace(packsRootDirectory) || !Directory.Exists(packsRootDirectory))
+        {
+            return Result<JsonAssetCatalog>.Failure(ErrorCode.CatalogLoadFailed, "packs_dir_missing");
+        }
+
+        var manifestPaths = Directory.GetDirectories(packsRootDirectory)
+            .OrderBy(Path.GetFileName, StringComparer.OrdinalIgnoreCase)
+            .Select(dir => Path.Combine(dir, "pack.json"))
+            .Where(File.Exists)
+            .ToArray();
+
+        if (manifestPaths.Length == 0)
+        {
+            return Result<JsonAssetCatalog>.Failure(ErrorCode.CatalogLoadFailed, "manifest_missing");
+        }
+
+        var manifests = new List<AssetPackManifest>();
+        var entries = new List<(AssetDefinition Asset, string PackRoot)>();
+        var presets = new List<AppearancePresetDefinition>();
+        var seenAssetIds = new HashSet<string>(StringComparer.Ordinal);
+        var seenPresetIds = new HashSet<string>(StringComparer.Ordinal);
+        string? primaryRoot = null;
+
+        foreach (var path in manifestPaths)
+        {
+            var loaded = LoadFromFile(path);
+            if (!loaded.IsSuccess)
+            {
+                return loaded;
+            }
+
+            var pack = loaded.Value!;
+            primaryRoot ??= pack.PackRootDirectory;
+            manifests.Add(pack.Manifest);
+
+            foreach (var asset in pack._assets)
+            {
+                if (!seenAssetIds.Add(asset.Id))
+                {
+                    return Result<JsonAssetCatalog>.Failure(ErrorCode.CatalogLoadFailed, "duplicate_asset_id");
+                }
+
+                entries.Add((asset, pack.PackRootDirectory));
+            }
+
+            foreach (var preset in pack._presets)
+            {
+                if (!seenPresetIds.Add(preset.Id))
+                {
+                    return Result<JsonAssetCatalog>.Failure(ErrorCode.CatalogLoadFailed, "duplicate_preset_id");
+                }
+
+                presets.Add(preset);
+            }
+        }
+
+        return Result<JsonAssetCatalog>.Success(new JsonAssetCatalog(manifests, entries, presets, primaryRoot!));
     }
 
     public static Result<JsonAssetCatalog> LoadFromJson(string json, string packRootDirectory)
@@ -93,6 +163,7 @@ public sealed class JsonAssetCatalog : IAssetCatalog
         }
 
         var definitions = new List<AssetDefinition>(raw.assets.Count);
+        var entries = new List<(AssetDefinition Asset, string PackRoot)>(raw.assets.Count);
         var seenIds = new HashSet<string>(StringComparer.Ordinal);
 
         foreach (var item in raw.assets)
@@ -109,6 +180,28 @@ public sealed class JsonAssetCatalog : IAssetCatalog
             }
 
             definitions.Add(validated.Value);
+            entries.Add((validated.Value, packRootDirectory));
+        }
+
+        var presets = new List<AppearancePresetDefinition>();
+        var seenPresetIds = new HashSet<string>(StringComparer.Ordinal);
+        if (raw.presets is not null)
+        {
+            foreach (var rawPreset in raw.presets)
+            {
+                var validatedPreset = ValidatePreset(rawPreset);
+                if (!validatedPreset.IsSuccess)
+                {
+                    return Result<JsonAssetCatalog>.Failure(validatedPreset.Error!);
+                }
+
+                if (!seenPresetIds.Add(validatedPreset.Value!.Id))
+                {
+                    return Result<JsonAssetCatalog>.Failure(ErrorCode.CatalogLoadFailed, "duplicate_preset_id");
+                }
+
+                presets.Add(validatedPreset.Value);
+            }
         }
 
         var manifest = new AssetPackManifest(
@@ -118,13 +211,27 @@ public sealed class JsonAssetCatalog : IAssetCatalog
             raw.displayNameKey,
             raw.license,
             raw.rigContractVersion,
-            definitions);
+            definitions,
+            presets);
 
-        return Result<JsonAssetCatalog>.Success(new JsonAssetCatalog(manifest, packRootDirectory));
+        return Result<JsonAssetCatalog>.Success(new JsonAssetCatalog([manifest], entries, presets, packRootDirectory));
     }
 
     public IReadOnlyList<AssetDefinition> GetSilhouettes() =>
         _assets.Where(a => a.Category == AssetCategory.CharacterSilhouette).ToArray();
+
+    public IReadOnlyList<AssetDefinition> GetHeads(string silhouetteId) =>
+        _assets
+            .Where(a => a.Category == AssetCategory.CharacterHead && a.IsCompatibleWith(silhouetteId))
+            .ToArray();
+
+    public IReadOnlyList<AssetDefinition> GetFaceLayers(FaceLayerCategory category)
+    {
+        var wireSlot = category.ToWireValue();
+        return _assets
+            .Where(a => a.Category == AssetCategory.FaceLayer && string.Equals(a.Slot, wireSlot, StringComparison.Ordinal))
+            .ToArray();
+    }
 
     public IReadOnlyList<AssetDefinition> GetSegments(ModularSlot slot, string silhouetteId)
     {
@@ -137,12 +244,73 @@ public sealed class JsonAssetCatalog : IAssetCatalog
             .ToArray();
     }
 
-    public IReadOnlyList<AssetDefinition> GetAccessories(string silhouetteId) =>
-        _assets
+    public IReadOnlyList<AssetDefinition> GetAccessories(string silhouetteId, AccessorySlot? slot = null)
+    {
+        var wireSlot = slot?.ToWireValue();
+        return _assets
             .Where(a =>
                 a.Category == AssetCategory.CharacterAccessory &&
-                a.IsCompatibleWith(silhouetteId))
+                a.IsCompatibleWith(silhouetteId) &&
+                (wireSlot is null || string.Equals(a.Slot, wireSlot, StringComparison.Ordinal)))
             .ToArray();
+    }
+
+    public IReadOnlyList<AppearancePresetDefinition> GetPresets() => _presets;
+
+    public IReadOnlyList<AssetDefinition> SearchAssets(
+        AssetCategory? category = null,
+        string? slot = null,
+        string? silhouetteId = null,
+        IReadOnlyCollection<string>? settingTags = null,
+        string? query = null,
+        Func<string, string>? labelResolver = null)
+    {
+        IEnumerable<AssetDefinition> results = _assets;
+
+        if (category is not null)
+        {
+            results = results.Where(a => a.Category == category.Value);
+        }
+
+        if (!string.IsNullOrWhiteSpace(slot))
+        {
+            results = results.Where(a => string.Equals(a.Slot, slot, StringComparison.Ordinal));
+        }
+
+        if (!string.IsNullOrWhiteSpace(silhouetteId))
+        {
+            results = results.Where(a => a.Category == AssetCategory.FaceLayer || a.IsCompatibleWith(silhouetteId));
+        }
+
+        // Multiple setting tags operate as UNION (OR), intersected (AND) with category, slot and text query.
+        if (settingTags is { Count: > 0 })
+        {
+            var tagSet = settingTags
+                .Where(t => !string.IsNullOrWhiteSpace(t))
+                .Select(t => t.Trim())
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+            if (tagSet.Count > 0)
+            {
+                results = results.Where(a => a.SettingTags.Any(t => tagSet.Contains(t)));
+            }
+        }
+
+        if (!string.IsNullOrWhiteSpace(query))
+        {
+            var needle = query.Trim();
+            results = results.Where(a =>
+            {
+                var label = labelResolver?.Invoke(a.DisplayNameKey) ?? a.DisplayNameKey;
+                return label.Contains(needle, StringComparison.OrdinalIgnoreCase) ||
+                       a.Id.Contains(needle, StringComparison.OrdinalIgnoreCase) ||
+                       a.DisplayNameKey.Contains(needle, StringComparison.OrdinalIgnoreCase) ||
+                       a.SettingTags.Any(t => t.Contains(needle, StringComparison.OrdinalIgnoreCase));
+            });
+        }
+
+        return results.ToArray();
+    }
 
     public AssetDefinition? FindById(string assetId) =>
         !string.IsNullOrWhiteSpace(assetId) && _byId.TryGetValue(assetId, out var def) ? def : null;
@@ -156,10 +324,26 @@ public sealed class JsonAssetCatalog : IAssetCatalog
         }
 
         var relative = def.TryResolveModelPath(silhouetteId);
+        var root = ResolvePackRoot(assetId) ?? PackRootDirectory;
         return string.IsNullOrWhiteSpace(relative)
             ? null
-            : SafePathValidator.CombineUnderRoot(PackRootDirectory, relative);
+            : SafePathValidator.CombineUnderRoot(root, relative);
     }
+
+    public string? ResolveTexturePath(string assetId)
+    {
+        var def = FindById(assetId);
+        if (def is null || string.IsNullOrWhiteSpace(def.TextureRelativePath))
+        {
+            return null;
+        }
+
+        var root = ResolvePackRoot(assetId) ?? PackRootDirectory;
+        return SafePathValidator.CombineTextureUnderRoot(root, def.TextureRelativePath);
+    }
+
+    public string? ResolvePackRoot(string assetId) =>
+        !string.IsNullOrWhiteSpace(assetId) && _packRootByAssetId.TryGetValue(assetId, out var root) ? root : null;
 
     public string? ResolveRelativeModelPath(string assetId, string silhouetteId)
     {
@@ -193,7 +377,7 @@ public sealed class JsonAssetCatalog : IAssetCatalog
         }
 
         var silhouettes = item.compatibleSilhouettes ?? [];
-        if (category is AssetCategory.CharacterSilhouette or AssetCategory.CharacterSegment or AssetCategory.CharacterAccessory)
+        if (category is AssetCategory.CharacterSilhouette or AssetCategory.CharacterHead or AssetCategory.CharacterSegment or AssetCategory.CharacterAccessory)
         {
             if (silhouettes.Count == 0 ||
                 silhouettes.Any(s => !BodySilhouetteId.IsCanonical(s)) ||
@@ -201,6 +385,11 @@ public sealed class JsonAssetCatalog : IAssetCatalog
             {
                 return Result<AssetDefinition>.Failure(ErrorCode.CatalogLoadFailed, "compatible_silhouettes");
             }
+        }
+
+        if (category == AssetCategory.FaceLayer && !SlotNames.TryParseFaceLayerCategory(item.slot, out _))
+        {
+            return Result<AssetDefinition>.Failure(ErrorCode.CatalogLoadFailed, "face_layer_slot");
         }
 
         if (category == AssetCategory.CharacterSegment && !SlotNames.TryParseModularSlot(item.slot, out _))
@@ -218,7 +407,8 @@ public sealed class JsonAssetCatalog : IAssetCatalog
 
         var hasDirectPath = !string.IsNullOrWhiteSpace(item.modelRelativePath);
         var hasMap = item.modelPathsBySilhouette is not null && item.modelPathsBySilhouette.Count > 0;
-        if (!hasDirectPath && !hasMap)
+        var hasTexturePath = !string.IsNullOrWhiteSpace(item.textureRelativePath);
+        if (!hasDirectPath && !hasMap && !hasTexturePath)
         {
             return Result<AssetDefinition>.Failure(ErrorCode.CatalogLoadFailed, "model_path_missing");
         }
@@ -226,6 +416,16 @@ public sealed class JsonAssetCatalog : IAssetCatalog
         if (hasDirectPath && !SafePathValidator.IsSafeRelativeModelPath(item.modelRelativePath))
         {
             return Result<AssetDefinition>.Failure(ErrorCode.CatalogLoadFailed, "unsafe_model_path");
+        }
+
+        if (hasTexturePath && !SafePathValidator.IsSafeRelativeTexturePath(item.textureRelativePath))
+        {
+            return Result<AssetDefinition>.Failure(ErrorCode.CatalogLoadFailed, "unsafe_texture_path");
+        }
+
+        if (category == AssetCategory.FaceLayer && !hasTexturePath)
+        {
+            return Result<AssetDefinition>.Failure(ErrorCode.CatalogLoadFailed, "texture_path_missing");
         }
 
         Dictionary<string, string>? validatedMap = null;
@@ -255,7 +455,58 @@ public sealed class JsonAssetCatalog : IAssetCatalog
             validatedMap,
             item.license,
             item.author,
-            item.sourceNotes));
+            item.sourceNotes,
+            item.hidesHair,
+            item.textureRelativePath));
+    }
+
+    private static Result<AppearancePresetDefinition> ValidatePreset(RawPreset? raw)
+    {
+        if (raw is null ||
+            string.IsNullOrWhiteSpace(raw.id) || !AssetIdRegex.IsMatch(raw.id) ||
+            string.IsNullOrWhiteSpace(raw.displayNameKey) ||
+            raw.settingTags is null || raw.settingTags.Count == 0 ||
+            raw.settingTags.Any(t => string.IsNullOrWhiteSpace(t) || !TagRegex.IsMatch(t)) ||
+            raw.templateAppearance is null ||
+            raw.templateAppearance.face is null ||
+            raw.templateAppearance.colors is null ||
+            raw.templateAppearance.activeAccessoryIds is null)
+        {
+            return Result<AppearancePresetDefinition>.Failure(ErrorCode.CatalogLoadFailed, "preset_fields");
+        }
+
+        var a = raw.templateAppearance;
+        var faceRes = FaceConfig.Create(a.face.headId, a.face.eyesId, a.face.eyebrowsId, a.face.mouthId, a.face.detailId);
+        if (!faceRes.IsSuccess) return Result<AppearancePresetDefinition>.Failure(ErrorCode.CatalogLoadFailed, "preset_face");
+
+        var colorsRes = CharacterColorPalette.Create(
+            a.colors.skinHex,
+            a.colors.eyesHex,
+            a.colors.hairHex,
+            a.colors.upperHex,
+            a.colors.lowerHex,
+            a.colors.handsHex,
+            a.colors.feetHex,
+            a.colors.accessoryHex);
+        if (!colorsRes.IsSuccess) return Result<AppearancePresetDefinition>.Failure(ErrorCode.CatalogLoadFailed, "preset_colors");
+
+        var appRes = CharacterAppearance.Create(
+            a.silhouetteId,
+            a.heightScale,
+            faceRes.Value!,
+            a.upperPartId,
+            a.lowerPartId,
+            a.handsPartId,
+            a.feetPartId,
+            a.activeAccessoryIds,
+            colorsRes.Value!);
+        if (!appRes.IsSuccess) return Result<AppearancePresetDefinition>.Failure(ErrorCode.CatalogLoadFailed, "preset_appearance");
+
+        return Result<AppearancePresetDefinition>.Success(new AppearancePresetDefinition(
+            raw.id,
+            raw.displayNameKey,
+            raw.settingTags.ToArray(),
+            appRes.Value!));
     }
 
     private sealed class RawManifest
@@ -267,6 +518,7 @@ public sealed class JsonAssetCatalog : IAssetCatalog
         public string? license { get; set; }
         public string? rigContractVersion { get; set; }
         public List<RawAsset>? assets { get; set; }
+        public List<RawPreset>? presets { get; set; }
     }
 
     private sealed class RawAsset
@@ -278,10 +530,54 @@ public sealed class JsonAssetCatalog : IAssetCatalog
         public string? slot { get; set; }
         public List<string>? compatibleSilhouettes { get; set; }
         public string? attachBone { get; set; }
+        public bool hidesHair { get; set; }
         public string? modelRelativePath { get; set; }
         public Dictionary<string, string>? modelPathsBySilhouette { get; set; }
+        public string? textureRelativePath { get; set; }
         public string? license { get; set; }
         public string? author { get; set; }
         public string? sourceNotes { get; set; }
+    }
+
+    private sealed class RawPreset
+    {
+        public string? id { get; set; }
+        public string? displayNameKey { get; set; }
+        public List<string>? settingTags { get; set; }
+        public RawAppearance? templateAppearance { get; set; }
+    }
+
+    private sealed class RawAppearance
+    {
+        public string? silhouetteId { get; set; }
+        public float heightScale { get; set; }
+        public RawFace? face { get; set; }
+        public string? upperPartId { get; set; }
+        public string? lowerPartId { get; set; }
+        public string? handsPartId { get; set; }
+        public string? feetPartId { get; set; }
+        public List<string>? activeAccessoryIds { get; set; }
+        public RawColors? colors { get; set; }
+    }
+
+    private sealed class RawFace
+    {
+        public string? headId { get; set; }
+        public string? eyesId { get; set; }
+        public string? eyebrowsId { get; set; }
+        public string? mouthId { get; set; }
+        public string? detailId { get; set; }
+    }
+
+    private sealed class RawColors
+    {
+        public string? skinHex { get; set; }
+        public string? eyesHex { get; set; }
+        public string? hairHex { get; set; }
+        public string? upperHex { get; set; }
+        public string? lowerHex { get; set; }
+        public string? handsHex { get; set; }
+        public string? feetHex { get; set; }
+        public string? accessoryHex { get; set; }
     }
 }

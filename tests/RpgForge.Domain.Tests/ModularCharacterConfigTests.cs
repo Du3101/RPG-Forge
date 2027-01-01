@@ -56,4 +56,15 @@ public sealed class ModularCharacterConfigTests
         Assert.Equal("core.m0.upper.tactical", updated.UpperPartId);
         Assert.Empty(updated.ActiveAccessoryIds);
     }
+
+    [Fact]
+    public void SlotNames_M1Contract_ReplacesHeadWithHeadwearHairFacewear()
+    {
+        Assert.False(SlotNames.TryParseAccessorySlot("head", out _));
+        Assert.True(SlotNames.TryParseAccessorySlot("hair", out var hair) && hair == AccessorySlot.Hair);
+        Assert.True(SlotNames.TryParseAccessorySlot("headwear", out var headwear) && headwear == AccessorySlot.Headwear);
+        Assert.True(SlotNames.TryParseAccessorySlot("facewear", out var facewear) && facewear == AccessorySlot.Facewear);
+        Assert.True(SlotNames.TryParseModularSlot("hands", out var hands) && hands == ModularSlot.Hands);
+        Assert.True(SlotNames.TryParseModularSlot("feet", out var feet) && feet == ModularSlot.Feet);
+    }
 }

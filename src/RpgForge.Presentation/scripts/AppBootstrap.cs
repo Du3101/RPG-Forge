@@ -1,6 +1,8 @@
 using Godot;
 using RpgForge.Application.Abstractions;
 using RpgForge.Application.Services;
+using RpgForge.Domain.Assets;
+using RpgForge.Domain.Characters;
 using RpgForge.Domain.Common;
 using RpgForge.Infrastructure.Assets;
 using RpgForge.Infrastructure.Persistence;
@@ -11,14 +13,19 @@ namespace RpgForge.Presentation;
 public sealed class AppServices
 {
     public required IProjectWorkspaceService Workspace { get; init; }
+    public required ICharacterGalleryService Gallery { get; init; }
+    public required ICharacterEditorService Editor { get; init; }
+    public required ICharacterTransferService Transfer { get; init; }
     public required IRecentProjectsStore RecentProjects { get; init; }
     public required IAssetCatalog? AssetCatalog { get; init; }
     public required AppError? StartupError { get; init; }
+    public required string PacksResourceRoot { get; init; }
     public required string CorePackResourceRoot { get; init; }
 }
 
 public static class AppBootstrap
 {
+    public const string PacksResourceRoot = "res://assets/packs";
     public const string CorePackResourceRoot = "res://assets/packs/core-m0";
     private const string TranslationsCsvPath = "res://localization/translations.csv";
     private const string DefaultLocale = "pt_BR";
@@ -33,52 +40,38 @@ public static class AppBootstrap
 
         var clock = new SystemClock();
         var idGenerator = new GuidGenerator();
-        var projectRepository = new JsonProjectRepository();
+        var characterRepository = new JsonCharacterRepository();
+        var migrationService = new ProjectMigrationService(characterRepository, clock);
+        var projectRepository = new JsonProjectRepository(
+            migrationService,
+            () => TranslationServer.Translate("migration.m0_default_character_name"));
         var recentStore = new JsonRecentProjectsStore();
 
-        var manifestDiskPath = ProjectSettings.GlobalizePath($"{CorePackResourceRoot}/pack.json");
-        var catalogResult = JsonAssetCatalog.LoadFromFile(manifestDiskPath);
+        var packsDiskPath = ProjectSettings.GlobalizePath(PacksResourceRoot);
+        var catalogResult = JsonAssetCatalog.LoadFromPacksDirectory(packsDiskPath);
+        IAssetCatalog catalog = catalogResult.IsSuccess ? catalogResult.Value! : new EmptyAssetCatalog();
 
-        if (!catalogResult.IsSuccess)
-        {
-            var fallbackService = new ProjectWorkspaceService(
-                projectRepository,
-                recentStore,
-                new EmptyAssetCatalog(),
-                clock,
-                idGenerator);
-
-            return new AppServices
-            {
-                Workspace = fallbackService,
-                RecentProjects = recentStore,
-                AssetCatalog = null,
-                StartupError = catalogResult.Error,
-                CorePackResourceRoot = CorePackResourceRoot
-            };
-        }
-
-        var workspaceService = new ProjectWorkspaceService(
-            projectRepository,
-            recentStore,
-            catalogResult.Value!,
-            clock,
-            idGenerator);
+        var transferService = new JsonCharacterTransferService(characterRepository, catalog, clock, idGenerator);
+        var workspaceService = new ProjectWorkspaceService(projectRepository, recentStore, clock, idGenerator);
+        var galleryService = new CharacterGalleryService(workspaceService, characterRepository, clock, idGenerator, transferService);
+        var editorService = new CharacterEditorService(workspaceService, projectRepository, characterRepository, catalog, clock);
 
         return new AppServices
         {
             Workspace = workspaceService,
+            Gallery = galleryService,
+            Editor = editorService,
+            Transfer = transferService,
             RecentProjects = recentStore,
-            AssetCatalog = catalogResult.Value!,
-            StartupError = null,
+            AssetCatalog = catalogResult.IsSuccess ? catalogResult.Value! : null,
+            StartupError = catalogResult.IsSuccess ? null : catalogResult.Error,
+            PacksResourceRoot = PacksResourceRoot,
             CorePackResourceRoot = CorePackResourceRoot
         };
     }
 
     private static void EnsureLocalizationLoaded()
     {
-        // Godot imports translations.csv into translations.pt_BR.translation when imported.
-        // If running before editor import, parse CSV fallback so UI stays 100% localized.
         var probe = TranslationServer.Translate("app.display_name");
         if (!string.Equals(probe, "app.display_name", StringComparison.Ordinal))
         {
@@ -133,10 +126,16 @@ public static class AppBootstrap
 
     private sealed class EmptyAssetCatalog : IAssetCatalog
     {
-        public IReadOnlyList<RpgForge.Domain.Assets.AssetDefinition> GetSilhouettes() => [];
-        public IReadOnlyList<RpgForge.Domain.Assets.AssetDefinition> GetSegments(RpgForge.Domain.Characters.ModularSlot slot, string silhouetteId) => [];
-        public IReadOnlyList<RpgForge.Domain.Assets.AssetDefinition> GetAccessories(string silhouetteId) => [];
-        public RpgForge.Domain.Assets.AssetDefinition? FindById(string assetId) => null;
+        public IReadOnlyList<AssetDefinition> GetSilhouettes() => [];
+        public IReadOnlyList<AssetDefinition> GetHeads(string silhouetteId) => [];
+        public IReadOnlyList<AssetDefinition> GetFaceLayers(FaceLayerCategory category) => [];
+        public IReadOnlyList<AssetDefinition> GetSegments(ModularSlot slot, string silhouetteId) => [];
+        public IReadOnlyList<AssetDefinition> GetAccessories(string silhouetteId, AccessorySlot? slot = null) => [];
+        public IReadOnlyList<AppearancePresetDefinition> GetPresets() => [];
+        public IReadOnlyList<AssetDefinition> SearchAssets(AssetCategory? category = null, string? slot = null, string? silhouetteId = null, IReadOnlyCollection<string>? settingTags = null, string? query = null, Func<string, string>? labelResolver = null) => [];
+        public AssetDefinition? FindById(string assetId) => null;
         public string? ResolveModelPath(string assetId, string silhouetteId) => null;
+        public string? ResolveTexturePath(string assetId) => null;
+        public string? ResolvePackRoot(string assetId) => null;
     }
 }

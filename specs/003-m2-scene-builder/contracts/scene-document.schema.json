@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rpgforge.local/schemas/scene-document-m2-v1.schema.json",
+  "title": "RPG Forge M2 Persistence Schemas (Scene, Project Imports, Catalog Favorites)",
+  "oneOf": [
+    { "$ref": "#/$defs/SceneDocumentV1" },
+    { "$ref": "#/$defs/ProjectImportsIndexV1" },
+    { "$ref": "#/$defs/CatalogFavoritesV1" }
+  ],
+  "$defs": {
+    "Guid": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "HexColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "Vec3": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": { "type": "number", "minimum": -100.0, "maximum": 100.0 },
+        "y": { "type": "number", "minimum": -2.0, "maximum": 20.0 },
+        "z": { "type": "number", "minimum": -100.0, "maximum": 100.0 }
+      }
+    },
+    "BasePlaneConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sizeMeters", "surface"],
+      "properties": {
+        "sizeMeters": { "type": "integer", "enum": [20, 30, 50] },
+        "surface": { "type": "string", "enum": ["Grass", "DirtStone", "UrbanAsphalt", "NeutralGrid"] }
+      }
+    },
+    "AtmosphereConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preset",
+        "skyTopColorHex",
+        "skyHorizonColorHex",
+        "ambientColorHex",
+        "ambientEnergy",
+        "sunColorHex",
+        "sunEnergy",
+        "sunPitchDeg",
+        "sunYawDeg",
+        "fogEnabled",
+        "fogColorHex",
+        "fogDensity"
+      ],
+      "properties": {
+        "preset": { "type": "string", "enum": ["Day", "Dusk", "Night", "DarkInterior"] },
+        "skyTopColorHex": { "$ref": "#/$defs/HexColor" },
+        "skyHorizonColorHex": { "$ref": "#/$defs/HexColor" },
+        "ambientColorHex": { "$ref": "#/$defs/HexColor" },
+        "ambientEnergy": { "type": "number", "minimum": 0.0, "maximum": 2.0 },
+        "sunColorHex": { "$ref": "#/$defs/HexColor" },
+        "sunEnergy": { "type": "number", "minimum": 0.0, "maximum": 4.0 },
+        "sunPitchDeg": { "type": "number", "minimum": -85.0, "maximum": -5.0 },
+        "sunYawDeg": { "type": "number", "minimum": 0.0, "exclusiveMaximum": 360.0 },
+        "fogEnabled": { "type": "boolean" },
+        "fogColorHex": { "$ref": "#/$defs/HexColor" },
+        "fogDensity": { "type": "number", "minimum": 0.0, "maximum": 0.1 }
+      }
+    },
+    "FloorDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "index", "name", "heightMeters"],
+      "properties": {
+        "id": { "$ref": "#/$defs/Guid" },
+        "index": { "type": "integer", "minimum": 0, "maximum": 9 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "heightMeters": { "type": "number", "minimum": 2.0, "maximum": 6.0 }
+      }
+    },
+    "SceneTransform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["position", "rotationYDeg", "scale"],
+      "properties": {
+        "position": { "$ref": "#/$defs/Vec3" },
+        "rotationYDeg": { "type": "number", "minimum": 0.0, "exclusiveMaximum": 360.0 },
+        "scale": { "type": "number", "minimum": 0.25, "maximum": 4.0 }
+      }
+    },
+    "LightEmissionConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "colorHex", "intensity", "rangeMeters", "spotAngleDeg", "castShadow", "isDefaultOn"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["Point", "Spot"] },
+        "colorHex": { "$ref": "#/$defs/HexColor" },
+        "intensity": { "type": "number", "minimum": 0.1, "maximum": 8.0 },
+        "rangeMeters": { "type": "number", "minimum": 1.0, "maximum": 40.0 },
+        "spotAngleDeg": { "type": "number", "minimum": 15.0, "maximum": 85.0 },
+        "castShadow": { "type": "boolean" },
+        "isDefaultOn": { "type": "boolean" }
+      }
+    },
+    "ObjectInteractiveState": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "defaultDoorOpen": { "type": ["boolean", "null"] },
+        "defaultLightOn": { "type": ["boolean", "null"] }
+      }
+    },
+    "SceneObject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "assetSource", "assetId", "floorId", "transform", "isVisibleInEditor"],
+      "properties": {
+        "id": { "$ref": "#/$defs/Guid" },
+        "assetSource": { "type": "string", "enum": ["InternalCatalog", "ProjectImport"] },
+        "assetId": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "label": { "type": ["string", "null"], "maxLength": 80 },
+        "floorId": { "$ref": "#/$defs/Guid" },
+        "groupId": { "oneOf": [{ "$ref": "#/$defs/Guid" }, { "type": "null" }] },
+        "transform": { "$ref": "#/$defs/SceneTransform" },
+        "isVisibleInEditor": { "type": "boolean" },
+        "interactiveState": { "oneOf": [{ "$ref": "#/$defs/ObjectInteractiveState" }, { "type": "null" }] },
+        "lightEmission": { "oneOf": [{ "$ref": "#/$defs/LightEmissionConfig" }, { "type": "null" }] }
+      }
+    },
+    "SceneObjectGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "floorId", "isVisibleInEditor"],
+      "properties": {
+        "id": { "$ref": "#/$defs/Guid" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "floorId": { "$ref": "#/$defs/Guid" },
+        "isVisibleInEditor": { "type": "boolean" }
+      }
+    },
+    "SceneLight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "floorId", "position", "pitchDeg", "yawDeg", "emission", "isVisibleInEditor"],
+      "properties": {
+        "id": { "$ref": "#/$defs/Guid" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "floorId": { "$ref": "#/$defs/Guid" },
+        "position": { "$ref": "#/$defs/Vec3" },
+        "pitchDeg": { "type": "number", "minimum": -90.0, "maximum": 90.0 },
+        "yawDeg": { "type": "number", "minimum": 0.0, "exclusiveMaximum": 360.0 },
+        "emission": { "$ref": "#/$defs/LightEmissionConfig" },
+        "isVisibleInEditor": { "type": "boolean" }
+      }
+    },
+    "SceneDocumentV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "id",
+        "name",
+        "createdAtUtc",
+        "updatedAtUtc",
+        "basePlane",
+        "atmosphere",
+        "floors",
+        "objects",
+        "groups",
+        "lights"
+      ],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "id": { "$ref": "#/$defs/Guid" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "createdAtUtc": { "type": "string", "format": "date-time" },
+        "updatedAtUtc": { "type": "string", "format": "date-time" },
+        "basePlane": { "$ref": "#/$defs/BasePlaneConfig" },
+        "atmosphere": { "$ref": "#/$defs/AtmosphereConfig" },
+        "floors": { "type": "array", "minItems": 1, "maxItems": 10, "items": { "$ref": "#/$defs/FloorDefinition" } },
+        "objects": { "type": "array", "items": { "$ref": "#/$defs/SceneObject" } },
+        "groups": { "type": "array", "items": { "$ref": "#/$defs/SceneObjectGroup" } },
+        "lights": { "type": "array", "maxItems": 32, "items": { "$ref": "#/$defs/SceneLight" } }
+      }
+    },
+    "ImportedAssetDefinitionV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "classification",
+        "slot",
+        "settingTags",
+        "modelRelativePath",
+        "initialScale",
+        "alignPivotToGround",
+        "finishMode",
+        "triangleCount",
+        "textureCount",
+        "fileSizeBytes",
+        "sourceFormat",
+        "importedAtUtc"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/Guid" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "classification": { "type": "string", "enum": ["SceneStaticObject", "ReadyCreature"] },
+        "slot": {
+          "type": "string",
+          "enum": [
+            "floor", "wall", "door_wall", "window_wall", "pillar", "stairs",
+            "roof", "ramp", "elevation", "furniture", "outdoor", "light_fixture",
+            "prop", "creature"
+          ]
+        },
+        "settingTags": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z0-9_-]+$" }
+        },
+        "modelRelativePath": { "type": "string", "minLength": 5, "maxLength": 240 },
+        "initialScale": { "type": "number", "minimum": 0.1, "maximum": 10.0 },
+        "alignPivotToGround": { "type": "boolean" },
+        "finishMode": { "type": "string", "enum": ["KeepOriginal", "ApplyPsxModernized"] },
+        "triangleCount": { "type": "integer", "minimum": 0, "maximum": 50000 },
+        "textureCount": { "type": "integer", "minimum": 0, "maximum": 16 },
+        "fileSizeBytes": { "type": "integer", "minimum": 1, "maximum": 26214400 },
+        "sourceFormat": { "type": "string", "enum": ["glb", "gltf"] },
+        "importedAtUtc": { "type": "string", "format": "date-time" }
+      }
+    },
+    "ProjectImportsIndexV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "items"],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/ImportedAssetDefinitionV1" } }
+      }
+    },
+    "CatalogFavoritesV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "favoriteAssetIds"],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "favoriteAssetIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 120 }
+        }
+      }
+    }
+  }
+}

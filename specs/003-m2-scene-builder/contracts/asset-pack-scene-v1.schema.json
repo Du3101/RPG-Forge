@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rpgforge.local/schemas/asset-pack-scene-v1.schema.json",
+  "title": "RPG Forge Asset Pack v1 (Backward-Compatible Scene & Creature Extension)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "packId", "packVersion", "displayNameKey", "license", "assets"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "packId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$" },
+    "packVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "displayNameKey": { "type": "string", "minLength": 1 },
+    "license": { "type": "string", "minLength": 1 },
+    "rigContractVersion": { "type": ["string", "null"], "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/AssetDefinition" }
+    },
+    "presets": {
+      "type": ["array", "null"],
+      "items": { "type": "object" }
+    }
+  },
+  "$defs": {
+    "Footprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["widthX", "heightY", "depthZ"],
+      "properties": {
+        "widthX": { "type": "number", "exclusiveMinimum": 0.0 },
+        "heightY": { "type": "number", "exclusiveMinimum": 0.0 },
+        "depthZ": { "type": "number", "exclusiveMinimum": 0.0 }
+      }
+    },
+    "DefaultLight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "colorHex", "intensity", "rangeMeters", "spotAngleDeg", "castShadow", "isDefaultOn", "offsetY"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["Point", "Spot"] },
+        "colorHex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "intensity": { "type": "number", "minimum": 0.1, "maximum": 8.0 },
+        "rangeMeters": { "type": "number", "minimum": 1.0, "maximum": 40.0 },
+        "spotAngleDeg": { "type": "number", "minimum": 15.0, "maximum": 85.0 },
+        "castShadow": { "type": "boolean" },
+        "isDefaultOn": { "type": "boolean" },
+        "offsetY": { "type": "number", "minimum": 0.0, "maximum": 6.0 }
+      }
+    },
+    "AssetDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "displayNameKey", "category", "settingTags", "license", "author"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,99}$" },
+        "displayNameKey": { "type": "string", "minLength": 1 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "CharacterSilhouette",
+            "CharacterHead",
+            "FaceLayer",
+            "CharacterSegment",
+            "CharacterAccessory",
+            "SceneStructure",
+            "SceneProp",
+            "Creature"
+          ]
+        },
+        "settingTags": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z0-9_-]+$" }
+        },
+        "slot": {
+          "type": ["string", "null"],
+          "enum": [
+            "upper", "lower", "hands", "feet",
+            "hair", "hat", "face_acc", "back", "hand_r",
+            "eyes", "eyebrows", "mouth", "detail",
+            "floor", "wall", "door_wall", "window_wall", "pillar", "stairs",
+            "roof", "ramp", "elevation", "furniture", "outdoor", "light_fixture",
+            "prop", "creature",
+            null
+          ]
+        },
+        "compatibleSilhouettes": {
+          "type": ["array", "null"],
+          "uniqueItems": true,
+          "items": { "type": "string" }
+        },
+        "attachBone": { "type": ["string", "null"] },
+        "hidesHair": { "type": "boolean" },
+        "modelRelativePath": { "type": ["string", "null"] },
+        "modelPathsBySilhouette": {
+          "type": ["object", "null"],
+          "additionalProperties": { "type": "string" }
+        },
+        "textureRelativePath": { "type": ["string", "null"] },
+        "thumbnailRelativePath": { "type": ["string", "null"], "pattern": "^[a-zA-Z0-9._/-]+\\.png$" },
+        "footprint": { "oneOf": [{ "$ref": "#/$defs/Footprint" }, { "type": "null" }] },
+        "interactivity": { "type": "string", "enum": ["None", "Door", "LightSource"] },
+        "defaultLight": { "oneOf": [{ "$ref": "#/$defs/DefaultLight" }, { "type": "null" }] },
+        "license": { "type": "string", "minLength": 1 },
+        "author": { "type": "string", "minLength": 1 },
+        "sourceNotes": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

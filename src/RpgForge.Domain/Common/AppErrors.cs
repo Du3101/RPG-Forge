@@ -26,7 +26,30 @@ public enum ErrorCode
     FreeFieldKeyEmpty,
     FreeFieldLimitExceeded,
     ImportFileInvalid,
-    ExportFailedIo
+    ExportFailedIo,
+    SceneNotFound,
+    SceneFileCorrupted,
+    SceneNameEmpty,
+    SceneNameTooLong,
+    InvalidSceneTransform,
+    SceneFloorLimitExceeded,
+    SceneCannotDeleteLastFloor,
+    SceneFloorNotFound,
+    InvalidFloorHeight,
+    FloorNameEmpty,
+    GroupRequiresAtLeastTwoObjects,
+    GroupRequiresSameFloor,
+    SceneLightLimitExceeded,
+    SceneShadowLightLimitExceeded,
+    ImportExtensionUnsupported,
+    ImportFileTooLarge,
+    ImportTriangleLimitExceeded,
+    ImportTextureLimitExceeded,
+    ImportTextureResolutionExceeded,
+    ImportUnsafePathReference,
+    ImportExternalResourceMissing,
+    ImportModelCorrupted,
+    ImportedAssetNotFound
 }
 
 public enum WarningCode
@@ -36,7 +59,12 @@ public enum WarningCode
     ProjectSubfoldersReadOnly,
     ProjectMigratedFromM0,
     ProjectMigratedReadOnly,
-    SomeCharactersCorrupted
+    SomeCharactersCorrupted,
+    SomeScenesCorrupted,
+    MissingSceneAssetFallbackApplied,
+    ShadowBudgetAutoDisabled,
+    CatalogFavoritesCorrupted,
+    ImportedAssetsIndexCorrupted
 }
 
 public sealed record AppError(

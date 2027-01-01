@@ -96,63 +96,85 @@ autowrap_mode = 3
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="FilterBar" type="HBoxContainer" parent="OuterMargin/RootVBox"]
+[node name="HubTabs" type="TabContainer" parent="OuterMargin/RootVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CharactersTab" type="VBoxContainer" parent="OuterMargin/RootVBox/HubTabs"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="FilterBar" type="HBoxContainer" parent="OuterMargin/RootVBox/HubTabs/CharactersTab"]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="SearchEdit" type="LineEdit" parent="OuterMargin/RootVBox/FilterBar"]
+[node name="SearchEdit" type="LineEdit" parent="OuterMargin/RootVBox/HubTabs/CharactersTab/FilterBar"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="RoleFilterOption" type="OptionButton" parent="OuterMargin/RootVBox/FilterBar"]
+[node name="RoleFilterOption" type="OptionButton" parent="OuterMargin/RootVBox/HubTabs/CharactersTab/FilterBar"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 
-[node name="ClearFiltersButton" type="Button" parent="OuterMargin/RootVBox/FilterBar"]
+[node name="ClearFiltersButton" type="Button" parent="OuterMargin/RootVBox/HubTabs/CharactersTab/FilterBar"]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="GalleryScroll" type="ScrollContainer" parent="OuterMargin/RootVBox"]
+[node name="GalleryScroll" type="ScrollContainer" parent="OuterMargin/RootVBox/HubTabs/CharactersTab"]
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="GalleryContent" type="VBoxContainer" parent="OuterMargin/RootVBox/GalleryScroll"]
+[node name="GalleryContent" type="VBoxContainer" parent="OuterMargin/RootVBox/HubTabs/CharactersTab/GalleryScroll"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 14
 
-[node name="EmptyStatePanel" type="PanelContainer" parent="OuterMargin/RootVBox/GalleryScroll/GalleryContent"]
+[node name="EmptyStatePanel" type="PanelContainer" parent="OuterMargin/RootVBox/HubTabs/CharactersTab/GalleryScroll/GalleryContent"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 
-[node name="EmptyVBox" type="VBoxContainer" parent="OuterMargin/RootVBox/GalleryScroll/GalleryContent/EmptyStatePanel"]
+[node name="EmptyVBox" type="VBoxContainer" parent="OuterMargin/RootVBox/HubTabs/CharactersTab/GalleryScroll/GalleryContent/EmptyStatePanel"]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="EmptyTitleLabel" type="Label" parent="OuterMargin/RootVBox/GalleryScroll/GalleryContent/EmptyStatePanel/EmptyVBox"]
+[node name="EmptyTitleLabel" type="Label" parent="OuterMargin/RootVBox/HubTabs/CharactersTab/GalleryScroll/GalleryContent/EmptyStatePanel/EmptyVBox"]
 unique_name_in_owner = true
 layout_mode = 2
 horizontal_alignment = 1
 theme_override_font_sizes/font_size = 18
 
-[node name="EmptyHintLabel" type="Label" parent="OuterMargin/RootVBox/GalleryScroll/GalleryContent/EmptyStatePanel/EmptyVBox"]
+[node name="EmptyHintLabel" type="Label" parent="OuterMargin/RootVBox/HubTabs/CharactersTab/GalleryScroll/GalleryContent/EmptyStatePanel/EmptyVBox"]
 unique_name_in_owner = true
 modulate = Color(0.68, 0.72, 0.8, 1)
 layout_mode = 2
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="CardsGrid" type="GridContainer" parent="OuterMargin/RootVBox/GalleryScroll/GalleryContent"]
+[node name="CardsGrid" type="GridContainer" parent="OuterMargin/RootVBox/HubTabs/CharactersTab/GalleryScroll/GalleryContent"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/h_separation = 14
 theme_override_constants/v_separation = 14
 columns = 3
+
+[node name="ScenesTab" type="VBoxContainer" parent="OuterMargin/RootVBox/HubTabs"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CreaturesTab" type="VBoxContainer" parent="OuterMargin/RootVBox/HubTabs"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
 
 [node name="ToastBanner" type="PanelContainer" parent="."]
 unique_name_in_owner = true

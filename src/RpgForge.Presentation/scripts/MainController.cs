@@ -1,8 +1,10 @@
 using Godot;
 using RpgForge.Domain.Characters;
 using RpgForge.Domain.Common;
+using RpgForge.Domain.Scenes;
 using RpgForge.Presentation.Gallery;
 using RpgForge.Presentation.Home;
+using RpgForge.Presentation.SceneBuilder;
 using RpgForge.Presentation.Workspace;
 
 namespace RpgForge.Presentation;
@@ -21,6 +23,7 @@ public partial class MainController : Control
     private HomeScreenController _homeScreen = null!;
     private ProjectGalleryController _galleryScreen = null!;
     private CharacterEditorController _editorScreen = null!;
+    private SceneEditorController _sceneEditorScreen = null!;
     private ConfirmationDialog _unsavedDialog = null!;
     private PendingNavigation _pendingNavigation = PendingNavigation.None;
 
@@ -32,6 +35,7 @@ public partial class MainController : Control
         _homeScreen = GetNode<HomeScreenController>("%HomeScreen");
         _galleryScreen = GetNode<ProjectGalleryController>("%ProjectGalleryScreen");
         _editorScreen = GetNode<CharacterEditorController>("%CharacterEditorScreen");
+        _sceneEditorScreen = GetNode<SceneEditorController>("%SceneEditorScreen");
         _unsavedDialog = GetNode<ConfirmationDialog>("%UnsavedChangesDialog");
 
         _unsavedDialog.Title = Tr("workspace.unsaved_title");
@@ -47,11 +51,14 @@ public partial class MainController : Control
         _homeScreen.ProjectOpened += ShowGallery;
         _galleryScreen.RequestBackHome += () => RequestNavigation(PendingNavigation.BackHome);
         _galleryScreen.CharacterOpenRequested += ShowEditor;
+        _galleryScreen.SceneOpenRequested += ShowSceneEditor;
         _editorScreen.RequestBackGallery += () => RequestNavigation(PendingNavigation.BackGallery);
+        _sceneEditorScreen.RequestBackGallery += () => RequestNavigation(PendingNavigation.BackGallery);
 
         _homeScreen.Initialize(_services);
         _galleryScreen.Initialize(_services);
         _editorScreen.Initialize(_services);
+        _sceneEditorScreen.Initialize(_services);
 
         ShowHome();
     }
@@ -82,6 +89,18 @@ public partial class MainController : Control
             if (_editorScreen.HasUnsavedChanges)
             {
                 _pendingNavigation = target;
+                _unsavedDialog.DialogText = Tr("editor.unsaved_message");
+                _unsavedDialog.PopupCentered();
+                return;
+            }
+        }
+        else if (_sceneEditorScreen.Visible)
+        {
+            _sceneEditorScreen.FlushPendingTextEdits();
+            if (_sceneEditorScreen.HasUnsavedChanges)
+            {
+                _pendingNavigation = target;
+                _unsavedDialog.DialogText = Tr("scene_editor.unsaved_message");
                 _unsavedDialog.PopupCentered();
                 return;
             }
@@ -92,10 +111,19 @@ public partial class MainController : Control
 
     private async void OnUnsavedSaveConfirmed()
     {
-        var saved = await _editorScreen.TrySaveAsync();
+        var saved = true;
+        if (_editorScreen.Visible)
+        {
+            saved = await _editorScreen.TrySaveAsync();
+        }
+        else if (_sceneEditorScreen.Visible)
+        {
+            saved = await _sceneEditorScreen.TrySaveAsync();
+        }
+
         if (!saved)
         {
-            // Keep editor open with unsaved edits preserved on validation/save error.
+            // Keep active editor open with unsaved edits preserved on validation/save error.
             _pendingNavigation = PendingNavigation.None;
             return;
         }
@@ -109,7 +137,15 @@ public partial class MainController : Control
     {
         if (action == "discard")
         {
-            _services.Editor.DiscardUnsavedChanges();
+            if (_editorScreen.Visible)
+            {
+                _services.Editor.DiscardUnsavedChanges();
+            }
+            else if (_sceneEditorScreen.Visible)
+            {
+                _services.SceneEditor.DiscardUnsavedChanges();
+            }
+
             _unsavedDialog.Hide();
             var next = _pendingNavigation;
             _pendingNavigation = PendingNavigation.None;
@@ -122,11 +158,13 @@ public partial class MainController : Control
         switch (target)
         {
             case PendingNavigation.BackGallery:
-                _services.Editor.CloseEditor();
+                if (_editorScreen.Visible) _services.Editor.CloseEditor();
+                if (_sceneEditorScreen.Visible) _services.SceneEditor.CloseEditor();
                 ShowGallery();
                 break;
             case PendingNavigation.BackHome:
-                _services.Editor.CloseEditor();
+                if (_editorScreen.Visible) _services.Editor.CloseEditor();
+                if (_sceneEditorScreen.Visible) _services.SceneEditor.CloseEditor();
                 _services.Workspace.CloseProject();
                 ShowHome();
                 break;
@@ -139,6 +177,7 @@ public partial class MainController : Control
     private void ShowHome()
     {
         _editorScreen.Visible = false;
+        _sceneEditorScreen.Visible = false;
         _galleryScreen.Visible = false;
         _homeScreen.Visible = true;
         _homeScreen.RefreshRecents();
@@ -148,6 +187,7 @@ public partial class MainController : Control
     {
         _homeScreen.Visible = false;
         _editorScreen.Visible = false;
+        _sceneEditorScreen.Visible = false;
         _galleryScreen.Visible = true;
         _galleryScreen.RefreshGallery();
     }
@@ -156,7 +196,17 @@ public partial class MainController : Control
     {
         _homeScreen.Visible = false;
         _galleryScreen.Visible = false;
+        _sceneEditorScreen.Visible = false;
         _editorScreen.Visible = true;
         _editorScreen.OpenEditor(character, initialWarnings);
+    }
+
+    private void ShowSceneEditor(SceneDocument scene)
+    {
+        _homeScreen.Visible = false;
+        _galleryScreen.Visible = false;
+        _editorScreen.Visible = false;
+        _sceneEditorScreen.Visible = true;
+        _sceneEditorScreen.OpenEditor(scene);
     }
 }

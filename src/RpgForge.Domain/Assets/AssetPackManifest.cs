@@ -38,7 +38,11 @@ public sealed record AssetDefinition(
     string Author,
     string? SourceNotes = null,
     bool HidesHair = false,
-    string? TextureRelativePath = null)
+    string? TextureRelativePath = null,
+    string? ThumbnailRelativePath = null,
+    AssetFootprint? Footprint = null,
+    SceneInteractivityKind Interactivity = SceneInteractivityKind.None,
+    LightEmissionDefaults? DefaultLight = null)
 {
     public bool IsCompatibleWith(string silhouetteId) =>
         CompatibleSilhouettes.Any(s => string.Equals(s, silhouetteId, StringComparison.Ordinal));

@@ -11,7 +11,7 @@ public sealed class JsonProjectRepository : IProjectRepository
 {
     public const string ProjectFileName = "project.json";
     private const int LegacyM0SchemaVersion = 1;
-    private static readonly string[] ReservedSubfolders = ["characters", "scenes", "sessions"];
+    private static readonly string[] ReservedSubfolders = ["characters", "scenes", "sessions", "imports"];
 
     private static readonly JsonSerializerOptions SerializerOptions = new()
     {

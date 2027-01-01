@@ -4,6 +4,7 @@ using RpgForge.Application.Abstractions;
 using RpgForge.Domain.Assets;
 using RpgForge.Domain.Characters;
 using RpgForge.Domain.Common;
+using RpgForge.Domain.Scenes;
 using RpgForge.Infrastructure.Persistence;
 
 namespace RpgForge.Infrastructure.Assets;
@@ -345,6 +346,98 @@ public sealed class JsonAssetCatalog : IAssetCatalog
     public string? ResolvePackRoot(string assetId) =>
         !string.IsNullOrWhiteSpace(assetId) && _packRootByAssetId.TryGetValue(assetId, out var root) ? root : null;
 
+    public IReadOnlyList<AssetDefinition> GetSceneAssets(
+        SceneStructuralSlot? slot = null,
+        IReadOnlyCollection<string>? settingTags = null,
+        string? query = null,
+        Func<string, string>? labelResolver = null)
+    {
+        IEnumerable<AssetDefinition> results = _assets.Where(a =>
+            a.Category is AssetCategory.SceneStructure or AssetCategory.SceneProp);
+
+        if (slot is not null)
+        {
+            var wireSlot = slot.Value.ToWireValue();
+            results = results.Where(a => string.Equals(a.Slot, wireSlot, StringComparison.Ordinal));
+        }
+
+        if (settingTags is { Count: > 0 })
+        {
+            var tagSet = settingTags
+                .Where(t => !string.IsNullOrWhiteSpace(t))
+                .Select(t => t.Trim())
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+            if (tagSet.Count > 0)
+            {
+                results = results.Where(a => a.SettingTags.Any(t => tagSet.Contains(t)));
+            }
+        }
+
+        if (!string.IsNullOrWhiteSpace(query))
+        {
+            var needle = query.Trim();
+            results = results.Where(a =>
+            {
+                var label = labelResolver?.Invoke(a.DisplayNameKey) ?? a.DisplayNameKey;
+                return label.Contains(needle, StringComparison.OrdinalIgnoreCase) ||
+                       a.Id.Contains(needle, StringComparison.OrdinalIgnoreCase) ||
+                       a.DisplayNameKey.Contains(needle, StringComparison.OrdinalIgnoreCase) ||
+                       a.SettingTags.Any(t => t.Contains(needle, StringComparison.OrdinalIgnoreCase));
+            });
+        }
+
+        return results.ToArray();
+    }
+
+    public IReadOnlyList<AssetDefinition> GetCreatures(
+        IReadOnlyCollection<string>? settingTags = null,
+        string? query = null,
+        Func<string, string>? labelResolver = null)
+    {
+        IEnumerable<AssetDefinition> results = _assets.Where(a => a.Category == AssetCategory.Creature);
+
+        if (settingTags is { Count: > 0 })
+        {
+            var tagSet = settingTags
+                .Where(t => !string.IsNullOrWhiteSpace(t))
+                .Select(t => t.Trim())
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+            if (tagSet.Count > 0)
+            {
+                results = results.Where(a => a.SettingTags.Any(t => tagSet.Contains(t)));
+            }
+        }
+
+        if (!string.IsNullOrWhiteSpace(query))
+        {
+            var needle = query.Trim();
+            results = results.Where(a =>
+            {
+                var label = labelResolver?.Invoke(a.DisplayNameKey) ?? a.DisplayNameKey;
+                return label.Contains(needle, StringComparison.OrdinalIgnoreCase) ||
+                       a.Id.Contains(needle, StringComparison.OrdinalIgnoreCase) ||
+                       a.DisplayNameKey.Contains(needle, StringComparison.OrdinalIgnoreCase) ||
+                       a.SettingTags.Any(t => t.Contains(needle, StringComparison.OrdinalIgnoreCase));
+            });
+        }
+
+        return results.ToArray();
+    }
+
+    public string? ResolveThumbnailPath(string assetId)
+    {
+        var def = FindById(assetId);
+        if (def is null || string.IsNullOrWhiteSpace(def.ThumbnailRelativePath))
+        {
+            return null;
+        }
+
+        var root = ResolvePackRoot(assetId) ?? PackRootDirectory;
+        return SafePathValidator.CombineTextureUnderRoot(root, def.ThumbnailRelativePath);
+    }
+
     public string? ResolveRelativeModelPath(string assetId, string silhouetteId)
     {
         var def = FindById(assetId);
@@ -405,9 +498,19 @@ public sealed class JsonAssetCatalog : IAssetCatalog
             return Result<AssetDefinition>.Failure(ErrorCode.CatalogLoadFailed, "accessory_slot_or_bone");
         }
 
+        if (category is AssetCategory.SceneStructure or AssetCategory.SceneProp or AssetCategory.Creature)
+        {
+            if (!SceneSlotNames.TryParse(item.slot, out var sceneSlot) ||
+                !SceneSlotNames.IsValidForCategory(sceneSlot, category))
+            {
+                return Result<AssetDefinition>.Failure(ErrorCode.CatalogLoadFailed, "scene_slot");
+            }
+        }
+
         var hasDirectPath = !string.IsNullOrWhiteSpace(item.modelRelativePath);
         var hasMap = item.modelPathsBySilhouette is not null && item.modelPathsBySilhouette.Count > 0;
         var hasTexturePath = !string.IsNullOrWhiteSpace(item.textureRelativePath);
+        var hasThumbnailPath = !string.IsNullOrWhiteSpace(item.thumbnailRelativePath);
         if (!hasDirectPath && !hasMap && !hasTexturePath)
         {
             return Result<AssetDefinition>.Failure(ErrorCode.CatalogLoadFailed, "model_path_missing");
@@ -423,9 +526,71 @@ public sealed class JsonAssetCatalog : IAssetCatalog
             return Result<AssetDefinition>.Failure(ErrorCode.CatalogLoadFailed, "unsafe_texture_path");
         }
 
+        if (hasThumbnailPath && !SafePathValidator.IsSafeRelativeTexturePath(item.thumbnailRelativePath))
+        {
+            return Result<AssetDefinition>.Failure(ErrorCode.CatalogLoadFailed, "unsafe_thumbnail_path");
+        }
+
         if (category == AssetCategory.FaceLayer && !hasTexturePath)
         {
             return Result<AssetDefinition>.Failure(ErrorCode.CatalogLoadFailed, "texture_path_missing");
+        }
+
+        AssetFootprint? footprint = null;
+        if (item.footprint is not null)
+        {
+            var fpRes = AssetFootprint.Create(item.footprint.widthX, item.footprint.heightY, item.footprint.depthZ);
+            if (!fpRes.IsSuccess)
+            {
+                return Result<AssetDefinition>.Failure(fpRes.Error!);
+            }
+
+            footprint = fpRes.Value;
+        }
+
+        var interactivity = SceneInteractivityKind.None;
+        if (!string.IsNullOrWhiteSpace(item.interactivity))
+        {
+            if (!Enum.TryParse(item.interactivity, ignoreCase: false, out interactivity))
+            {
+                return Result<AssetDefinition>.Failure(ErrorCode.CatalogLoadFailed, "interactivity");
+            }
+        }
+
+        LightEmissionDefaults? defaultLight = null;
+        if (item.defaultLight is not null)
+        {
+            if (!Enum.TryParse<SceneLightKind>(item.defaultLight.kind, ignoreCase: false, out var lightKind))
+            {
+                return Result<AssetDefinition>.Failure(ErrorCode.CatalogLoadFailed, "default_light_kind");
+            }
+
+            var hexRes = HexColor.Create(item.defaultLight.colorHex);
+            if (!hexRes.IsSuccess)
+            {
+                return Result<AssetDefinition>.Failure(ErrorCode.CatalogLoadFailed, "default_light_color");
+            }
+
+            var lightRes = LightEmissionDefaults.Create(
+                lightKind,
+                hexRes.Value!,
+                item.defaultLight.intensity,
+                item.defaultLight.rangeMeters,
+                item.defaultLight.spotAngleDeg,
+                item.defaultLight.castShadow,
+                item.defaultLight.isDefaultOn,
+                item.defaultLight.offsetY);
+            if (!lightRes.IsSuccess)
+            {
+                return Result<AssetDefinition>.Failure(lightRes.Error!);
+            }
+
+            defaultLight = lightRes.Value;
+        }
+
+        if (interactivity == SceneInteractivityKind.LightSource && defaultLight is null)
+        {
+            return Result<AssetDefinition>.Failure(ErrorCode.CatalogLoadFailed, "default_light_missing");
         }
 
         Dictionary<string, string>? validatedMap = null;
@@ -457,7 +622,11 @@ public sealed class JsonAssetCatalog : IAssetCatalog
             item.author,
             item.sourceNotes,
             item.hidesHair,
-            item.textureRelativePath));
+            item.textureRelativePath,
+            item.thumbnailRelativePath,
+            footprint,
+            interactivity,
+            defaultLight));
     }
 
     private static Result<AppearancePresetDefinition> ValidatePreset(RawPreset? raw)
@@ -534,9 +703,32 @@ public sealed class JsonAssetCatalog : IAssetCatalog
         public string? modelRelativePath { get; set; }
         public Dictionary<string, string>? modelPathsBySilhouette { get; set; }
         public string? textureRelativePath { get; set; }
+        public string? thumbnailRelativePath { get; set; }
+        public RawFootprint? footprint { get; set; }
+        public string? interactivity { get; set; }
+        public RawDefaultLight? defaultLight { get; set; }
         public string? license { get; set; }
         public string? author { get; set; }
         public string? sourceNotes { get; set; }
+    }
+
+    private sealed class RawFootprint
+    {
+        public float widthX { get; set; }
+        public float heightY { get; set; }
+        public float depthZ { get; set; }
+    }
+
+    private sealed class RawDefaultLight
+    {
+        public string? kind { get; set; }
+        public string? colorHex { get; set; }
+        public float intensity { get; set; }
+        public float rangeMeters { get; set; }
+        public float spotAngleDeg { get; set; }
+        public bool castShadow { get; set; }
+        public bool isDefaultOn { get; set; }
+        public float offsetY { get; set; } = LightEmissionDefaults.DefaultOffsetY;
     }
 
     private sealed class RawPreset

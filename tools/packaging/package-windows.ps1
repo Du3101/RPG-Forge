@@ -165,9 +165,17 @@ if (Test-Path $StagingDir) {
 New-Item -ItemType Directory -Path $StagingDir -Force | Out-Null
 
 $exeTarget = Join-Path $StagingDir "RpgForge.exe"
+$pckTarget = Join-Path $StagingDir "RpgForge.pck"
 & $resolvedGodot --headless --path $PresentationDir --export-release "Windows Desktop (x64)" $exeTarget
-if ($LASTEXITCODE -ne 0 -or -not (Test-Path $exeTarget)) {
+if ($LASTEXITCODE -ne 0 -or -not (Test-Path $exeTarget) -or -not (Test-Path $pckTarget)) {
     Write-Host "ERRO: Falha na exportacao Godot Release." -ForegroundColor Red
+    exit 1
+}
+
+$publishedDll = Get-ChildItem -Path $StagingDir -Recurse -Filter "RpgForge.Presentation.dll" -ErrorAction SilentlyContinue | Select-Object -First 1
+$pckSize = (Get-Item -Path $pckTarget).Length
+if ($null -eq $publishedDll -and $pckSize -lt 20MB) {
+    Write-Host "ERRO: Assemblies .NET nao encontrados (nem soltos nem embutidos em RpgForge.pck: $pckSize bytes). Verifique src/RpgForge.Presentation/RpgForge.Presentation.sln." -ForegroundColor Red
     exit 1
 }
 
@@ -190,8 +198,21 @@ Get-ChildItem -Path $srcPacks -Directory | ForEach-Object {
 
 Write-Host "[5/5] Compactando pacote portavel .zip..." -ForegroundColor Cyan
 $zipPath = Join-Path $ResolvedOutputDir "RPG-Forge-$Version-win-x64-portable.zip"
-if (Test-Path $zipPath) { Remove-Item -Path $zipPath -Force }
-Compress-Archive -Path (Join-Path $StagingDir "*") -DestinationPath $zipPath -CompressionLevel Optimal
+$zipped = $false
+for ($attempt = 1; $attempt -le 6; $attempt++) {
+    try {
+        if (Test-Path $zipPath) { Remove-Item -Path $zipPath -Force }
+        Compress-Archive -Path (Join-Path $StagingDir "*") -DestinationPath $zipPath -CompressionLevel Optimal
+        $zipped = $true
+        break
+    }
+    catch {
+        if ($attempt -eq 6) { throw }
+        Write-Host "  Aguardando liberacao de arquivo (antivirus/SO) - tentativa $attempt/6..." -ForegroundColor Yellow
+        Start-Sleep -Seconds 2
+    }
+}
+if (-not $zipped) { exit 1 }
 Write-Host "  Pacote portavel: $zipPath" -ForegroundColor Green
 Write-Sha256File -FilePath $zipPath
 

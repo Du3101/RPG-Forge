@@ -10,49 +10,36 @@ namespace RpgForge.Application.Tests;
 
 public sealed class ProjectSaveAndRecoveryTests
 {
-    private sealed class FakeClock : IClock
-    {
-        public DateTimeOffset UtcNow { get; set; } = new(2026, 12, 31, 18, 0, 0, TimeSpan.Zero);
-    }
+    private sealed class FakeClock : IClock { public DateTimeOffset UtcNow { get; set; } = new(2027, 1, 1, 18, 0, 0, TimeSpan.Zero); }
+    private sealed class FakeIds : IIdGenerator { private int _i = 1; public Guid NewId() => Guid.Parse($"00000000-0000-0000-0000-{_i++:D12}"); }
 
-    private sealed class FakeIds : IIdGenerator
-    {
-        private int _i = 1;
-        public Guid NewId() => Guid.Parse($"00000000-0000-0000-0000-{_i++:D12}");
-    }
-
-    private sealed class MemoryRepo : IProjectRepository
+    private sealed class MemoryProjRepo : IProjectRepository
     {
         public Dictionary<string, ProjectDocument> Saved { get; } = new(StringComparer.OrdinalIgnoreCase);
         public Result NextSaveResult { get; set; } = Result.Success();
-        public TaskCompletionSource<bool>? SaveGate { get; set; }
-
-        public Task<Result> CreateAsync(ProjectDocument doc, string dir, CancellationToken ct = default)
-        {
-            Saved[dir] = doc;
-            return Task.FromResult(Result.Success());
-        }
-
+        public Task<Result> CreateAsync(ProjectDocument doc, string dir, CancellationToken ct = default) { Saved[dir] = doc; return Task.FromResult(Result.Success()); }
         public Task<Result<OpenProjectResult>> LoadAsync(string dir, CancellationToken ct = default) =>
             Saved.TryGetValue(dir, out var doc)
                 ? Task.FromResult(Result<OpenProjectResult>.Success(new OpenProjectResult(doc, [])))
                 : Task.FromResult(Result<OpenProjectResult>.Failure(ErrorCode.ProjectNotFound));
+        public Task<Result> SaveAsync(ProjectDocument doc, string dir, CancellationToken ct = default) { if (!NextSaveResult.IsSuccess) return Task.FromResult(NextSaveResult); Saved[dir] = doc; return Task.FromResult(Result.Success()); }
+    }
 
-        public async Task<Result> SaveAsync(ProjectDocument doc, string dir, CancellationToken ct = default)
+    private sealed class MemoryCharRepo : ICharacterRepository
+    {
+        public Dictionary<Guid, CharacterDocument> Saved { get; } = [];
+        public Result NextSaveResult { get; set; } = Result.Success();
+        public TaskCompletionSource<bool>? SaveGate { get; set; }
+        public Task<Result<CharacterListResult>> ListAsync(string dir, CancellationToken ct = default) => Task.FromResult(Result<CharacterListResult>.Success(new CharacterListResult(Saved.Values.ToArray(), [])));
+        public Task<Result<CharacterDocument>> LoadAsync(string dir, Guid id, CancellationToken ct = default) => Task.FromResult(Result<CharacterDocument>.Success(Saved[id]));
+        public async Task<Result> SaveAsync(string dir, CharacterDocument doc, CancellationToken ct = default)
         {
-            if (SaveGate is not null)
-            {
-                await SaveGate.Task;
-            }
-
-            if (!NextSaveResult.IsSuccess)
-            {
-                return NextSaveResult;
-            }
-
-            Saved[dir] = doc;
+            if (SaveGate is not null) await SaveGate.Task;
+            if (!NextSaveResult.IsSuccess) return NextSaveResult;
+            Saved[doc.Id] = doc;
             return Result.Success();
         }
+        public Task<Result> DeleteAsync(string dir, Guid id, CancellationToken ct = default) { Saved.Remove(id); return Task.FromResult(Result.Success()); }
     }
 
     private sealed class MemoryRecents : IRecentProjectsStore
@@ -63,83 +50,58 @@ public sealed class ProjectSaveAndRecoveryTests
     }
 
     [Fact]
-    public async Task SaveAndReopen_RestoresExactConfiguration()
+    public async Task SaveAndReopen_RestoresExactCharacterAndVisualProfile()
     {
-        var repo = new MemoryRepo();
+        var projRepo = new MemoryProjRepo();
+        var charRepo = new MemoryCharRepo();
         var clock = new FakeClock();
-        var service = new ProjectWorkspaceService(repo, new MemoryRecents(), new ProjectLifecycleTests.TestAssetCatalog(), clock, new FakeIds());
+        var ids = new FakeIds();
+        var ws = new ProjectWorkspaceService(projRepo, new MemoryRecents(), clock, ids);
 
-        var created = await service.CreateProjectAsync("RoundTrip", Path.GetTempPath());
-        var dir = service.CurrentState.ProjectDirectory!;
-        var id = created.Value!.Document.Id;
+        var created = await ws.CreateProjectAsync("RoundTripM1", Path.GetTempPath());
+        var dir = ws.CurrentState.ProjectDirectory!;
+        var project = created.Value!.Document;
+        var character = CharacterDocument.Create(Guid.NewGuid(), clock.UtcNow, clock.UtcNow, CharacterPose.Idle, CharacterAppearance.Default, CharacterSheet.Create("Dante", CharacterRole.Pc).Value!).Value!;
+        await charRepo.SaveAsync(dir, character);
 
-        service.ApplyCommand(new SelectSilhouetteCommand(Guid.NewGuid(), clock.UtcNow, null, id, BodySilhouetteId.BodyB));
-        service.ApplyCommand(new EquipGarmentCommand(Guid.NewGuid(), clock.UtcNow, null, id, ModularSlot.Upper, "core.m0.upper.tactical"));
-        service.ApplyCommand(new EquipGarmentCommand(Guid.NewGuid(), clock.UtcNow, null, id, ModularSlot.Lower, "core.m0.lower.jeans"));
-        service.ApplyCommand(new ToggleAccessoryCommand(Guid.NewGuid(), clock.UtcNow, null, id, "core.m0.acc.cap", true));
-        service.ApplyCommand(new ToggleAccessoryCommand(Guid.NewGuid(), clock.UtcNow, null, id, "core.m0.acc.backpack", true));
-        service.ApplyCommand(new SetVisualProfileCommand(Guid.NewGuid(), clock.UtcNow, null, id, VisualProfile.PsxSoft));
+        var editor = new CharacterEditorService(ws, projRepo, charRepo, new ProjectLifecycleTests.TestAssetCatalog(), clock);
+        editor.OpenCharacter(character, project);
 
-        Assert.True(service.CurrentState.IsDirty);
-        clock.UtcNow = clock.UtcNow.AddMinutes(5);
+        editor.ApplyCommand(new SelectSilhouetteCommand(Guid.NewGuid(), clock.UtcNow, null, project.Id, character.Id, BodySilhouetteId.BodyB));
+        editor.ApplyCommand(new SetHeightScaleCommand(Guid.NewGuid(), clock.UtcNow, null, project.Id, character.Id, 1.08f));
+        editor.ApplyCommand(new EquipGarmentCommand(Guid.NewGuid(), clock.UtcNow, null, project.Id, character.Id, ModularSlot.Hands, "core.m1.hands.leather_gloves"));
+        editor.ApplyCommand(new AddFreeFieldCommand(Guid.NewGuid(), clock.UtcNow, null, project.Id, character.Id, Guid.NewGuid(), "PV", "30/30"));
+        editor.ApplyCommand(new SetVisualProfileCommand(Guid.NewGuid(), clock.UtcNow, null, project.Id, VisualProfile.PsxSoft));
 
-        var save = await service.SaveProjectAsync();
-        Assert.True(save.IsSuccess);
-        Assert.False(service.CurrentState.IsDirty);
-        Assert.Equal(WorkspaceMode.Clean, service.CurrentState.Mode);
+        Assert.True(editor.CurrentState.IsDirty);
+        Assert.True((await editor.SaveAsync()).IsSuccess);
+        Assert.False(editor.CurrentState.IsDirty);
 
-        service.CloseProject();
-        var reopened = await service.OpenProjectAsync(dir);
-        Assert.True(reopened.IsSuccess);
-
-        var doc = reopened.Value!.Document;
-        Assert.Equal(VisualProfile.PsxSoft, doc.VisualProfile);
-        Assert.Equal(BodySilhouetteId.BodyB, doc.ProofCharacter.SilhouetteId);
-        Assert.Equal("core.m0.upper.tactical", doc.ProofCharacter.UpperPartId);
-        Assert.Equal("core.m0.lower.jeans", doc.ProofCharacter.LowerPartId);
-        Assert.Equal(["core.m0.acc.backpack", "core.m0.acc.cap"], doc.ProofCharacter.ActiveAccessoryIds);
+        Assert.Equal(VisualProfile.PsxSoft, projRepo.Saved[dir].VisualProfile);
+        Assert.Equal(BodySilhouetteId.BodyB, charRepo.Saved[character.Id].Appearance.SilhouetteId);
+        Assert.Equal(1.08f, charRepo.Saved[character.Id].Appearance.HeightScale);
+        Assert.Single(charRepo.Saved[character.Id].Sheet.FreeFields);
     }
 
     [Fact]
-    public async Task SaveFailure_PreservesDirtyAndPreviousSavedDocument()
+    public async Task SaveAsync_WhileSaving_BlocksDuplicateSave()
     {
-        var repo = new MemoryRepo();
+        var projRepo = new MemoryProjRepo();
+        var charRepo = new MemoryCharRepo { SaveGate = new TaskCompletionSource<bool>() };
         var clock = new FakeClock();
-        var service = new ProjectWorkspaceService(repo, new MemoryRecents(), new ProjectLifecycleTests.TestAssetCatalog(), clock, new FakeIds());
+        var ws = new ProjectWorkspaceService(projRepo, new MemoryRecents(), clock, new FakeIds());
+        var created = await ws.CreateProjectAsync("DoubleSaveM1", Path.GetTempPath());
+        var character = CharacterDocument.Create(Guid.NewGuid(), clock.UtcNow, clock.UtcNow, CharacterPose.Idle, CharacterAppearance.Default, CharacterSheet.Create("Eva", CharacterRole.Pc).Value!).Value!;
 
-        var created = await service.CreateProjectAsync("ReadOnlyTest", Path.GetTempPath());
-        var dir = service.CurrentState.ProjectDirectory!;
-        var originalSaved = repo.Saved[dir];
+        var editor = new CharacterEditorService(ws, projRepo, charRepo, new ProjectLifecycleTests.TestAssetCatalog(), clock);
+        editor.OpenCharacter(character, created.Value!.Document);
+        editor.ApplyCommand(new SetCharacterPoseCommand(Guid.NewGuid(), clock.UtcNow, null, created.Value.Document.Id, character.Id, CharacterPose.Walk));
 
-        service.ApplyCommand(new SetVisualProfileCommand(Guid.NewGuid(), clock.UtcNow, null, created.Value!.Document.Id, VisualProfile.PsxClassic));
-        repo.NextSaveResult = Result.Failure(ErrorCode.SaveFailedPermission);
+        var first = editor.SaveAsync();
+        Assert.True(editor.CurrentState.IsSaving);
+        Assert.False((await editor.SaveAsync()).IsSuccess);
 
-        var save = await service.SaveProjectAsync();
-        Assert.False(save.IsSuccess);
-        Assert.Equal(ErrorCode.SaveFailedPermission, save.Error?.Code);
-        Assert.Equal(WorkspaceMode.SaveError, service.CurrentState.Mode);
-        Assert.True(service.CurrentState.IsDirty);
-        Assert.Equal(originalSaved.VisualProfile, repo.Saved[dir].VisualProfile);
-
-        service.DiscardUnsavedChanges();
-        Assert.False(service.CurrentState.IsDirty);
-        Assert.Equal(VisualProfile.Clean, service.CurrentState.CurrentProject!.VisualProfile);
-    }
-
-    [Fact]
-    public async Task SaveProjectAsync_WhileSaving_BlocksDuplicateSave()
-    {
-        var repo = new MemoryRepo { SaveGate = new TaskCompletionSource<bool>() };
-        var service = new ProjectWorkspaceService(repo, new MemoryRecents(), new ProjectLifecycleTests.TestAssetCatalog(), new FakeClock(), new FakeIds());
-
-        await service.CreateProjectAsync("DoubleSave", Path.GetTempPath());
-        var first = service.SaveProjectAsync();
-        Assert.Equal(WorkspaceMode.Saving, service.CurrentState.Mode);
-
-        var second = await service.SaveProjectAsync();
-        Assert.False(second.IsSuccess);
-
-        repo.SaveGate.SetResult(true);
+        charRepo.SaveGate.SetResult(true);
         Assert.True((await first).IsSuccess);
     }
 }

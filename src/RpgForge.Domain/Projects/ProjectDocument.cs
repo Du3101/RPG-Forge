@@ -1,11 +1,10 @@
-using RpgForge.Domain.Characters;
 using RpgForge.Domain.Common;
 
 namespace RpgForge.Domain.Projects;
 
 public sealed record ProjectDocument
 {
-    public const int CurrentSchemaVersion = 1;
+    public const int CurrentSchemaVersion = 2;
 
     public int SchemaVersion { get; }
     public Guid Id { get; }
@@ -13,24 +12,6 @@ public sealed record ProjectDocument
     public DateTimeOffset CreatedAtUtc { get; }
     public DateTimeOffset UpdatedAtUtc { get; }
     public VisualProfile VisualProfile { get; }
-    public ModularCharacterConfig ProofCharacter { get; }
-
-    public bool Equals(ProjectDocument? other)
-    {
-        if (ReferenceEquals(this, other)) return true;
-        if (other is null) return false;
-
-        return SchemaVersion == other.SchemaVersion &&
-               Id == other.Id &&
-               Name == other.Name &&
-               CreatedAtUtc == other.CreatedAtUtc &&
-               UpdatedAtUtc == other.UpdatedAtUtc &&
-               VisualProfile == other.VisualProfile &&
-               ProofCharacter == other.ProofCharacter;
-    }
-
-    public override int GetHashCode() =>
-        HashCode.Combine(SchemaVersion, Id, Name, CreatedAtUtc, UpdatedAtUtc, VisualProfile, ProofCharacter);
 
     private ProjectDocument(
         int schemaVersion,
@@ -38,8 +19,7 @@ public sealed record ProjectDocument
         ProjectName name,
         DateTimeOffset createdAtUtc,
         DateTimeOffset updatedAtUtc,
-        VisualProfile visualProfile,
-        ModularCharacterConfig proofCharacter)
+        VisualProfile visualProfile)
     {
         SchemaVersion = schemaVersion;
         Id = id;
@@ -47,7 +27,6 @@ public sealed record ProjectDocument
         CreatedAtUtc = createdAtUtc;
         UpdatedAtUtc = updatedAtUtc;
         VisualProfile = visualProfile;
-        ProofCharacter = proofCharacter;
     }
 
     public static Result<ProjectDocument> Create(
@@ -56,7 +35,6 @@ public sealed record ProjectDocument
         DateTimeOffset createdAtUtc,
         DateTimeOffset updatedAtUtc,
         VisualProfile visualProfile,
-        ModularCharacterConfig proofCharacter,
         int schemaVersion = CurrentSchemaVersion)
     {
         if (schemaVersion != CurrentSchemaVersion)
@@ -86,20 +64,16 @@ public sealed record ProjectDocument
                 name,
                 createdAtUtc.ToUniversalTime(),
                 updatedAtUtc.ToUniversalTime(),
-                visualProfile,
-                proofCharacter));
+                visualProfile));
     }
 
     public ProjectDocument WithVisualProfile(VisualProfile profile) =>
-        new(SchemaVersion, Id, Name, CreatedAtUtc, UpdatedAtUtc, profile, ProofCharacter);
-
-    public ProjectDocument WithProofCharacter(ModularCharacterConfig character) =>
-        new(SchemaVersion, Id, Name, CreatedAtUtc, UpdatedAtUtc, VisualProfile, character);
+        new(SchemaVersion, Id, Name, CreatedAtUtc, UpdatedAtUtc, profile);
 
     public ProjectDocument WithUpdatedTimestamp(DateTimeOffset updatedAtUtc)
     {
         var utc = updatedAtUtc.ToUniversalTime();
         var clamped = utc < CreatedAtUtc ? CreatedAtUtc : utc;
-        return new(SchemaVersion, Id, Name, CreatedAtUtc, clamped, VisualProfile, ProofCharacter);
+        return new(SchemaVersion, Id, Name, CreatedAtUtc, clamped, VisualProfile);
     }
 }

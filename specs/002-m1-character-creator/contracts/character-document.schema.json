@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rpgforge.local/schemas/character-document.v1.schema.json",
+  "title": "RPG Forge Project v2, Character Document v1, and Export Package v1",
+  "description": "Esquemas JSON oficiais do Marco M1 para project.json (v2), characters/<id>.json (v1) e .rpgchar.json (v1).",
+  "type": "object",
+  "$defs": {
+    "hexColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "assetId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,99}$"
+    },
+    "visualProfile": {
+      "type": "string",
+      "enum": ["Clean", "PsxSoft", "PsxClassic"]
+    },
+    "characterRole": {
+      "type": "string",
+      "enum": ["Pc", "Npc", "Enemy"]
+    },
+    "characterPose": {
+      "type": "string",
+      "enum": ["Idle", "Walk", "Neutral", "Combat", "Seated", "Prone"]
+    },
+    "faceConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["headId", "eyesId", "eyebrowsId", "mouthId"],
+      "properties": {
+        "headId": { "$ref": "#/$defs/assetId" },
+        "eyesId": { "$ref": "#/$defs/assetId" },
+        "eyebrowsId": { "$ref": "#/$defs/assetId" },
+        "mouthId": { "$ref": "#/$defs/assetId" },
+        "detailId": {
+          "type": ["string", "null"],
+          "pattern": "^[a-z0-9][a-z0-9._-]{2,99}$"
+        }
+      }
+    },
+    "colorPalette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skinHex",
+        "eyesHex",
+        "hairHex",
+        "upperHex",
+        "lowerHex",
+        "handsHex",
+        "feetHex",
+        "accessoryHex"
+      ],
+      "properties": {
+        "skinHex": { "$ref": "#/$defs/hexColor" },
+        "eyesHex": { "$ref": "#/$defs/hexColor" },
+        "hairHex": { "$ref": "#/$defs/hexColor" },
+        "upperHex": { "$ref": "#/$defs/hexColor" },
+        "lowerHex": { "$ref": "#/$defs/hexColor" },
+        "handsHex": { "$ref": "#/$defs/hexColor" },
+        "feetHex": { "$ref": "#/$defs/hexColor" },
+        "accessoryHex": { "$ref": "#/$defs/hexColor" }
+      }
+    },
+    "characterAppearance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "silhouetteId",
+        "heightScale",
+        "face",
+        "upperPartId",
+        "lowerPartId",
+        "handsPartId",
+        "feetPartId",
+        "activeAccessoryIds",
+        "colors"
+      ],
+      "properties": {
+        "silhouetteId": { "type": "string", "enum": ["body_a", "body_b"] },
+        "heightScale": { "type": "number", "minimum": 0.85, "maximum": 1.15 },
+        "face": { "$ref": "#/$defs/faceConfig" },
+        "upperPartId": { "$ref": "#/$defs/assetId" },
+        "lowerPartId": { "$ref": "#/$defs/assetId" },
+        "handsPartId": { "$ref": "#/$defs/assetId" },
+        "feetPartId": { "$ref": "#/$defs/assetId" },
+        "activeAccessoryIds": {
+          "type": "array",
+          "maxItems": 5,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/assetId" }
+        },
+        "colors": { "$ref": "#/$defs/colorPalette" }
+      }
+    },
+    "freeFieldEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "key", "value"],
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "key": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "value": { "type": "string", "maxLength": 240 }
+      }
+    },
+    "characterSheet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "role",
+        "age",
+        "occupation",
+        "physicalDescription",
+        "personality",
+        "backstory",
+        "equipment",
+        "notes",
+        "freeFields"
+      ],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "role": { "$ref": "#/$defs/characterRole" },
+        "age": { "type": "string", "maxLength": 40 },
+        "occupation": { "type": "string", "maxLength": 80 },
+        "physicalDescription": { "type": "string", "maxLength": 1000 },
+        "personality": { "type": "string", "maxLength": 1000 },
+        "backstory": { "type": "string", "maxLength": 4000 },
+        "equipment": { "type": "string", "maxLength": 2000 },
+        "notes": { "type": "string", "maxLength": 4000 },
+        "freeFields": {
+          "type": "array",
+          "maxItems": 50,
+          "items": { "$ref": "#/$defs/freeFieldEntry" }
+        }
+      }
+    },
+    "projectDocumentV2": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "id", "name", "createdAtUtc", "updatedAtUtc", "visualProfile"],
+      "properties": {
+        "schemaVersion": { "type": "integer", "const": 2 },
+        "id": { "type": "string", "format": "uuid" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "createdAtUtc": { "type": "string", "format": "date-time" },
+        "updatedAtUtc": { "type": "string", "format": "date-time" },
+        "visualProfile": { "$ref": "#/$defs/visualProfile" }
+      }
+    },
+    "characterDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "id",
+        "createdAtUtc",
+        "updatedAtUtc",
+        "preferredPose",
+        "appearance",
+        "sheet"
+      ],
+      "properties": {
+        "schemaVersion": { "type": "integer", "const": 1 },
+        "id": { "type": "string", "format": "uuid" },
+        "createdAtUtc": { "type": "string", "format": "date-time" },
+        "updatedAtUtc": { "type": "string", "format": "date-time" },
+        "preferredPose": { "$ref": "#/$defs/characterPose" },
+        "appearance": { "$ref": "#/$defs/characterAppearance" },
+        "sheet": { "$ref": "#/$defs/characterSheet" }
+      }
+    },
+    "characterExportPackage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "format", "exportedAtUtc", "character"],
+      "properties": {
+        "schemaVersion": { "type": "integer", "const": 1 },
+        "format": { "type": "string", "const": "rpgforge-character-export" },
+        "exportedAtUtc": { "type": "string", "format": "date-time" },
+        "character": { "$ref": "#/$defs/characterDocument" }
+      }
+    }
+  }
+}

@@ -16,14 +16,27 @@ public enum ErrorCode
     NoOpenProject,
     AssetNotFound,
     IncompatibleAsset,
-    CatalogLoadFailed
+    CatalogLoadFailed,
+    CharacterNotFound,
+    CharacterFileCorrupted,
+    CharacterNameEmpty,
+    CharacterNameTooLong,
+    InvalidHeightScale,
+    InvalidColorFormat,
+    FreeFieldKeyEmpty,
+    FreeFieldLimitExceeded,
+    ImportFileInvalid,
+    ExportFailedIo
 }
 
 public enum WarningCode
 {
     RecentProjectsCorrupted,
     MissingAssetFallbackApplied,
-    ProjectSubfoldersReadOnly
+    ProjectSubfoldersReadOnly,
+    ProjectMigratedFromM0,
+    ProjectMigratedReadOnly,
+    SomeCharactersCorrupted
 }
 
 public sealed record AppError(

@@ -15,20 +15,12 @@ public sealed class JsonProjectRepositoryTests : IDisposable
     private static ProjectDocument CreateSampleDocument(string name = "Mesa Teste")
     {
         var now = new DateTimeOffset(2026, 12, 31, 15, 0, 0, TimeSpan.Zero);
-        var character = ModularCharacterConfig.Create(
-            Guid.NewGuid(),
-            BodySilhouetteId.BodyA,
-            "core.m0.upper.jacket",
-            "core.m0.lower.jeans",
-            ["core.m0.acc.cap"]).Value!;
-
         return ProjectDocument.Create(
             Guid.NewGuid(),
             ProjectName.Create(name).Value!,
             now,
             now,
-            VisualProfile.Clean,
-            character).Value!;
+            VisualProfile.Clean).Value!;
     }
 
     [Fact]
@@ -63,6 +55,7 @@ public sealed class JsonProjectRepositoryTests : IDisposable
 
         var loaded = await repo.LoadAsync(projectDir);
         Assert.True(loaded.IsSuccess);
+        Assert.Equal(2, loaded.Value!.Document.SchemaVersion);
         Assert.True(Directory.Exists(Path.Combine(projectDir, "scenes")));
         Assert.True(Directory.Exists(Path.Combine(projectDir, "sessions")));
         Assert.Empty(loaded.Value!.Warnings);

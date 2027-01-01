@@ -1,0 +1,183 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/Gallery/ProjectGalleryController.cs" id="1_gal"]
+
+[node name="ProjectGalleryScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gal")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.07, 0.08, 0.1, 1)
+
+[node name="OuterMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 20
+
+[node name="RootVBox" type="VBoxContainer" parent="OuterMargin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TopBar" type="PanelContainer" parent="OuterMargin/RootVBox"]
+layout_mode = 2
+
+[node name="TopRow" type="HBoxContainer" parent="OuterMargin/RootVBox/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BackHomeButton" type="Button" parent="OuterMargin/RootVBox/TopBar/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TitleBox" type="VBoxContainer" parent="OuterMargin/RootVBox/TopBar/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ProjectTitleLabel" type="Label" parent="OuterMargin/RootVBox/TopBar/TopRow/TitleBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="GallerySubtitleLabel" type="Label" parent="OuterMargin/RootVBox/TopBar/TopRow/TitleBox"]
+unique_name_in_owner = true
+modulate = Color(0.64, 0.7, 0.8, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+
+[node name="BusyLabel" type="Label" parent="OuterMargin/RootVBox/TopBar/TopRow"]
+unique_name_in_owner = true
+visible = false
+modulate = Color(0.75, 0.85, 1, 1)
+layout_mode = 2
+
+[node name="ImportButton" type="Button" parent="OuterMargin/RootVBox/TopBar/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CreateCharacterButton" type="Button" parent="OuterMargin/RootVBox/TopBar/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="WarningBanner" type="PanelContainer" parent="OuterMargin/RootVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="WarningRow" type="HBoxContainer" parent="OuterMargin/RootVBox/WarningBanner"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="WarningLabel" type="Label" parent="OuterMargin/RootVBox/WarningBanner/WarningRow"]
+unique_name_in_owner = true
+modulate = Color(1, 0.86, 0.52, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="DismissWarningButton" type="Button" parent="OuterMargin/RootVBox/WarningBanner/WarningRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="FilterBar" type="HBoxContainer" parent="OuterMargin/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SearchEdit" type="LineEdit" parent="OuterMargin/RootVBox/FilterBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RoleFilterOption" type="OptionButton" parent="OuterMargin/RootVBox/FilterBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+
+[node name="ClearFiltersButton" type="Button" parent="OuterMargin/RootVBox/FilterBar"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="GalleryScroll" type="ScrollContainer" parent="OuterMargin/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="GalleryContent" type="VBoxContainer" parent="OuterMargin/RootVBox/GalleryScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="EmptyStatePanel" type="PanelContainer" parent="OuterMargin/RootVBox/GalleryScroll/GalleryContent"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="EmptyVBox" type="VBoxContainer" parent="OuterMargin/RootVBox/GalleryScroll/GalleryContent/EmptyStatePanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="EmptyTitleLabel" type="Label" parent="OuterMargin/RootVBox/GalleryScroll/GalleryContent/EmptyStatePanel/EmptyVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 18
+
+[node name="EmptyHintLabel" type="Label" parent="OuterMargin/RootVBox/GalleryScroll/GalleryContent/EmptyStatePanel/EmptyVBox"]
+unique_name_in_owner = true
+modulate = Color(0.68, 0.72, 0.8, 1)
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CardsGrid" type="GridContainer" parent="OuterMargin/RootVBox/GalleryScroll/GalleryContent"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+columns = 3
+
+[node name="ToastBanner" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -360.0
+offset_top = 18.0
+offset_right = -24.0
+offset_bottom = 62.0
+grow_horizontal = 0
+
+[node name="ToastLabel" type="Label" parent="ToastBanner"]
+unique_name_in_owner = true
+modulate = Color(0.6, 0.92, 0.7, 1)
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="DeleteConfirmDialog" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+size = Vector2i(460, 155)
+
+[node name="ErrorDialog" type="AcceptDialog" parent="."]
+unique_name_in_owner = true
+size = Vector2i(460, 150)

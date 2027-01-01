@@ -1,17 +1,26 @@
 {
   "schemaVersion": 1,
   "packId": "core-m0",
-  "packVersion": "1.0.0",
+  "packVersion": "2.0.0",
   "displayNameKey": "asset.pack.core_m0",
   "license": "Proprietary-Original",
-  "rigContractVersion": "1.0.0",
+  "rigContractVersion": "2.0.0",
   "assets": [
     {
       "id": "core.m0.silhouette.body_a",
       "displayNameKey": "asset.silhouette.body_a",
       "category": "CharacterSilhouette",
-      "settingTags": ["contemporary", "horror", "paranormal", "tactical"],
-      "compatibleSilhouettes": ["body_a"],
+      "settingTags": [
+        "urban",
+        "contemporary",
+        "horror",
+        "paranormal",
+        "medieval",
+        "sci_fi"
+      ],
+      "compatibleSilhouettes": [
+        "body_a"
+      ],
       "modelRelativePath": "models/body_a_base.glb",
       "license": "Proprietary-Original",
       "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
@@ -20,9 +29,302 @@
       "id": "core.m0.silhouette.body_b",
       "displayNameKey": "asset.silhouette.body_b",
       "category": "CharacterSilhouette",
-      "settingTags": ["contemporary", "horror", "paranormal", "tactical"],
-      "compatibleSilhouettes": ["body_b"],
+      "settingTags": [
+        "urban",
+        "contemporary",
+        "horror",
+        "paranormal",
+        "medieval",
+        "sci_fi"
+      ],
+      "compatibleSilhouettes": [
+        "body_b"
+      ],
       "modelRelativePath": "models/body_b_base.glb",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.head.classic",
+      "displayNameKey": "asset.head.classic",
+      "category": "CharacterHead",
+      "settingTags": [
+        "urban",
+        "medieval",
+        "sci_fi"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelPathsBySilhouette": {
+        "body_a": "models/head_classic_body_a.glb",
+        "body_b": "models/head_classic_body_b.glb"
+      },
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.head.angular",
+      "displayNameKey": "asset.head.angular",
+      "category": "CharacterHead",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk",
+        "tactical"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelPathsBySilhouette": {
+        "body_a": "models/head_angular_body_a.glb",
+        "body_b": "models/head_angular_body_b.glb"
+      },
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.head.round",
+      "displayNameKey": "asset.head.round",
+      "category": "CharacterHead",
+      "settingTags": [
+        "urban",
+        "medieval",
+        "fantasy"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelPathsBySilhouette": {
+        "body_a": "models/head_round_body_a.glb",
+        "body_b": "models/head_round_body_b.glb"
+      },
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.face.eyes.determined",
+      "displayNameKey": "asset.face.eyes.determined",
+      "category": "FaceLayer",
+      "slot": "eyes",
+      "settingTags": [
+        "urban",
+        "medieval",
+        "sci_fi"
+      ],
+      "textureRelativePath": "textures/face/eyes_determined.png",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.face.eyes.sharp",
+      "displayNameKey": "asset.face.eyes.sharp",
+      "category": "FaceLayer",
+      "slot": "eyes",
+      "settingTags": [
+        "urban",
+        "medieval",
+        "sci_fi"
+      ],
+      "textureRelativePath": "textures/face/eyes_sharp.png",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.face.eyes.wide",
+      "displayNameKey": "asset.face.eyes.wide",
+      "category": "FaceLayer",
+      "slot": "eyes",
+      "settingTags": [
+        "urban",
+        "medieval",
+        "sci_fi"
+      ],
+      "textureRelativePath": "textures/face/eyes_wide.png",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.face.eyes.tired",
+      "displayNameKey": "asset.face.eyes.tired",
+      "category": "FaceLayer",
+      "slot": "eyes",
+      "settingTags": [
+        "urban",
+        "medieval",
+        "sci_fi"
+      ],
+      "textureRelativePath": "textures/face/eyes_tired.png",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.face.brows.neutral",
+      "displayNameKey": "asset.face.brows.neutral",
+      "category": "FaceLayer",
+      "slot": "eyebrows",
+      "settingTags": [
+        "urban",
+        "medieval",
+        "sci_fi"
+      ],
+      "textureRelativePath": "textures/face/brows_neutral.png",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.face.brows.serious",
+      "displayNameKey": "asset.face.brows.serious",
+      "category": "FaceLayer",
+      "slot": "eyebrows",
+      "settingTags": [
+        "urban",
+        "medieval",
+        "sci_fi"
+      ],
+      "textureRelativePath": "textures/face/brows_serious.png",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.face.brows.arched",
+      "displayNameKey": "asset.face.brows.arched",
+      "category": "FaceLayer",
+      "slot": "eyebrows",
+      "settingTags": [
+        "urban",
+        "medieval",
+        "sci_fi"
+      ],
+      "textureRelativePath": "textures/face/brows_arched.png",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.face.brows.thick",
+      "displayNameKey": "asset.face.brows.thick",
+      "category": "FaceLayer",
+      "slot": "eyebrows",
+      "settingTags": [
+        "urban",
+        "medieval",
+        "sci_fi"
+      ],
+      "textureRelativePath": "textures/face/brows_thick.png",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.face.mouth.neutral",
+      "displayNameKey": "asset.face.mouth.neutral",
+      "category": "FaceLayer",
+      "slot": "mouth",
+      "settingTags": [
+        "urban",
+        "medieval",
+        "sci_fi"
+      ],
+      "textureRelativePath": "textures/face/mouth_neutral.png",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.face.mouth.smile",
+      "displayNameKey": "asset.face.mouth.smile",
+      "category": "FaceLayer",
+      "slot": "mouth",
+      "settingTags": [
+        "urban",
+        "medieval",
+        "sci_fi"
+      ],
+      "textureRelativePath": "textures/face/mouth_smile.png",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.face.mouth.stern",
+      "displayNameKey": "asset.face.mouth.stern",
+      "category": "FaceLayer",
+      "slot": "mouth",
+      "settingTags": [
+        "urban",
+        "medieval",
+        "sci_fi"
+      ],
+      "textureRelativePath": "textures/face/mouth_stern.png",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.face.mouth.open",
+      "displayNameKey": "asset.face.mouth.open",
+      "category": "FaceLayer",
+      "slot": "mouth",
+      "settingTags": [
+        "urban",
+        "medieval",
+        "sci_fi"
+      ],
+      "textureRelativePath": "textures/face/mouth_open.png",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.face.detail.beard",
+      "displayNameKey": "asset.face.detail.beard",
+      "category": "FaceLayer",
+      "slot": "detail",
+      "settingTags": [
+        "urban",
+        "medieval",
+        "sci_fi"
+      ],
+      "textureRelativePath": "textures/face/detail_beard.png",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.face.detail.scar",
+      "displayNameKey": "asset.face.detail.scar",
+      "category": "FaceLayer",
+      "slot": "detail",
+      "settingTags": [
+        "urban",
+        "medieval",
+        "sci_fi"
+      ],
+      "textureRelativePath": "textures/face/detail_scar.png",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.face.detail.makeup",
+      "displayNameKey": "asset.face.detail.makeup",
+      "category": "FaceLayer",
+      "slot": "detail",
+      "settingTags": [
+        "urban",
+        "medieval",
+        "sci_fi"
+      ],
+      "textureRelativePath": "textures/face/detail_makeup.png",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.face.detail.freckles",
+      "displayNameKey": "asset.face.detail.freckles",
+      "category": "FaceLayer",
+      "slot": "detail",
+      "settingTags": [
+        "urban",
+        "medieval",
+        "sci_fi"
+      ],
+      "textureRelativePath": "textures/face/detail_freckles.png",
       "license": "Proprietary-Original",
       "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
     },
@@ -30,39 +332,142 @@
       "id": "core.m0.upper.jacket",
       "displayNameKey": "asset.upper.jacket",
       "category": "CharacterSegment",
-      "settingTags": ["contemporary", "horror", "paranormal"],
       "slot": "upper",
-      "compatibleSilhouettes": ["body_a", "body_b"],
+      "settingTags": [
+        "urban",
+        "contemporary",
+        "horror",
+        "paranormal"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
       "modelPathsBySilhouette": {
         "body_a": "models/upper_jacket_body_a.glb",
         "body_b": "models/upper_jacket_body_b.glb"
       },
       "license": "Proprietary-Original",
-      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py",
-      "sourceNotes": "Inspirada na silhueta de jaqueta e camisa de Ref1.webp"
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
     },
     {
       "id": "core.m0.upper.tactical",
       "displayNameKey": "asset.upper.tactical",
       "category": "CharacterSegment",
-      "settingTags": ["tactical", "paranormal", "sci_fi", "cyberpunk"],
       "slot": "upper",
-      "compatibleSilhouettes": ["body_a", "body_b"],
+      "settingTags": [
+        "sci_fi",
+        "tactical",
+        "paranormal",
+        "cyberpunk"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
       "modelPathsBySilhouette": {
         "body_a": "models/upper_tactical_body_a.glb",
         "body_b": "models/upper_tactical_body_b.glb"
       },
       "license": "Proprietary-Original",
-      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py",
-      "sourceNotes": "Inspirada na silhueta tática de Ref2.webp"
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.upper.tunic",
+      "displayNameKey": "asset.upper.tunic",
+      "category": "CharacterSegment",
+      "slot": "upper",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelPathsBySilhouette": {
+        "body_a": "models/upper_tunic_body_a.glb",
+        "body_b": "models/upper_tunic_body_b.glb"
+      },
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.upper.gambeson",
+      "displayNameKey": "asset.upper.gambeson",
+      "category": "CharacterSegment",
+      "slot": "upper",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelPathsBySilhouette": {
+        "body_a": "models/upper_gambeson_body_a.glb",
+        "body_b": "models/upper_gambeson_body_b.glb"
+      },
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.upper.cyber_coat",
+      "displayNameKey": "asset.upper.cyber_coat",
+      "category": "CharacterSegment",
+      "slot": "upper",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelPathsBySilhouette": {
+        "body_a": "models/upper_cyber_coat_body_a.glb",
+        "body_b": "models/upper_cyber_coat_body_b.glb"
+      },
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.upper.hoodie",
+      "displayNameKey": "asset.upper.hoodie",
+      "category": "CharacterSegment",
+      "slot": "upper",
+      "settingTags": [
+        "urban",
+        "contemporary",
+        "horror"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelPathsBySilhouette": {
+        "body_a": "models/upper_hoodie_body_a.glb",
+        "body_b": "models/upper_hoodie_body_b.glb"
+      },
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
     },
     {
       "id": "core.m0.lower.jeans",
       "displayNameKey": "asset.lower.jeans",
       "category": "CharacterSegment",
-      "settingTags": ["contemporary", "horror", "paranormal"],
       "slot": "lower",
-      "compatibleSilhouettes": ["body_a", "body_b"],
+      "settingTags": [
+        "urban",
+        "contemporary",
+        "horror",
+        "paranormal"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
       "modelPathsBySilhouette": {
         "body_a": "models/lower_jeans_body_a.glb",
         "body_b": "models/lower_jeans_body_b.glb"
@@ -74,9 +479,17 @@
       "id": "core.m0.lower.tactical",
       "displayNameKey": "asset.lower.tactical",
       "category": "CharacterSegment",
-      "settingTags": ["tactical", "paranormal", "sci_fi", "cyberpunk"],
       "slot": "lower",
-      "compatibleSilhouettes": ["body_a", "body_b"],
+      "settingTags": [
+        "sci_fi",
+        "tactical",
+        "paranormal",
+        "cyberpunk"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
       "modelPathsBySilhouette": {
         "body_a": "models/lower_tactical_body_a.glb",
         "body_b": "models/lower_tactical_body_b.glb"
@@ -85,14 +498,450 @@
       "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
     },
     {
+      "id": "core.m1.lower.medieval_trousers",
+      "displayNameKey": "asset.lower.medieval_trousers",
+      "category": "CharacterSegment",
+      "slot": "lower",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelPathsBySilhouette": {
+        "body_a": "models/lower_medieval_trousers_body_a.glb",
+        "body_b": "models/lower_medieval_trousers_body_b.glb"
+      },
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.lower.greaves_pants",
+      "displayNameKey": "asset.lower.greaves_pants",
+      "category": "CharacterSegment",
+      "slot": "lower",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelPathsBySilhouette": {
+        "body_a": "models/lower_greaves_pants_body_a.glb",
+        "body_b": "models/lower_greaves_pants_body_b.glb"
+      },
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.lower.cyber_cargo",
+      "displayNameKey": "asset.lower.cyber_cargo",
+      "category": "CharacterSegment",
+      "slot": "lower",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelPathsBySilhouette": {
+        "body_a": "models/lower_cyber_cargo_body_a.glb",
+        "body_b": "models/lower_cyber_cargo_body_b.glb"
+      },
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.hands.bare",
+      "displayNameKey": "asset.hands.bare",
+      "category": "CharacterSegment",
+      "slot": "hands",
+      "settingTags": [
+        "urban",
+        "medieval",
+        "sci_fi",
+        "fantasy",
+        "contemporary",
+        "cyberpunk"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelPathsBySilhouette": {
+        "body_a": "models/hands_bare_body_a.glb",
+        "body_b": "models/hands_bare_body_b.glb"
+      },
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.hands.leather_gloves",
+      "displayNameKey": "asset.hands.leather_gloves",
+      "category": "CharacterSegment",
+      "slot": "hands",
+      "settingTags": [
+        "urban",
+        "medieval",
+        "horror",
+        "fantasy"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelPathsBySilhouette": {
+        "body_a": "models/hands_leather_gloves_body_a.glb",
+        "body_b": "models/hands_leather_gloves_body_b.glb"
+      },
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.hands.gauntlets",
+      "displayNameKey": "asset.hands.gauntlets",
+      "category": "CharacterSegment",
+      "slot": "hands",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelPathsBySilhouette": {
+        "body_a": "models/hands_gauntlets_body_a.glb",
+        "body_b": "models/hands_gauntlets_body_b.glb"
+      },
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.hands.cyber_gloves",
+      "displayNameKey": "asset.hands.cyber_gloves",
+      "category": "CharacterSegment",
+      "slot": "hands",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk",
+        "tactical"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelPathsBySilhouette": {
+        "body_a": "models/hands_cyber_gloves_body_a.glb",
+        "body_b": "models/hands_cyber_gloves_body_b.glb"
+      },
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.feet.boots_urban",
+      "displayNameKey": "asset.feet.boots_urban",
+      "category": "CharacterSegment",
+      "slot": "feet",
+      "settingTags": [
+        "urban",
+        "contemporary",
+        "horror",
+        "paranormal"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelPathsBySilhouette": {
+        "body_a": "models/feet_boots_urban_body_a.glb",
+        "body_b": "models/feet_boots_urban_body_b.glb"
+      },
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.feet.boots_tactical",
+      "displayNameKey": "asset.feet.boots_tactical",
+      "category": "CharacterSegment",
+      "slot": "feet",
+      "settingTags": [
+        "sci_fi",
+        "tactical",
+        "paranormal"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelPathsBySilhouette": {
+        "body_a": "models/feet_boots_tactical_body_a.glb",
+        "body_b": "models/feet_boots_tactical_body_b.glb"
+      },
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.feet.boots_medieval",
+      "displayNameKey": "asset.feet.boots_medieval",
+      "category": "CharacterSegment",
+      "slot": "feet",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelPathsBySilhouette": {
+        "body_a": "models/feet_boots_medieval_body_a.glb",
+        "body_b": "models/feet_boots_medieval_body_b.glb"
+      },
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.feet.boots_cyber",
+      "displayNameKey": "asset.feet.boots_cyber",
+      "category": "CharacterSegment",
+      "slot": "feet",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelPathsBySilhouette": {
+        "body_a": "models/feet_boots_cyber_body_a.glb",
+        "body_b": "models/feet_boots_cyber_body_b.glb"
+      },
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.hair.short",
+      "displayNameKey": "asset.hair.short",
+      "category": "CharacterAccessory",
+      "slot": "hair",
+      "attachBone": "Head",
+      "hidesHair": false,
+      "settingTags": [
+        "urban",
+        "medieval",
+        "sci_fi"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelRelativePath": "models/acc_hair_short.glb",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.hair.ponytail",
+      "displayNameKey": "asset.hair.ponytail",
+      "category": "CharacterAccessory",
+      "slot": "hair",
+      "attachBone": "Head",
+      "hidesHair": false,
+      "settingTags": [
+        "urban",
+        "medieval",
+        "fantasy"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelRelativePath": "models/acc_hair_ponytail.glb",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.hair.bob",
+      "displayNameKey": "asset.hair.bob",
+      "category": "CharacterAccessory",
+      "slot": "hair",
+      "attachBone": "Head",
+      "hidesHair": false,
+      "settingTags": [
+        "urban",
+        "contemporary",
+        "cyberpunk"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelRelativePath": "models/acc_hair_bob.glb",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.hair.mohawk",
+      "displayNameKey": "asset.hair.mohawk",
+      "category": "CharacterAccessory",
+      "slot": "hair",
+      "attachBone": "Head",
+      "hidesHair": false,
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk",
+        "horror"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelRelativePath": "models/acc_hair_mohawk.glb",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
       "id": "core.m0.acc.cap",
       "displayNameKey": "asset.acc.cap",
       "category": "CharacterAccessory",
-      "settingTags": ["contemporary", "horror", "tactical"],
-      "slot": "head",
+      "slot": "headwear",
       "attachBone": "Head",
-      "compatibleSilhouettes": ["body_a", "body_b"],
+      "hidesHair": false,
+      "settingTags": [
+        "urban",
+        "contemporary",
+        "horror",
+        "tactical"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
       "modelRelativePath": "models/acc_cap.glb",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.headwear.fedora",
+      "displayNameKey": "asset.headwear.fedora",
+      "category": "CharacterAccessory",
+      "slot": "headwear",
+      "attachBone": "Head",
+      "hidesHair": false,
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelRelativePath": "models/acc_fedora.glb",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.headwear.helmet_medieval",
+      "displayNameKey": "asset.headwear.helmet_medieval",
+      "category": "CharacterAccessory",
+      "slot": "headwear",
+      "attachBone": "Head",
+      "hidesHair": true,
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelRelativePath": "models/acc_helmet_medieval.glb",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.headwear.visor_cyber",
+      "displayNameKey": "asset.headwear.visor_cyber",
+      "category": "CharacterAccessory",
+      "slot": "headwear",
+      "attachBone": "Head",
+      "hidesHair": false,
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelRelativePath": "models/acc_visor_cyber.glb",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.facewear.glasses",
+      "displayNameKey": "asset.facewear.glasses",
+      "category": "CharacterAccessory",
+      "slot": "facewear",
+      "attachBone": "Head",
+      "hidesHair": false,
+      "settingTags": [
+        "urban",
+        "contemporary",
+        "paranormal"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelRelativePath": "models/acc_glasses.glb",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.facewear.mask_tactical",
+      "displayNameKey": "asset.facewear.mask_tactical",
+      "category": "CharacterAccessory",
+      "slot": "facewear",
+      "attachBone": "Head",
+      "hidesHair": false,
+      "settingTags": [
+        "sci_fi",
+        "tactical",
+        "horror"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelRelativePath": "models/acc_mask_tactical.glb",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.facewear.visor_mono",
+      "displayNameKey": "asset.facewear.visor_mono",
+      "category": "CharacterAccessory",
+      "slot": "facewear",
+      "attachBone": "Head",
+      "hidesHair": false,
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelRelativePath": "models/acc_visor_mono.glb",
       "license": "Proprietary-Original",
       "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
     },
@@ -100,13 +949,244 @@
       "id": "core.m0.acc.backpack",
       "displayNameKey": "asset.acc.backpack",
       "category": "CharacterAccessory",
-      "settingTags": ["contemporary", "horror", "paranormal", "tactical", "sci_fi"],
       "slot": "back",
       "attachBone": "Chest",
-      "compatibleSilhouettes": ["body_a", "body_b"],
+      "hidesHair": false,
+      "settingTags": [
+        "urban",
+        "contemporary",
+        "horror",
+        "paranormal",
+        "tactical",
+        "sci_fi"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
       "modelRelativePath": "models/acc_backpack.glb",
       "license": "Proprietary-Original",
       "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.back.cape",
+      "displayNameKey": "asset.back.cape",
+      "category": "CharacterAccessory",
+      "slot": "back",
+      "attachBone": "Chest",
+      "hidesHair": false,
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelRelativePath": "models/acc_cape.glb",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.back.cyber_pack",
+      "displayNameKey": "asset.back.cyber_pack",
+      "category": "CharacterAccessory",
+      "slot": "back",
+      "attachBone": "Chest",
+      "hidesHair": false,
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelRelativePath": "models/acc_cyber_pack.glb",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.hand.flashlight",
+      "displayNameKey": "asset.hand.flashlight",
+      "category": "CharacterAccessory",
+      "slot": "right_hand",
+      "attachBone": "Hand.R",
+      "hidesHair": false,
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelRelativePath": "models/acc_flashlight.glb",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.hand.sword",
+      "displayNameKey": "asset.hand.sword",
+      "category": "CharacterAccessory",
+      "slot": "right_hand",
+      "attachBone": "Hand.R",
+      "hidesHair": false,
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelRelativePath": "models/acc_sword.glb",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m1.hand.data_pad",
+      "displayNameKey": "asset.hand.data_pad",
+      "category": "CharacterAccessory",
+      "slot": "right_hand",
+      "attachBone": "Hand.R",
+      "hidesHair": false,
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk",
+        "tactical"
+      ],
+      "compatibleSilhouettes": [
+        "body_a",
+        "body_b"
+      ],
+      "modelRelativePath": "models/acc_data_pad.glb",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    }
+  ],
+  "presets": [
+    {
+      "id": "preset.urban_investigator",
+      "displayNameKey": "preset.urban_investigator",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "templateAppearance": {
+        "silhouetteId": "body_a",
+        "heightScale": 1.0,
+        "face": {
+          "headId": "core.m1.head.classic",
+          "eyesId": "core.m1.face.eyes.determined",
+          "eyebrowsId": "core.m1.face.brows.serious",
+          "mouthId": "core.m1.face.mouth.neutral",
+          "detailId": "core.m1.face.detail.beard"
+        },
+        "upperPartId": "core.m0.upper.jacket",
+        "lowerPartId": "core.m0.lower.jeans",
+        "handsPartId": "core.m1.hands.bare",
+        "feetPartId": "core.m1.feet.boots_urban",
+        "activeAccessoryIds": [
+          "core.m0.acc.backpack",
+          "core.m1.facewear.glasses",
+          "core.m1.hair.short",
+          "core.m1.hand.flashlight",
+          "core.m1.headwear.fedora"
+        ],
+        "colors": {
+          "skinHex": "#D4AD90",
+          "eyesHex": "#3A2E26",
+          "hairHex": "#3B281E",
+          "upperHex": "#7A5236",
+          "lowerHex": "#4A6588",
+          "handsHex": "#5C4A3C",
+          "feetHex": "#3C3028",
+          "accessoryHex": "#5C5442"
+        }
+      }
+    },
+    {
+      "id": "preset.medieval_adventurer",
+      "displayNameKey": "preset.medieval_adventurer",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "templateAppearance": {
+        "silhouetteId": "body_a",
+        "heightScale": 1.03,
+        "face": {
+          "headId": "core.m1.head.classic",
+          "eyesId": "core.m1.face.eyes.sharp",
+          "eyebrowsId": "core.m1.face.brows.thick",
+          "mouthId": "core.m1.face.mouth.stern",
+          "detailId": "core.m1.face.detail.scar"
+        },
+        "upperPartId": "core.m1.upper.gambeson",
+        "lowerPartId": "core.m1.lower.greaves_pants",
+        "handsPartId": "core.m1.hands.gauntlets",
+        "feetPartId": "core.m1.feet.boots_medieval",
+        "activeAccessoryIds": [
+          "core.m1.back.cape",
+          "core.m1.hair.ponytail",
+          "core.m1.hand.sword",
+          "core.m1.headwear.helmet_medieval"
+        ],
+        "colors": {
+          "skinHex": "#C89B7B",
+          "eyesHex": "#4B6E52",
+          "hairHex": "#52321E",
+          "upperHex": "#7E322C",
+          "lowerHex": "#4E463C",
+          "handsHex": "#8C949E",
+          "feetHex": "#4A3426",
+          "accessoryHex": "#6E2824"
+        }
+      }
+    },
+    {
+      "id": "preset.cyber_agent",
+      "displayNameKey": "preset.cyber_agent",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk",
+        "tactical"
+      ],
+      "templateAppearance": {
+        "silhouetteId": "body_b",
+        "heightScale": 0.99,
+        "face": {
+          "headId": "core.m1.head.angular",
+          "eyesId": "core.m1.face.eyes.sharp",
+          "eyebrowsId": "core.m1.face.brows.arched",
+          "mouthId": "core.m1.face.mouth.neutral",
+          "detailId": "core.m1.face.detail.makeup"
+        },
+        "upperPartId": "core.m1.upper.cyber_coat",
+        "lowerPartId": "core.m1.lower.cyber_cargo",
+        "handsPartId": "core.m1.hands.cyber_gloves",
+        "feetPartId": "core.m1.feet.boots_cyber",
+        "activeAccessoryIds": [
+          "core.m1.back.cyber_pack",
+          "core.m1.facewear.visor_mono",
+          "core.m1.hair.bob",
+          "core.m1.hand.data_pad",
+          "core.m1.headwear.visor_cyber"
+        ],
+        "colors": {
+          "skinHex": "#E0BEA4",
+          "eyesHex": "#3ED6E0",
+          "hairHex": "#2A2438",
+          "upperHex": "#323A4E",
+          "lowerHex": "#2B3140",
+          "handsHex": "#3B4254",
+          "feetHex": "#252936",
+          "accessoryHex": "#3D4459"
+        }
+      }
     }
   ]
 }

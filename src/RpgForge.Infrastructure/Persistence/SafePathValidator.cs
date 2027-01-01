@@ -4,6 +4,47 @@ public static class SafePathValidator
 {
     public static bool IsSafeRelativeModelPath(string? relativePath)
     {
+        if (!TryNormalizeSafeRelativePath(relativePath, out var lower))
+        {
+            return false;
+        }
+
+        return lower.EndsWith(".glb", StringComparison.Ordinal) || lower.EndsWith(".gltf", StringComparison.Ordinal);
+    }
+
+    public static bool IsSafeRelativeTexturePath(string? relativePath)
+    {
+        if (!TryNormalizeSafeRelativePath(relativePath, out var lower))
+        {
+            return false;
+        }
+
+        return lower.EndsWith(".png", StringComparison.Ordinal);
+    }
+
+    public static string? CombineUnderRoot(string rootDirectory, string relativePath)
+    {
+        if (!IsSafeRelativeModelPath(relativePath) || string.IsNullOrWhiteSpace(rootDirectory))
+        {
+            return null;
+        }
+
+        return CombineNormalizedUnderRoot(rootDirectory, relativePath);
+    }
+
+    public static string? CombineTextureUnderRoot(string rootDirectory, string relativePath)
+    {
+        if (!IsSafeRelativeTexturePath(relativePath) || string.IsNullOrWhiteSpace(rootDirectory))
+        {
+            return null;
+        }
+
+        return CombineNormalizedUnderRoot(rootDirectory, relativePath);
+    }
+
+    private static bool TryNormalizeSafeRelativePath(string? relativePath, out string lowerNormalized)
+    {
+        lowerNormalized = string.Empty;
         if (string.IsNullOrWhiteSpace(relativePath))
         {
             return false;
@@ -32,17 +73,12 @@ public static class SafePathValidator
             return false;
         }
 
-        var lower = normalized.ToLowerInvariant();
-        return lower.EndsWith(".glb", StringComparison.Ordinal) || lower.EndsWith(".gltf", StringComparison.Ordinal);
+        lowerNormalized = normalized.ToLowerInvariant();
+        return true;
     }
 
-    public static string? CombineUnderRoot(string rootDirectory, string relativePath)
+    private static string? CombineNormalizedUnderRoot(string rootDirectory, string relativePath)
     {
-        if (!IsSafeRelativeModelPath(relativePath) || string.IsNullOrWhiteSpace(rootDirectory))
-        {
-            return null;
-        }
-
         var fullRoot = Path.GetFullPath(rootDirectory)
             .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
         var candidate = Path.GetFullPath(Path.Combine(fullRoot, relativePath.Replace('/', Path.DirectorySeparatorChar)));

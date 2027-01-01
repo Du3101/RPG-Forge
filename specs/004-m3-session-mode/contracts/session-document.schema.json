@@ -1,0 +1,317 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rpgforge.local/schemas/session-document-v1.schema.json",
+  "title": "RpgForge SessionDocument v1",
+  "description": "Schema persistido em sessions/<id>.json (schemaVersion: 1), estritamente separado de scenes/<id>.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "createdAtUtc",
+    "updatedAtUtc",
+    "activeSceneId",
+    "lastKnownSceneName",
+    "tokens",
+    "sceneOverrides",
+    "tacticalGrid",
+    "hudDensityMode",
+    "initiative",
+    "diceHistory"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "createdAtUtc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAtUtc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "activeSceneId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "lastKnownSceneName": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "tokens": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/SessionToken" }
+    },
+    "sceneOverrides": {
+      "$ref": "#/$defs/SessionSceneOverrides"
+    },
+    "tacticalGrid": {
+      "$ref": "#/$defs/TacticalGridConfig"
+    },
+    "hudDensityMode": {
+      "type": "string",
+      "enum": ["AllTokens", "SelectedOrActiveTurn", "Hidden"]
+    },
+    "initiative": {
+      "$ref": "#/$defs/InitiativeTrackerState"
+    },
+    "diceHistory": {
+      "type": "array",
+      "maxItems": 300,
+      "items": { "$ref": "#/$defs/DiceRollResult" }
+    }
+  },
+  "$defs": {
+    "Vec3Value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    },
+    "TokenTrackerBar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "currentValue", "maxValue", "showOnMap"],
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "currentValue": { "type": "integer" },
+        "maxValue": { "type": "integer", "minimum": 1 },
+        "showOnMap": { "type": "boolean" }
+      }
+    },
+    "SessionToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sourceKind",
+        "sourceId",
+        "displayName",
+        "floorId",
+        "position",
+        "rotationYDeg",
+        "scale",
+        "pose",
+        "isVisible",
+        "notes",
+        "trackerBars",
+        "conditions"
+      ],
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "sourceKind": {
+          "type": "string",
+          "enum": ["ProjectCharacter", "InternalCreature", "ImportedCreature"]
+        },
+        "sourceId": { "type": "string", "minLength": 1 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "floorId": { "type": "string", "format": "uuid" },
+        "position": { "$ref": "#/$defs/Vec3Value" },
+        "rotationYDeg": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 },
+        "scale": { "type": "number", "minimum": 0.25, "maximum": 4.0 },
+        "pose": {
+          "type": "string",
+          "enum": ["Idle", "Walk", "Neutral", "Combat", "Seated", "Prone"]
+        },
+        "isVisible": { "type": "boolean" },
+        "tintColorHex": {
+          "type": ["string", "null"],
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "trackerBars": {
+          "type": "array",
+          "maxItems": 2,
+          "items": { "$ref": "#/$defs/TokenTrackerBar" }
+        },
+        "conditions": {
+          "type": "array",
+          "maxItems": 12,
+          "items": { "type": "string", "minLength": 1, "maxLength": 32 }
+        },
+        "ownerActorId": {
+          "type": ["string", "null"],
+          "format": "uuid"
+        }
+      }
+    },
+    "AtmosphereOverrideConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preset",
+        "skyTopHex",
+        "skyHorizonHex",
+        "sunColorHex",
+        "sunIntensity",
+        "sunPitchDeg",
+        "sunYawDeg",
+        "ambientColorHex",
+        "ambientEnergy",
+        "fogEnabled",
+        "fogColorHex",
+        "fogDensity"
+      ],
+      "properties": {
+        "preset": {
+          "type": "string",
+          "enum": ["Day", "Dusk", "Night", "DarkInterior"]
+        },
+        "skyTopHex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "skyHorizonHex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "sunColorHex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "sunIntensity": { "type": "number", "minimum": 0.0, "maximum": 4.0 },
+        "sunPitchDeg": { "type": "number", "minimum": -90.0, "maximum": 90.0 },
+        "sunYawDeg": { "type": "number", "minimum": 0.0, "exclusiveMaximum": 360.0 },
+        "ambientColorHex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "ambientEnergy": { "type": "number", "minimum": 0.0, "maximum": 3.0 },
+        "fogEnabled": { "type": "boolean" },
+        "fogColorHex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "fogDensity": { "type": "number", "minimum": 0.0, "maximum": 0.25 }
+      }
+    },
+    "SessionSceneOverrides": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["doorStates", "lightStates", "hiddenObjectIds", "hiddenGroupIds"],
+      "properties": {
+        "doorStates": {
+          "type": "object",
+          "additionalProperties": { "type": "boolean" }
+        },
+        "lightStates": {
+          "type": "object",
+          "additionalProperties": { "type": "boolean" }
+        },
+        "hiddenObjectIds": {
+          "type": "array",
+          "items": { "type": "string", "format": "uuid" }
+        },
+        "hiddenGroupIds": {
+          "type": "array",
+          "items": { "type": "string", "format": "uuid" }
+        },
+        "atmosphereOverride": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/AtmosphereOverrideConfig" }
+          ]
+        }
+      }
+    },
+    "TacticalGridConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["isVisible", "cellSizeMeters", "opacity", "snapTokensToGrid"],
+      "properties": {
+        "isVisible": { "type": "boolean" },
+        "cellSizeMeters": { "type": "number", "enum": [1.0, 1.5, 2.0] },
+        "opacity": { "type": "number", "minimum": 0.1, "maximum": 1.0 },
+        "snapTokensToGrid": { "type": "boolean" }
+      }
+    },
+    "InitiativeEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "displayName"],
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "linkedTokenId": {
+          "type": ["string", "null"],
+          "format": "uuid"
+        },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "numericValue": { "type": ["integer", "null"] },
+        "orderLabel": { "type": ["string", "null"], "maxLength": 32 }
+      }
+    },
+    "InitiativeTrackerState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entries", "roundNumber"],
+      "properties": {
+        "entries": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/InitiativeEntry" }
+        },
+        "activeEntryId": {
+          "type": ["string", "null"],
+          "format": "uuid"
+        },
+        "roundNumber": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "IndividualDieRoll": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["index", "value", "isKept", "isNaturalMin", "isNaturalMax"],
+      "properties": {
+        "index": { "type": "integer", "minimum": 0 },
+        "value": { "type": "integer", "minimum": 1, "maximum": 1000 },
+        "isKept": { "type": "boolean" },
+        "isNaturalMin": { "type": "boolean" },
+        "isNaturalMax": { "type": "boolean" }
+      }
+    },
+    "DiceGroupRollResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["notation", "diceCount", "faces", "selectionMode", "rolls", "subtotal"],
+      "properties": {
+        "notation": { "type": "string", "minLength": 1 },
+        "diceCount": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "faces": { "type": "integer", "minimum": 2, "maximum": 1000 },
+        "selectionMode": {
+          "type": "string",
+          "enum": ["None", "KeepHighest", "KeepLowest", "DropHighest", "DropLowest"]
+        },
+        "selectionCount": { "type": ["integer", "null"], "minimum": 1, "maximum": 100 },
+        "rolls": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": { "$ref": "#/$defs/IndividualDieRoll" }
+        },
+        "subtotal": { "type": "integer" }
+      }
+    },
+    "DiceRollResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "expression", "groups", "total", "breakdown", "rolledAtUtc"],
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "expression": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "label": { "type": ["string", "null"], "maxLength": 80 },
+        "groups": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/DiceGroupRollResult" }
+        },
+        "total": { "type": "integer" },
+        "breakdown": { "type": "string" },
+        "rolledAtUtc": { "type": "string", "format": "date-time" },
+        "actorId": { "type": ["string", "null"], "format": "uuid" }
+      }
+    }
+  }
+}

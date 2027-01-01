@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Theme" path="res://themes/dark_modern_theme.tres" id="1_theme"]
 [ext_resource type="Script" path="res://scripts/MainController.cs" id="2_main"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ProjectGalleryScreen.tscn" id="4_gal"]
 [ext_resource type="PackedScene" path="res://scenes/CharacterEditorScreen.tscn" id="5_ed"]
 [ext_resource type="PackedScene" path="res://scenes/SceneEditorScreen.tscn" id="6_sced"]
+[ext_resource type="PackedScene" path="res://scenes/SessionModeScreen.tscn" id="7_sess"]
 
 [node name="Main" type="Control"]
 layout_mode = 3
@@ -32,6 +33,11 @@ visible = false
 layout_mode = 1
 
 [node name="SceneEditorScreen" parent="." instance=ExtResource("6_sced")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="SessionModeScreen" parent="." instance=ExtResource("7_sess")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1

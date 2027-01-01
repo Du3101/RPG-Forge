@@ -13,12 +13,17 @@ namespace RpgForge.Presentation;
 public sealed class AppServices
 {
     public required IProjectWorkspaceService Workspace { get; init; }
+    public required ICharacterRepository CharacterRepository { get; init; }
     public required ICharacterGalleryService Gallery { get; init; }
     public required ICharacterEditorService Editor { get; init; }
     public required ICharacterTransferService Transfer { get; init; }
     public required ISceneRepository SceneRepository { get; init; }
     public required ISceneGalleryService SceneGallery { get; init; }
     public required ISceneEditorService SceneEditor { get; init; }
+    public required IDiceRollerService DiceRoller { get; init; }
+    public required ISessionRepository SessionRepository { get; init; }
+    public required ISessionGalleryService SessionGallery { get; init; }
+    public required ISessionModeService SessionMode { get; init; }
     public required ICatalogFavoritesStore CatalogFavorites { get; init; }
     public required IGltfSecurityValidator GltfValidator { get; init; }
     public required IProjectImportRepository ImportRepository { get; init; }
@@ -54,7 +59,7 @@ public static class AppBootstrap
             () => TranslationServer.Translate("migration.m0_default_character_name"));
         var recentStore = new JsonRecentProjectsStore();
 
-        var packsDiskPath = ProjectSettings.GlobalizePath(PacksResourceRoot);
+        var packsDiskPath = ResolvePacksDiskDirectory();
         var catalogResult = JsonAssetCatalog.LoadFromPacksDirectory(packsDiskPath);
         IAssetCatalog catalog = catalogResult.IsSuccess ? catalogResult.Value! : new EmptyAssetCatalog();
 
@@ -75,6 +80,23 @@ public static class AppBootstrap
             projectRepository,
             sceneRepository,
             clock);
+        var diceRandom = new CryptoDiceRandomSource();
+        var diceRollerService = new DiceRollerService(diceRandom, clock, idGenerator);
+        var sessionRepository = new JsonSessionRepository();
+        var sessionGalleryService = new SessionGalleryService(
+            workspaceService,
+            sessionRepository,
+            sceneRepository,
+            clock,
+            idGenerator);
+        var sessionModeService = new SessionModeService(
+            workspaceService,
+            projectRepository,
+            sessionRepository,
+            diceRollerService,
+            clock,
+            idGenerator,
+            charId => galleryService.CurrentSummaries.FirstOrDefault(c => c.Id == charId)?.Role);
         var catalogFavoritesStore = new JsonCatalogFavoritesStore();
         var gltfValidator = new GltfSecurityValidator();
         var importRepository = new JsonProjectImportRepository();
@@ -89,12 +111,17 @@ public static class AppBootstrap
         return new AppServices
         {
             Workspace = workspaceService,
+            CharacterRepository = characterRepository,
             Gallery = galleryService,
             Editor = editorService,
             Transfer = transferService,
             SceneRepository = sceneRepository,
             SceneGallery = sceneGalleryService,
             SceneEditor = sceneEditorService,
+            DiceRoller = diceRollerService,
+            SessionRepository = sessionRepository,
+            SessionGallery = sessionGalleryService,
+            SessionMode = sessionModeService,
             CatalogFavorites = catalogFavoritesStore,
             GltfValidator = gltfValidator,
             ImportRepository = importRepository,
@@ -105,6 +132,36 @@ public static class AppBootstrap
             PacksResourceRoot = PacksResourceRoot,
             CorePackResourceRoot = CorePackResourceRoot
         };
+    }
+
+    private static string ResolvePacksDiskDirectory()
+    {
+        var candidates = new List<string>
+        {
+            ProjectSettings.GlobalizePath(PacksResourceRoot)
+        };
+
+        var exeDir = Path.GetDirectoryName(OS.GetExecutablePath());
+        if (!string.IsNullOrWhiteSpace(exeDir))
+        {
+            candidates.Add(Path.Combine(exeDir, "assets", "packs"));
+        }
+
+        if (!string.IsNullOrWhiteSpace(AppContext.BaseDirectory))
+        {
+            candidates.Add(Path.Combine(AppContext.BaseDirectory, "assets", "packs"));
+        }
+
+        foreach (var candidate in candidates)
+        {
+            if (Directory.Exists(candidate) &&
+                Directory.EnumerateFiles(candidate, "pack.json", SearchOption.AllDirectories).Any())
+            {
+                return candidate;
+            }
+        }
+
+        return candidates[0];
     }
 
     private static void EnsureLocalizationLoaded()

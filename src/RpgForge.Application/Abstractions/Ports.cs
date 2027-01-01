@@ -4,6 +4,8 @@ using RpgForge.Domain.Characters;
 using RpgForge.Domain.Common;
 using RpgForge.Domain.Projects;
 using RpgForge.Domain.Scenes;
+using RpgForge.Domain.Dice;
+using RpgForge.Domain.Sessions;
 
 namespace RpgForge.Application.Abstractions;
 
@@ -341,4 +343,75 @@ public interface ICharacterEditorService
     void DiscardUnsavedChanges();
     void ClearWarnings();
     void CloseEditor();
+}
+
+public sealed record SessionListResult(
+    IReadOnlyList<SessionSummary> Sessions,
+    IReadOnlyList<AppWarning> Warnings);
+
+public sealed record SessionModeState(
+    SessionDocument? CurrentSession,
+    SceneDocument? ActiveScene,
+    bool IsActiveSceneMissing,
+    VisualProfile CurrentVisualProfile,
+    Guid ActiveFloorId,
+    bool HideUpperFloors,
+    bool IsDirty,
+    bool IsSaving,
+    bool CanUndo,
+    bool CanRedo,
+    IReadOnlyList<AppWarning> ActiveWarnings,
+    AppError? LastError = null)
+{
+    public static SessionModeState Closed() =>
+        new(null, null, false, VisualProfile.Clean, Guid.Empty, false, false, false, false, false, Array.Empty<AppWarning>(), null);
+}
+
+public interface IDiceRollerService
+{
+    Result<DiceRollResult> Evaluate(string rawExpression, Guid? actorId = null);
+}
+
+public interface ISessionRepository
+{
+    Task<Result<SessionListResult>> ListAsync(string projectDirectory, CancellationToken cancellationToken = default);
+    Task<Result<SessionDocument>> LoadAsync(string projectDirectory, Guid sessionId, CancellationToken cancellationToken = default);
+    Task<Result> SaveAsync(string projectDirectory, SessionDocument document, CancellationToken cancellationToken = default);
+    Task<Result> DeleteAsync(string projectDirectory, Guid sessionId, CancellationToken cancellationToken = default);
+}
+
+public interface ISessionGalleryService
+{
+    IReadOnlyList<SessionSummary> CurrentSummaries { get; }
+    IReadOnlyList<AppWarning> ActiveWarnings { get; }
+    bool IsBusy { get; }
+
+    Task<Result<IReadOnlyList<SessionSummary>>> RefreshAsync(CancellationToken cancellationToken = default);
+    IReadOnlyList<SessionSummary> Filter(string? query);
+    Task<Result<SessionDocument>> CreateAsync(string rawName, Guid initialSceneId, CancellationToken cancellationToken = default);
+    Task<Result<SessionDocument>> OpenAsync(Guid sessionId, CancellationToken cancellationToken = default);
+    Task<Result<SessionDocument>> DuplicateAsync(Guid sourceId, string copySuffixWord, CancellationToken cancellationToken = default);
+    Task<Result> DeleteAsync(Guid sessionId, CancellationToken cancellationToken = default);
+    void ClearWarnings();
+}
+
+public interface ISessionModeService
+{
+    SessionModeState CurrentState { get; }
+    event EventHandler<SessionModeState>? StateChanged;
+
+    void OpenSession(SessionDocument session, SceneDocument? activeScene, ProjectDocument project, IReadOnlyList<AppWarning>? initialWarnings = null);
+    Result ApplyCommand(IAppCommand command);
+    Result<DiceRollResult> RollDice(string rawExpression, Guid? actorId = null);
+    void SetActiveFloor(Guid floorId);
+    void SetHideUpperFloors(bool hide);
+    void SetHudDensityMode(TokenHudDensityMode mode);
+    void UpdateActiveSceneContext(SceneDocument? scene, bool isMissing);
+    void SyncCharacterRename(Guid characterId, string previousName, string newName);
+    bool Undo();
+    bool Redo();
+    Task<Result> SaveAsync(CancellationToken cancellationToken = default);
+    void DiscardUnsavedChanges();
+    void ClearWarnings();
+    void CloseSession();
 }

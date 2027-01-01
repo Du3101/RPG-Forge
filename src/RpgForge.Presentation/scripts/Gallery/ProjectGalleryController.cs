@@ -2,6 +2,7 @@ using Godot;
 using RpgForge.Domain.Characters;
 using RpgForge.Domain.Common;
 using RpgForge.Domain.Scenes;
+using RpgForge.Domain.Sessions;
 using RpgForge.Presentation.Localization;
 
 namespace RpgForge.Presentation.Gallery;
@@ -11,6 +12,7 @@ public partial class ProjectGalleryController : Control
     public event Action? RequestBackHome;
     public event Action<CharacterDocument, IReadOnlyList<AppWarning>>? CharacterOpenRequested;
     public event Action<SceneDocument>? SceneOpenRequested;
+    public event Action<SessionDocument>? SessionOpenRequested;
 
     private AppServices? _services;
     private bool _isBusyUi;
@@ -20,6 +22,7 @@ public partial class ProjectGalleryController : Control
     private TabContainer _hubTabs = null!;
     private SceneGallerySection _scenesSection = null!;
     private CreaturesAndImportsSection _creaturesSection = null!;
+    private SessionGallerySection _sessionsSection = null!;
     private CreaturePreviewDialogController _creaturePreviewDialog = null!;
 
     private Label _projectTitleLabel = null!;
@@ -89,6 +92,17 @@ public partial class ProjectGalleryController : Control
             _backHomeButton.Disabled = busy || _isBusyUi;
         };
 
+        var sessionsRoot = GetNode<VBoxContainer>("%SessionsTab");
+        _sessionsSection = new SessionGallerySection(this, sessionsRoot);
+        _sessionsSection.SessionOpenRequested += session => SessionOpenRequested?.Invoke(session);
+        _sessionsSection.GoToScenesRequested += SelectScenesTab;
+        _sessionsSection.WarningsChanged += UpdateWarnings;
+        _sessionsSection.BusyChanged += busy =>
+        {
+            _busyLabel.Visible = busy || _isBusyUi;
+            _backHomeButton.Disabled = busy || _isBusyUi;
+        };
+
         _importFileDialog = new FileDialog
         {
             FileMode = FileDialog.FileModeEnum.OpenFile,
@@ -132,6 +146,7 @@ public partial class ProjectGalleryController : Control
         _scenesSection.Initialize(services);
         _creaturePreviewDialog.Initialize(services);
         _creaturesSection.Initialize(services, _creaturePreviewDialog);
+        _sessionsSection.Initialize(services);
     }
 
     public void SelectScenesTab() => _hubTabs.CurrentTab = 1;
@@ -156,8 +171,9 @@ public partial class ProjectGalleryController : Control
             UpdateWarnings();
             UpdateGridColumns();
             RenderCards();
-            _scenesSection.RefreshAsync();
+            await _scenesSection.RefreshAsync();
             _creaturesSection.RefreshAsync();
+            await _sessionsSection.RefreshAsync();
         }
         finally
         {
@@ -184,7 +200,7 @@ public partial class ProjectGalleryController : Control
             return;
         }
 
-        if (_scenesSection.HandleEscapeKey() || _creaturesSection.HandleEscapeKey())
+        if (_scenesSection.HandleEscapeKey() || _creaturesSection.HandleEscapeKey() || _sessionsSection.HandleEscapeKey())
         {
             GetViewport().SetInputAsHandled();
             return;
@@ -232,6 +248,7 @@ public partial class ProjectGalleryController : Control
         _hubTabs.SetTabTitle(0, Tr("hub.tab_characters"));
         _hubTabs.SetTabTitle(1, Tr("hub.tab_scenes"));
         _hubTabs.SetTabTitle(2, Tr("hub.tab_creatures"));
+        _hubTabs.SetTabTitle(3, Tr("gallery.tab_sessions"));
         _hubTabs.TabChanged += idx =>
         {
             var isChars = idx == 0;
@@ -255,6 +272,7 @@ public partial class ProjectGalleryController : Control
         _cardsGrid.Columns = width >= 1580 ? 4 : width >= 1120 ? 3 : 2;
         _scenesSection.UpdateGridColumns(width);
         _creaturesSection.UpdateGridColumns(width);
+        _sessionsSection.UpdateGridColumns(width);
     }
 
     private void OnClearFilters()
@@ -270,6 +288,7 @@ public partial class ProjectGalleryController : Control
         _services?.Gallery.ClearWarnings();
         _scenesSection.ClearWarnings();
         _creaturesSection.ClearWarnings();
+        _sessionsSection.ClearWarnings();
         _services?.ProjectImports.ClearWarnings();
         UpdateWarnings();
     }
@@ -289,6 +308,7 @@ public partial class ProjectGalleryController : Control
         var allWarnings = _services.Workspace.CurrentState.ActiveWarnings
             .Concat(_services.Gallery.ActiveWarnings)
             .Concat(_scenesSection.ActiveWarnings)
+            .Concat(_sessionsSection.ActiveWarnings)
             .Concat(_services.ProjectImports.ActiveWarnings)
             .Concat(extraFavWarning)
             .GroupBy(w => w.Code)
@@ -304,7 +324,7 @@ public partial class ProjectGalleryController : Control
         var messages = allWarnings.Select(w =>
         {
             var template = Tr(ErrorMessageMapper.ToTranslationKey(w.Code));
-            if (w.Code is WarningCode.SomeCharactersCorrupted or WarningCode.SomeScenesCorrupted or WarningCode.MissingSceneAssetFallbackApplied &&
+            if (w.Code is WarningCode.SomeCharactersCorrupted or WarningCode.SomeScenesCorrupted or WarningCode.SomeSessionsCorrupted or WarningCode.MissingSceneAssetFallbackApplied &&
                 w.Params is not null && w.Params.TryGetValue("count", out var count))
             {
                 return string.Format(template, count);

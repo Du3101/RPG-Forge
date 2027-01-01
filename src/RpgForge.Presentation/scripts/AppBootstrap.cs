@@ -16,6 +16,13 @@ public sealed class AppServices
     public required ICharacterGalleryService Gallery { get; init; }
     public required ICharacterEditorService Editor { get; init; }
     public required ICharacterTransferService Transfer { get; init; }
+    public required ISceneRepository SceneRepository { get; init; }
+    public required ISceneGalleryService SceneGallery { get; init; }
+    public required ISceneEditorService SceneEditor { get; init; }
+    public required ICatalogFavoritesStore CatalogFavorites { get; init; }
+    public required IGltfSecurityValidator GltfValidator { get; init; }
+    public required IProjectImportRepository ImportRepository { get; init; }
+    public required IProjectImportService ProjectImports { get; init; }
     public required IRecentProjectsStore RecentProjects { get; init; }
     public required IAssetCatalog? AssetCatalog { get; init; }
     public required AppError? StartupError { get; init; }
@@ -55,6 +62,29 @@ public static class AppBootstrap
         var workspaceService = new ProjectWorkspaceService(projectRepository, recentStore, clock, idGenerator);
         var galleryService = new CharacterGalleryService(workspaceService, characterRepository, clock, idGenerator, transferService);
         var editorService = new CharacterEditorService(workspaceService, projectRepository, characterRepository, catalog, clock);
+        var sceneRepository = new JsonSceneRepository();
+        var sceneGalleryService = new SceneGalleryService(
+            workspaceService,
+            sceneRepository,
+            catalog,
+            clock,
+            idGenerator,
+            TranslationServer.Translate("scenes.default_ground_floor"));
+        var sceneEditorService = new SceneEditorService(
+            workspaceService,
+            projectRepository,
+            sceneRepository,
+            clock);
+        var catalogFavoritesStore = new JsonCatalogFavoritesStore();
+        var gltfValidator = new GltfSecurityValidator();
+        var importRepository = new JsonProjectImportRepository();
+        var projectImportService = new ProjectImportService(
+            workspaceService,
+            gltfValidator,
+            importRepository,
+            clock,
+            idGenerator,
+            TranslationServer.Translate("character.imported_suffix"));
 
         return new AppServices
         {
@@ -62,6 +92,13 @@ public static class AppBootstrap
             Gallery = galleryService,
             Editor = editorService,
             Transfer = transferService,
+            SceneRepository = sceneRepository,
+            SceneGallery = sceneGalleryService,
+            SceneEditor = sceneEditorService,
+            CatalogFavorites = catalogFavoritesStore,
+            GltfValidator = gltfValidator,
+            ImportRepository = importRepository,
+            ProjectImports = projectImportService,
             RecentProjects = recentStore,
             AssetCatalog = catalogResult.IsSuccess ? catalogResult.Value! : null,
             StartupError = catalogResult.IsSuccess ? null : catalogResult.Error,

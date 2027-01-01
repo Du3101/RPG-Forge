@@ -35,4 +35,33 @@ public sealed class SafePathValidatorTests
         Assert.False(SafePathValidator.IsSafeRelativeModelPath("textures/face/eyes_determined.png"));
         Assert.Null(SafePathValidator.CombineUnderRoot(Path.GetTempPath(), "textures/face/eyes_determined.png"));
     }
+
+    [Theory]
+    [InlineData("buffer.bin")]
+    [InlineData("textures/albedo.png")]
+    [InlineData("textures/diffuse.jpg")]
+    [InlineData("textures/norm.jpeg")]
+    [InlineData("textures/atlas.webp")]
+    public void IsSafeRelativeGltfResourcePath_AllowsExpectedExtensions(string path)
+    {
+        Assert.True(SafePathValidator.IsSafeRelativeGltfResourcePath(path));
+        Assert.NotNull(SafePathValidator.CombineAllowedResourceUnderRoot(Path.GetTempPath(), path));
+    }
+
+    [Theory]
+    [InlineData("../escape.bin")]
+    [InlineData("%2e%2e/escape.png")]
+    [InlineData("textures/%2e%2e%2fsecret.png")]
+    [InlineData("https://evil.example/a.png")]
+    [InlineData("http://evil.example/a.bin")]
+    [InlineData("file:///c:/windows/system32/x.png")]
+    [InlineData("ftp://host/x.bin")]
+    [InlineData("/abs/a.bin")]
+    [InlineData("C:\\abs\\a.png")]
+    [InlineData("script.exe")]
+    [InlineData("payload.glb")]
+    public void TryDecodeAndCheckNoTraversal_AndResourceValidator_RejectUnsafeUris(string uri)
+    {
+        Assert.False(SafePathValidator.TryDecodeAndCheckNoTraversal(uri, out _) && SafePathValidator.IsSafeRelativeGltfResourcePath(uri));
+    }
 }

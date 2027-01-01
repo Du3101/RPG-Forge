@@ -1,0 +1,2319 @@
+{
+  "schemaVersion": 1,
+  "packId": "core-m2-scenes",
+  "packVersion": "1.0.0",
+  "displayNameKey": "asset.pack.core_m2_scenes",
+  "license": "CC0-1.0",
+  "rigContractVersion": null,
+  "assets": [
+    {
+      "id": "core.m2.urban.floor_1",
+      "displayNameKey": "asset.core.m2.urban.floor_1",
+      "category": "SceneStructure",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "floor",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_floor_1.glb",
+      "thumbnailRelativePath": "thumbnails/urban_floor_1.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 0.14,
+        "depthZ": 2.0
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.floor_2",
+      "displayNameKey": "asset.core.m2.urban.floor_2",
+      "category": "SceneStructure",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "floor",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_floor_2.glb",
+      "thumbnailRelativePath": "thumbnails/urban_floor_2.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 0.14,
+        "depthZ": 2.0
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.floor_3",
+      "displayNameKey": "asset.core.m2.urban.floor_3",
+      "category": "SceneStructure",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "floor",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_floor_3.glb",
+      "thumbnailRelativePath": "thumbnails/urban_floor_3.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 0.16,
+        "depthZ": 2.0
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.wall_1",
+      "displayNameKey": "asset.core.m2.urban.wall_1",
+      "category": "SceneStructure",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "wall",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_wall_1.glb",
+      "thumbnailRelativePath": "thumbnails/urban_wall_1.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 3.0,
+        "depthZ": 0.28
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.wall_2",
+      "displayNameKey": "asset.core.m2.urban.wall_2",
+      "category": "SceneStructure",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "wall",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_wall_2.glb",
+      "thumbnailRelativePath": "thumbnails/urban_wall_2.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 3.0,
+        "depthZ": 0.3
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.wall_3",
+      "displayNameKey": "asset.core.m2.urban.wall_3",
+      "category": "SceneStructure",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "wall",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_wall_3.glb",
+      "thumbnailRelativePath": "thumbnails/urban_wall_3.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 3.0,
+        "depthZ": 0.29
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.door_wall_1",
+      "displayNameKey": "asset.core.m2.urban.door_wall_1",
+      "category": "SceneStructure",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "door_wall",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_door_wall_1.glb",
+      "thumbnailRelativePath": "thumbnails/urban_door_wall_1.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 3.0,
+        "depthZ": 0.26
+      },
+      "interactivity": "Door",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.door_wall_2",
+      "displayNameKey": "asset.core.m2.urban.door_wall_2",
+      "category": "SceneStructure",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "door_wall",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_door_wall_2.glb",
+      "thumbnailRelativePath": "thumbnails/urban_door_wall_2.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 3.0,
+        "depthZ": 0.26
+      },
+      "interactivity": "Door",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.window_wall_1",
+      "displayNameKey": "asset.core.m2.urban.window_wall_1",
+      "category": "SceneStructure",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "window_wall",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_window_wall_1.glb",
+      "thumbnailRelativePath": "thumbnails/urban_window_wall_1.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 3.0,
+        "depthZ": 0.36
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.window_wall_2",
+      "displayNameKey": "asset.core.m2.urban.window_wall_2",
+      "category": "SceneStructure",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "window_wall",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_window_wall_2.glb",
+      "thumbnailRelativePath": "thumbnails/urban_window_wall_2.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 3.0,
+        "depthZ": 0.36
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.pillar_1",
+      "displayNameKey": "asset.core.m2.urban.pillar_1",
+      "category": "SceneStructure",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "pillar",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_pillar_1.glb",
+      "thumbnailRelativePath": "thumbnails/urban_pillar_1.png",
+      "footprint": {
+        "widthX": 0.64,
+        "heightY": 3.0,
+        "depthZ": 0.64
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.pillar_2",
+      "displayNameKey": "asset.core.m2.urban.pillar_2",
+      "category": "SceneStructure",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "pillar",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_pillar_2.glb",
+      "thumbnailRelativePath": "thumbnails/urban_pillar_2.png",
+      "footprint": {
+        "widthX": 0.66,
+        "heightY": 3.0,
+        "depthZ": 0.66
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.stairs_1",
+      "displayNameKey": "asset.core.m2.urban.stairs_1",
+      "category": "SceneStructure",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "stairs",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_stairs_1.glb",
+      "thumbnailRelativePath": "thumbnails/urban_stairs_1.png",
+      "footprint": {
+        "widthX": 1.74,
+        "heightY": 3.177,
+        "depthZ": 2.7
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.roof_1",
+      "displayNameKey": "asset.core.m2.urban.roof_1",
+      "category": "SceneStructure",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "roof",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_roof_1.glb",
+      "thumbnailRelativePath": "thumbnails/urban_roof_1.png",
+      "footprint": {
+        "widthX": 2.2,
+        "heightY": 0.42,
+        "depthZ": 2.2
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.roof_2",
+      "displayNameKey": "asset.core.m2.urban.roof_2",
+      "category": "SceneStructure",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "roof",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_roof_2.glb",
+      "thumbnailRelativePath": "thumbnails/urban_roof_2.png",
+      "footprint": {
+        "widthX": 2.2,
+        "heightY": 1.15,
+        "depthZ": 2.2
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.ramp_1",
+      "displayNameKey": "asset.core.m2.urban.ramp_1",
+      "category": "SceneStructure",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "ramp",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_ramp_1.glb",
+      "thumbnailRelativePath": "thumbnails/urban_ramp_1.png",
+      "footprint": {
+        "widthX": 1.8,
+        "heightY": 1.2,
+        "depthZ": 2.4
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.elevation_1",
+      "displayNameKey": "asset.core.m2.urban.elevation_1",
+      "category": "SceneStructure",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "elevation",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_elevation_1.glb",
+      "thumbnailRelativePath": "thumbnails/urban_elevation_1.png",
+      "footprint": {
+        "widthX": 2.04,
+        "heightY": 0.7,
+        "depthZ": 2.04
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.elevation_2",
+      "displayNameKey": "asset.core.m2.urban.elevation_2",
+      "category": "SceneStructure",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "elevation",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_elevation_2.glb",
+      "thumbnailRelativePath": "thumbnails/urban_elevation_2.png",
+      "footprint": {
+        "widthX": 2.04,
+        "heightY": 1.3,
+        "depthZ": 2.04
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.furniture_1",
+      "displayNameKey": "asset.core.m2.urban.furniture_1",
+      "category": "SceneProp",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "furniture",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_furniture_1.glb",
+      "thumbnailRelativePath": "thumbnails/urban_furniture_1.png",
+      "footprint": {
+        "widthX": 1.6,
+        "heightY": 0.83,
+        "depthZ": 0.9
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.furniture_2",
+      "displayNameKey": "asset.core.m2.urban.furniture_2",
+      "category": "SceneProp",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "furniture",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_furniture_2.glb",
+      "thumbnailRelativePath": "thumbnails/urban_furniture_2.png",
+      "footprint": {
+        "widthX": 0.5,
+        "heightY": 1.02,
+        "depthZ": 0.5
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.furniture_3",
+      "displayNameKey": "asset.core.m2.urban.furniture_3",
+      "category": "SceneProp",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "furniture",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_furniture_3.glb",
+      "thumbnailRelativePath": "thumbnails/urban_furniture_3.png",
+      "footprint": {
+        "widthX": 1.2,
+        "heightY": 2.0,
+        "depthZ": 0.455
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.furniture_4",
+      "displayNameKey": "asset.core.m2.urban.furniture_4",
+      "category": "SceneProp",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "furniture",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_furniture_4.glb",
+      "thumbnailRelativePath": "thumbnails/urban_furniture_4.png",
+      "footprint": {
+        "widthX": 1.0,
+        "heightY": 0.69,
+        "depthZ": 1.9
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.furniture_5",
+      "displayNameKey": "asset.core.m2.urban.furniture_5",
+      "category": "SceneProp",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "furniture",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_furniture_5.glb",
+      "thumbnailRelativePath": "thumbnails/urban_furniture_5.png",
+      "footprint": {
+        "widthX": 1.92,
+        "heightY": 1.08,
+        "depthZ": 0.85
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.outdoor_1",
+      "displayNameKey": "asset.core.m2.urban.outdoor_1",
+      "category": "SceneProp",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "outdoor",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_outdoor_1.glb",
+      "thumbnailRelativePath": "thumbnails/urban_outdoor_1.png",
+      "footprint": {
+        "widthX": 1.852,
+        "heightY": 3.325,
+        "depthZ": 1.806
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.outdoor_2",
+      "displayNameKey": "asset.core.m2.urban.outdoor_2",
+      "category": "SceneProp",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "outdoor",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_outdoor_2.glb",
+      "thumbnailRelativePath": "thumbnails/urban_outdoor_2.png",
+      "footprint": {
+        "widthX": 1.9,
+        "heightY": 1.1,
+        "depthZ": 0.14
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.outdoor_3",
+      "displayNameKey": "asset.core.m2.urban.outdoor_3",
+      "category": "SceneProp",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "outdoor",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_outdoor_3.glb",
+      "thumbnailRelativePath": "thumbnails/urban_outdoor_3.png",
+      "footprint": {
+        "widthX": 1.126,
+        "heightY": 0.78,
+        "depthZ": 1.3
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.light_fixture_1",
+      "displayNameKey": "asset.core.m2.urban.light_fixture_1",
+      "category": "SceneProp",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "light_fixture",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_light_fixture_1.glb",
+      "thumbnailRelativePath": "thumbnails/urban_light_fixture_1.png",
+      "footprint": {
+        "widthX": 0.56,
+        "heightY": 2.82,
+        "depthZ": 0.56
+      },
+      "interactivity": "LightSource",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py",
+      "defaultLight": {
+        "kind": "Point",
+        "colorHex": "#FFE098",
+        "intensity": 2.2,
+        "rangeMeters": 10.0,
+        "spotAngleDeg": 50.0,
+        "castShadow": false,
+        "isDefaultOn": true,
+        "offsetY": 2.48
+      }
+    },
+    {
+      "id": "core.m2.urban.light_fixture_2",
+      "displayNameKey": "asset.core.m2.urban.light_fixture_2",
+      "category": "SceneProp",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "light_fixture",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_light_fixture_2.glb",
+      "thumbnailRelativePath": "thumbnails/urban_light_fixture_2.png",
+      "footprint": {
+        "widthX": 0.26,
+        "heightY": 0.45,
+        "depthZ": 0.34
+      },
+      "interactivity": "LightSource",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py",
+      "defaultLight": {
+        "kind": "Spot",
+        "colorHex": "#FFE098",
+        "intensity": 2.2,
+        "rangeMeters": 10.0,
+        "spotAngleDeg": 50.0,
+        "castShadow": false,
+        "isDefaultOn": true,
+        "offsetY": 1.68
+      }
+    },
+    {
+      "id": "core.m2.urban.light_fixture_3",
+      "displayNameKey": "asset.core.m2.urban.light_fixture_3",
+      "category": "SceneProp",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "light_fixture",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_light_fixture_3.glb",
+      "thumbnailRelativePath": "thumbnails/urban_light_fixture_3.png",
+      "footprint": {
+        "widthX": 0.589,
+        "heightY": 1.09,
+        "depthZ": 0.68
+      },
+      "interactivity": "LightSource",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py",
+      "defaultLight": {
+        "kind": "Point",
+        "colorHex": "#FFE098",
+        "intensity": 2.2,
+        "rangeMeters": 10.0,
+        "spotAngleDeg": 50.0,
+        "castShadow": false,
+        "isDefaultOn": true,
+        "offsetY": 0.96
+      }
+    },
+    {
+      "id": "core.m2.urban.prop_1",
+      "displayNameKey": "asset.core.m2.urban.prop_1",
+      "category": "SceneProp",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "prop",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_prop_1.glb",
+      "thumbnailRelativePath": "thumbnails/urban_prop_1.png",
+      "footprint": {
+        "widthX": 0.89,
+        "heightY": 0.85,
+        "depthZ": 0.89
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.prop_2",
+      "displayNameKey": "asset.core.m2.urban.prop_2",
+      "category": "SceneProp",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "prop",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_prop_2.glb",
+      "thumbnailRelativePath": "thumbnails/urban_prop_2.png",
+      "footprint": {
+        "widthX": 0.68,
+        "heightY": 0.96,
+        "depthZ": 0.68
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.urban.prop_3",
+      "displayNameKey": "asset.core.m2.urban.prop_3",
+      "category": "SceneProp",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "prop",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/urban_prop_3.glb",
+      "thumbnailRelativePath": "thumbnails/urban_prop_3.png",
+      "footprint": {
+        "widthX": 0.72,
+        "heightY": 0.53,
+        "depthZ": 0.46
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.floor.stone_slab",
+      "displayNameKey": "asset.core.m2.floor.stone_slab",
+      "category": "SceneStructure",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "floor",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_floor_stone_slab.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_floor_stone_slab.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 0.14,
+        "depthZ": 2.0
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.floor_2",
+      "displayNameKey": "asset.core.m2.medieval.floor_2",
+      "category": "SceneStructure",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "floor",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_floor_2.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_floor_2.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 0.14,
+        "depthZ": 2.0
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.floor_3",
+      "displayNameKey": "asset.core.m2.medieval.floor_3",
+      "category": "SceneStructure",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "floor",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_floor_3.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_floor_3.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 0.16,
+        "depthZ": 2.0
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.wall_1",
+      "displayNameKey": "asset.core.m2.medieval.wall_1",
+      "category": "SceneStructure",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "wall",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_wall_1.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_wall_1.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 3.0,
+        "depthZ": 0.28
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.wall_2",
+      "displayNameKey": "asset.core.m2.medieval.wall_2",
+      "category": "SceneStructure",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "wall",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_wall_2.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_wall_2.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 3.0,
+        "depthZ": 0.3
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.wall_3",
+      "displayNameKey": "asset.core.m2.medieval.wall_3",
+      "category": "SceneStructure",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "wall",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_wall_3.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_wall_3.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 3.0,
+        "depthZ": 0.29
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.door_wall_1",
+      "displayNameKey": "asset.core.m2.medieval.door_wall_1",
+      "category": "SceneStructure",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "door_wall",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_door_wall_1.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_door_wall_1.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 3.0,
+        "depthZ": 0.26
+      },
+      "interactivity": "Door",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.door_wall_2",
+      "displayNameKey": "asset.core.m2.medieval.door_wall_2",
+      "category": "SceneStructure",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "door_wall",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_door_wall_2.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_door_wall_2.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 3.0,
+        "depthZ": 0.26
+      },
+      "interactivity": "Door",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.window_wall_1",
+      "displayNameKey": "asset.core.m2.medieval.window_wall_1",
+      "category": "SceneStructure",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "window_wall",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_window_wall_1.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_window_wall_1.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 3.0,
+        "depthZ": 0.36
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.window_wall_2",
+      "displayNameKey": "asset.core.m2.medieval.window_wall_2",
+      "category": "SceneStructure",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "window_wall",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_window_wall_2.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_window_wall_2.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 3.0,
+        "depthZ": 0.36
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.pillar_1",
+      "displayNameKey": "asset.core.m2.medieval.pillar_1",
+      "category": "SceneStructure",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "pillar",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_pillar_1.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_pillar_1.png",
+      "footprint": {
+        "widthX": 0.64,
+        "heightY": 3.0,
+        "depthZ": 0.64
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.pillar_2",
+      "displayNameKey": "asset.core.m2.medieval.pillar_2",
+      "category": "SceneStructure",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "pillar",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_pillar_2.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_pillar_2.png",
+      "footprint": {
+        "widthX": 0.66,
+        "heightY": 3.0,
+        "depthZ": 0.66
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.stairs_1",
+      "displayNameKey": "asset.core.m2.medieval.stairs_1",
+      "category": "SceneStructure",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "stairs",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_stairs_1.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_stairs_1.png",
+      "footprint": {
+        "widthX": 1.74,
+        "heightY": 3.177,
+        "depthZ": 2.7
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.roof_1",
+      "displayNameKey": "asset.core.m2.medieval.roof_1",
+      "category": "SceneStructure",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "roof",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_roof_1.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_roof_1.png",
+      "footprint": {
+        "widthX": 2.2,
+        "heightY": 0.42,
+        "depthZ": 2.2
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.roof_2",
+      "displayNameKey": "asset.core.m2.medieval.roof_2",
+      "category": "SceneStructure",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "roof",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_roof_2.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_roof_2.png",
+      "footprint": {
+        "widthX": 2.2,
+        "heightY": 1.15,
+        "depthZ": 2.2
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.ramp_1",
+      "displayNameKey": "asset.core.m2.medieval.ramp_1",
+      "category": "SceneStructure",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "ramp",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_ramp_1.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_ramp_1.png",
+      "footprint": {
+        "widthX": 1.8,
+        "heightY": 1.2,
+        "depthZ": 2.4
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.elevation_1",
+      "displayNameKey": "asset.core.m2.medieval.elevation_1",
+      "category": "SceneStructure",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "elevation",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_elevation_1.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_elevation_1.png",
+      "footprint": {
+        "widthX": 2.04,
+        "heightY": 0.7,
+        "depthZ": 2.04
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.elevation_2",
+      "displayNameKey": "asset.core.m2.medieval.elevation_2",
+      "category": "SceneStructure",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "elevation",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_elevation_2.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_elevation_2.png",
+      "footprint": {
+        "widthX": 2.04,
+        "heightY": 1.3,
+        "depthZ": 2.04
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.furniture_1",
+      "displayNameKey": "asset.core.m2.medieval.furniture_1",
+      "category": "SceneProp",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "furniture",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_furniture_1.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_furniture_1.png",
+      "footprint": {
+        "widthX": 1.6,
+        "heightY": 0.83,
+        "depthZ": 0.9
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.furniture_2",
+      "displayNameKey": "asset.core.m2.medieval.furniture_2",
+      "category": "SceneProp",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "furniture",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_furniture_2.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_furniture_2.png",
+      "footprint": {
+        "widthX": 0.5,
+        "heightY": 1.02,
+        "depthZ": 0.5
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.furniture_3",
+      "displayNameKey": "asset.core.m2.medieval.furniture_3",
+      "category": "SceneProp",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "furniture",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_furniture_3.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_furniture_3.png",
+      "footprint": {
+        "widthX": 1.2,
+        "heightY": 2.0,
+        "depthZ": 0.455
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.furniture_4",
+      "displayNameKey": "asset.core.m2.medieval.furniture_4",
+      "category": "SceneProp",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "furniture",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_furniture_4.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_furniture_4.png",
+      "footprint": {
+        "widthX": 1.0,
+        "heightY": 0.69,
+        "depthZ": 1.9
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.furniture_5",
+      "displayNameKey": "asset.core.m2.medieval.furniture_5",
+      "category": "SceneProp",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "furniture",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_furniture_5.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_furniture_5.png",
+      "footprint": {
+        "widthX": 1.92,
+        "heightY": 1.08,
+        "depthZ": 0.85
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.outdoor_1",
+      "displayNameKey": "asset.core.m2.medieval.outdoor_1",
+      "category": "SceneProp",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "outdoor",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_outdoor_1.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_outdoor_1.png",
+      "footprint": {
+        "widthX": 1.852,
+        "heightY": 3.325,
+        "depthZ": 1.806
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.outdoor_2",
+      "displayNameKey": "asset.core.m2.medieval.outdoor_2",
+      "category": "SceneProp",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "outdoor",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_outdoor_2.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_outdoor_2.png",
+      "footprint": {
+        "widthX": 1.9,
+        "heightY": 1.1,
+        "depthZ": 0.14
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.outdoor_3",
+      "displayNameKey": "asset.core.m2.medieval.outdoor_3",
+      "category": "SceneProp",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "outdoor",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_outdoor_3.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_outdoor_3.png",
+      "footprint": {
+        "widthX": 1.126,
+        "heightY": 0.78,
+        "depthZ": 1.3
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.light_fixture_1",
+      "displayNameKey": "asset.core.m2.medieval.light_fixture_1",
+      "category": "SceneProp",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "light_fixture",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_light_fixture_1.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_light_fixture_1.png",
+      "footprint": {
+        "widthX": 0.56,
+        "heightY": 2.82,
+        "depthZ": 0.56
+      },
+      "interactivity": "LightSource",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py",
+      "defaultLight": {
+        "kind": "Point",
+        "colorHex": "#FFC068",
+        "intensity": 2.2,
+        "rangeMeters": 10.0,
+        "spotAngleDeg": 50.0,
+        "castShadow": false,
+        "isDefaultOn": true,
+        "offsetY": 2.48
+      }
+    },
+    {
+      "id": "core.m2.medieval.light_fixture_2",
+      "displayNameKey": "asset.core.m2.medieval.light_fixture_2",
+      "category": "SceneProp",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "light_fixture",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_light_fixture_2.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_light_fixture_2.png",
+      "footprint": {
+        "widthX": 0.26,
+        "heightY": 0.45,
+        "depthZ": 0.34
+      },
+      "interactivity": "LightSource",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py",
+      "defaultLight": {
+        "kind": "Spot",
+        "colorHex": "#FFC068",
+        "intensity": 2.2,
+        "rangeMeters": 10.0,
+        "spotAngleDeg": 50.0,
+        "castShadow": false,
+        "isDefaultOn": true,
+        "offsetY": 1.68
+      }
+    },
+    {
+      "id": "core.m2.medieval.light_fixture_3",
+      "displayNameKey": "asset.core.m2.medieval.light_fixture_3",
+      "category": "SceneProp",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "light_fixture",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_light_fixture_3.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_light_fixture_3.png",
+      "footprint": {
+        "widthX": 0.589,
+        "heightY": 1.09,
+        "depthZ": 0.68
+      },
+      "interactivity": "LightSource",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py",
+      "defaultLight": {
+        "kind": "Point",
+        "colorHex": "#FFC068",
+        "intensity": 2.2,
+        "rangeMeters": 10.0,
+        "spotAngleDeg": 50.0,
+        "castShadow": false,
+        "isDefaultOn": true,
+        "offsetY": 0.96
+      }
+    },
+    {
+      "id": "core.m2.medieval.prop_1",
+      "displayNameKey": "asset.core.m2.medieval.prop_1",
+      "category": "SceneProp",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "prop",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_prop_1.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_prop_1.png",
+      "footprint": {
+        "widthX": 0.89,
+        "heightY": 0.85,
+        "depthZ": 0.89
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.prop_2",
+      "displayNameKey": "asset.core.m2.medieval.prop_2",
+      "category": "SceneProp",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "prop",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_prop_2.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_prop_2.png",
+      "footprint": {
+        "widthX": 0.68,
+        "heightY": 0.96,
+        "depthZ": 0.68
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.medieval.prop_3",
+      "displayNameKey": "asset.core.m2.medieval.prop_3",
+      "category": "SceneProp",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "prop",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/medieval_prop_3.glb",
+      "thumbnailRelativePath": "thumbnails/medieval_prop_3.png",
+      "footprint": {
+        "widthX": 0.72,
+        "heightY": 0.53,
+        "depthZ": 0.46
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.floor_1",
+      "displayNameKey": "asset.core.m2.scifi.floor_1",
+      "category": "SceneStructure",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "floor",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_floor_1.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_floor_1.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 0.14,
+        "depthZ": 2.0
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.floor_2",
+      "displayNameKey": "asset.core.m2.scifi.floor_2",
+      "category": "SceneStructure",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "floor",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_floor_2.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_floor_2.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 0.14,
+        "depthZ": 2.0
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.floor_3",
+      "displayNameKey": "asset.core.m2.scifi.floor_3",
+      "category": "SceneStructure",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "floor",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_floor_3.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_floor_3.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 0.16,
+        "depthZ": 2.0
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.wall_1",
+      "displayNameKey": "asset.core.m2.scifi.wall_1",
+      "category": "SceneStructure",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "wall",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_wall_1.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_wall_1.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 3.0,
+        "depthZ": 0.28
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.wall_2",
+      "displayNameKey": "asset.core.m2.scifi.wall_2",
+      "category": "SceneStructure",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "wall",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_wall_2.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_wall_2.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 3.0,
+        "depthZ": 0.3
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.wall_3",
+      "displayNameKey": "asset.core.m2.scifi.wall_3",
+      "category": "SceneStructure",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "wall",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_wall_3.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_wall_3.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 3.0,
+        "depthZ": 0.29
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.door_wall_1",
+      "displayNameKey": "asset.core.m2.scifi.door_wall_1",
+      "category": "SceneStructure",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "door_wall",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_door_wall_1.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_door_wall_1.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 3.0,
+        "depthZ": 0.26
+      },
+      "interactivity": "Door",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.door_wall_2",
+      "displayNameKey": "asset.core.m2.scifi.door_wall_2",
+      "category": "SceneStructure",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "door_wall",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_door_wall_2.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_door_wall_2.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 3.0,
+        "depthZ": 0.26
+      },
+      "interactivity": "Door",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.window_wall_1",
+      "displayNameKey": "asset.core.m2.scifi.window_wall_1",
+      "category": "SceneStructure",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "window_wall",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_window_wall_1.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_window_wall_1.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 3.0,
+        "depthZ": 0.36
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.window_wall_2",
+      "displayNameKey": "asset.core.m2.scifi.window_wall_2",
+      "category": "SceneStructure",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "window_wall",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_window_wall_2.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_window_wall_2.png",
+      "footprint": {
+        "widthX": 2.0,
+        "heightY": 3.0,
+        "depthZ": 0.36
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.pillar_1",
+      "displayNameKey": "asset.core.m2.scifi.pillar_1",
+      "category": "SceneStructure",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "pillar",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_pillar_1.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_pillar_1.png",
+      "footprint": {
+        "widthX": 0.64,
+        "heightY": 3.0,
+        "depthZ": 0.64
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.pillar_2",
+      "displayNameKey": "asset.core.m2.scifi.pillar_2",
+      "category": "SceneStructure",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "pillar",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_pillar_2.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_pillar_2.png",
+      "footprint": {
+        "widthX": 0.66,
+        "heightY": 3.0,
+        "depthZ": 0.66
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.stairs_1",
+      "displayNameKey": "asset.core.m2.scifi.stairs_1",
+      "category": "SceneStructure",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "stairs",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_stairs_1.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_stairs_1.png",
+      "footprint": {
+        "widthX": 1.74,
+        "heightY": 3.177,
+        "depthZ": 2.7
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.roof_1",
+      "displayNameKey": "asset.core.m2.scifi.roof_1",
+      "category": "SceneStructure",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "roof",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_roof_1.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_roof_1.png",
+      "footprint": {
+        "widthX": 2.2,
+        "heightY": 0.42,
+        "depthZ": 2.2
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.roof_2",
+      "displayNameKey": "asset.core.m2.scifi.roof_2",
+      "category": "SceneStructure",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "roof",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_roof_2.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_roof_2.png",
+      "footprint": {
+        "widthX": 2.2,
+        "heightY": 1.15,
+        "depthZ": 2.2
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.ramp_1",
+      "displayNameKey": "asset.core.m2.scifi.ramp_1",
+      "category": "SceneStructure",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "ramp",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_ramp_1.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_ramp_1.png",
+      "footprint": {
+        "widthX": 1.8,
+        "heightY": 1.2,
+        "depthZ": 2.4
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.elevation_1",
+      "displayNameKey": "asset.core.m2.scifi.elevation_1",
+      "category": "SceneStructure",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "elevation",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_elevation_1.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_elevation_1.png",
+      "footprint": {
+        "widthX": 2.04,
+        "heightY": 0.7,
+        "depthZ": 2.04
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.elevation_2",
+      "displayNameKey": "asset.core.m2.scifi.elevation_2",
+      "category": "SceneStructure",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "elevation",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_elevation_2.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_elevation_2.png",
+      "footprint": {
+        "widthX": 2.04,
+        "heightY": 1.3,
+        "depthZ": 2.04
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.furniture_1",
+      "displayNameKey": "asset.core.m2.scifi.furniture_1",
+      "category": "SceneProp",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "furniture",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_furniture_1.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_furniture_1.png",
+      "footprint": {
+        "widthX": 1.6,
+        "heightY": 0.83,
+        "depthZ": 0.9
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.furniture_2",
+      "displayNameKey": "asset.core.m2.scifi.furniture_2",
+      "category": "SceneProp",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "furniture",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_furniture_2.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_furniture_2.png",
+      "footprint": {
+        "widthX": 0.5,
+        "heightY": 1.02,
+        "depthZ": 0.5
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.furniture_3",
+      "displayNameKey": "asset.core.m2.scifi.furniture_3",
+      "category": "SceneProp",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "furniture",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_furniture_3.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_furniture_3.png",
+      "footprint": {
+        "widthX": 1.2,
+        "heightY": 2.0,
+        "depthZ": 0.455
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.furniture_4",
+      "displayNameKey": "asset.core.m2.scifi.furniture_4",
+      "category": "SceneProp",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "furniture",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_furniture_4.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_furniture_4.png",
+      "footprint": {
+        "widthX": 1.0,
+        "heightY": 0.8,
+        "depthZ": 1.9
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.furniture_5",
+      "displayNameKey": "asset.core.m2.scifi.furniture_5",
+      "category": "SceneProp",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "furniture",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_furniture_5.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_furniture_5.png",
+      "footprint": {
+        "widthX": 1.92,
+        "heightY": 1.61,
+        "depthZ": 0.85
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.outdoor_1",
+      "displayNameKey": "asset.core.m2.scifi.outdoor_1",
+      "category": "SceneProp",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "outdoor",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_outdoor_1.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_outdoor_1.png",
+      "footprint": {
+        "widthX": 1.852,
+        "heightY": 3.325,
+        "depthZ": 1.806
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.outdoor_2",
+      "displayNameKey": "asset.core.m2.scifi.outdoor_2",
+      "category": "SceneProp",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "outdoor",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_outdoor_2.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_outdoor_2.png",
+      "footprint": {
+        "widthX": 1.9,
+        "heightY": 1.1,
+        "depthZ": 0.14
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.outdoor_3",
+      "displayNameKey": "asset.core.m2.scifi.outdoor_3",
+      "category": "SceneProp",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "outdoor",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_outdoor_3.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_outdoor_3.png",
+      "footprint": {
+        "widthX": 1.126,
+        "heightY": 0.78,
+        "depthZ": 1.3
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.light_fixture_1",
+      "displayNameKey": "asset.core.m2.scifi.light_fixture_1",
+      "category": "SceneProp",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "light_fixture",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_light_fixture_1.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_light_fixture_1.png",
+      "footprint": {
+        "widthX": 0.56,
+        "heightY": 2.82,
+        "depthZ": 0.56
+      },
+      "interactivity": "LightSource",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py",
+      "defaultLight": {
+        "kind": "Point",
+        "colorHex": "#78ECFF",
+        "intensity": 2.2,
+        "rangeMeters": 10.0,
+        "spotAngleDeg": 50.0,
+        "castShadow": false,
+        "isDefaultOn": true,
+        "offsetY": 2.48
+      }
+    },
+    {
+      "id": "core.m2.scifi.light_fixture_2",
+      "displayNameKey": "asset.core.m2.scifi.light_fixture_2",
+      "category": "SceneProp",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "light_fixture",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_light_fixture_2.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_light_fixture_2.png",
+      "footprint": {
+        "widthX": 0.26,
+        "heightY": 0.45,
+        "depthZ": 0.34
+      },
+      "interactivity": "LightSource",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py",
+      "defaultLight": {
+        "kind": "Spot",
+        "colorHex": "#78ECFF",
+        "intensity": 2.2,
+        "rangeMeters": 10.0,
+        "spotAngleDeg": 50.0,
+        "castShadow": false,
+        "isDefaultOn": true,
+        "offsetY": 1.68
+      }
+    },
+    {
+      "id": "core.m2.scifi.light_fixture_3",
+      "displayNameKey": "asset.core.m2.scifi.light_fixture_3",
+      "category": "SceneProp",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "light_fixture",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_light_fixture_3.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_light_fixture_3.png",
+      "footprint": {
+        "widthX": 0.589,
+        "heightY": 1.09,
+        "depthZ": 0.68
+      },
+      "interactivity": "LightSource",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py",
+      "defaultLight": {
+        "kind": "Point",
+        "colorHex": "#78ECFF",
+        "intensity": 2.2,
+        "rangeMeters": 10.0,
+        "spotAngleDeg": 50.0,
+        "castShadow": false,
+        "isDefaultOn": true,
+        "offsetY": 0.96
+      }
+    },
+    {
+      "id": "core.m2.scifi.prop_1",
+      "displayNameKey": "asset.core.m2.scifi.prop_1",
+      "category": "SceneProp",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "prop",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_prop_1.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_prop_1.png",
+      "footprint": {
+        "widthX": 0.89,
+        "heightY": 0.85,
+        "depthZ": 0.89
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.prop_2",
+      "displayNameKey": "asset.core.m2.scifi.prop_2",
+      "category": "SceneProp",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "prop",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_prop_2.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_prop_2.png",
+      "footprint": {
+        "widthX": 0.68,
+        "heightY": 0.96,
+        "depthZ": 0.68
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.scifi.prop_3",
+      "displayNameKey": "asset.core.m2.scifi.prop_3",
+      "category": "SceneProp",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "prop",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/scifi_prop_3.glb",
+      "thumbnailRelativePath": "thumbnails/scifi_prop_3.png",
+      "footprint": {
+        "widthX": 0.72,
+        "heightY": 0.53,
+        "depthZ": 0.46
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.creature.zombie",
+      "displayNameKey": "asset.core.m2.creature.zombie",
+      "category": "Creature",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "creature",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/creature_urban_zombie.glb",
+      "thumbnailRelativePath": "thumbnails/creature_urban_zombie.png",
+      "footprint": {
+        "widthX": 0.84,
+        "heightY": 1.74,
+        "depthZ": 0.453
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.creature.shadow_hound",
+      "displayNameKey": "asset.core.m2.creature.shadow_hound",
+      "category": "Creature",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "creature",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/creature_urban_shadow_hound.glb",
+      "thumbnailRelativePath": "thumbnails/creature_urban_shadow_hound.png",
+      "footprint": {
+        "widthX": 0.44,
+        "heightY": 0.95,
+        "depthZ": 1.61
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.creature.eldritch_stalker",
+      "displayNameKey": "asset.core.m2.creature.eldritch_stalker",
+      "category": "Creature",
+      "settingTags": [
+        "urban",
+        "horror",
+        "paranormal"
+      ],
+      "slot": "creature",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/creature_urban_eldritch_stalker.glb",
+      "thumbnailRelativePath": "thumbnails/creature_urban_eldritch_stalker.png",
+      "footprint": {
+        "widthX": 0.84,
+        "heightY": 1.74,
+        "depthZ": 0.453
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.creature.goblin",
+      "displayNameKey": "asset.core.m2.creature.goblin",
+      "category": "Creature",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "creature",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/creature_medieval_goblin.glb",
+      "thumbnailRelativePath": "thumbnails/creature_medieval_goblin.png",
+      "footprint": {
+        "widthX": 0.84,
+        "heightY": 1.253,
+        "depthZ": 0.416
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.creature.dire_wolf",
+      "displayNameKey": "asset.core.m2.creature.dire_wolf",
+      "category": "Creature",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "creature",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/creature_medieval_dire_wolf.glb",
+      "thumbnailRelativePath": "thumbnails/creature_medieval_dire_wolf.png",
+      "footprint": {
+        "widthX": 0.44,
+        "heightY": 0.95,
+        "depthZ": 1.61
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.creature.stone_golem",
+      "displayNameKey": "asset.core.m2.creature.stone_golem",
+      "category": "Creature",
+      "settingTags": [
+        "medieval",
+        "fantasy"
+      ],
+      "slot": "creature",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/creature_medieval_stone_golem.glb",
+      "thumbnailRelativePath": "thumbnails/creature_medieval_stone_golem.png",
+      "footprint": {
+        "widthX": 1.68,
+        "heightY": 2.31,
+        "depthZ": 0.66
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.creature.security_drone",
+      "displayNameKey": "asset.core.m2.creature.security_drone",
+      "category": "Creature",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "creature",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/creature_scifi_security_drone.glb",
+      "thumbnailRelativePath": "thumbnails/creature_scifi_security_drone.png",
+      "footprint": {
+        "widthX": 0.96,
+        "heightY": 0.93,
+        "depthZ": 0.79
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    },
+    {
+      "id": "core.m2.creature.combat_mech",
+      "displayNameKey": "asset.core.m2.creature.combat_mech",
+      "category": "Creature",
+      "settingTags": [
+        "sci_fi",
+        "cyberpunk"
+      ],
+      "slot": "creature",
+      "compatibleSilhouettes": [],
+      "modelRelativePath": "models/creature_scifi_combat_mech.glb",
+      "thumbnailRelativePath": "thumbnails/creature_scifi_combat_mech.png",
+      "footprint": {
+        "widthX": 1.68,
+        "heightY": 2.31,
+        "depthZ": 0.66
+      },
+      "interactivity": "None",
+      "license": "CC0-1.0",
+      "author": "RPG Forge Team - tools/blender/generate_m2_scene_assets.py"
+    }
+  ]
+}

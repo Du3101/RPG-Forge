@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using RpgForge.Domain.Common;
 
@@ -9,6 +10,7 @@ public sealed record HexColor
 
     public string Value { get; }
 
+    [JsonConstructor]
     private HexColor(string value)
     {
         Value = value;

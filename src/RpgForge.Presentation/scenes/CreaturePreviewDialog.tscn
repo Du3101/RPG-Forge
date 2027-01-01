@@ -1,0 +1,168 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/Gallery/CreaturePreviewDialogController.cs" id="1_cpd"]
+[ext_resource type="Script" path="res://scripts/Viewport/OrbitCameraController.cs" id="2_orb"]
+[ext_resource type="Shader" path="res://shaders/psx_post.gdshader" id="3_post"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_preview_post"]
+shader = ExtResource("3_post")
+shader_parameter/dither_strength = 0.0
+shader_parameter/color_levels = 0.0
+shader_parameter/pixel_scale = 1.0
+
+[node name="CreaturePreviewDialog" type="Window"]
+title = ""
+initial_position = 2
+size = Vector2i(860, 560)
+visible = false
+exclusive = true
+script = ExtResource("1_cpd")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.09, 0.12, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="RootHBox" type="HBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ViewportHost" type="Control" parent="Margin/RootHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PreviewViewportContainer" type="SubViewportContainer" parent="Margin/RootHBox/ViewportHost"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="PreviewSubViewport" type="SubViewport" parent="Margin/RootHBox/ViewportHost/PreviewViewportContainer"]
+unique_name_in_owner = true
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(540, 520)
+render_target_update_mode = 4
+
+[node name="PreviewRoot" type="Node3D" parent="Margin/RootHBox/ViewportHost/PreviewViewportContainer/PreviewSubViewport"]
+
+[node name="PreviewStage" type="Node3D" parent="Margin/RootHBox/ViewportHost/PreviewViewportContainer/PreviewSubViewport/PreviewRoot"]
+unique_name_in_owner = true
+
+[node name="ModelAnchor" type="Node3D" parent="Margin/RootHBox/ViewportHost/PreviewViewportContainer/PreviewSubViewport/PreviewRoot/PreviewStage"]
+unique_name_in_owner = true
+
+[node name="PreviewOrbitCamera" type="Node3D" parent="Margin/RootHBox/ViewportHost/PreviewViewportContainer/PreviewSubViewport/PreviewRoot"]
+unique_name_in_owner = true
+script = ExtResource("2_orb")
+
+[node name="Camera3D" type="Camera3D" parent="Margin/RootHBox/ViewportHost/PreviewViewportContainer/PreviewSubViewport/PreviewRoot/PreviewOrbitCamera"]
+current = true
+
+[node name="PostOverlay" type="ColorRect" parent="Margin/RootHBox/ViewportHost"]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_preview_post")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="InfoPanel" type="PanelContainer" parent="Margin/RootHBox"]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+
+[node name="InfoVBox" type="VBoxContainer" parent="Margin/RootHBox/InfoPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CreatureSelectLabel" type="Label" parent="Margin/RootHBox/InfoPanel/InfoVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CreatureSelectOption" type="OptionButton" parent="Margin/RootHBox/InfoPanel/InfoVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="Margin/RootHBox/InfoPanel/InfoVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="InspectionOnlyLabel" type="Label" parent="Margin/RootHBox/InfoPanel/InfoVBox"]
+unique_name_in_owner = true
+modulate = Color(0.66, 0.78, 0.94, 1)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="TagsLabel" type="Label" parent="Margin/RootHBox/InfoPanel/InfoVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="DimensionsLabel" type="Label" parent="Margin/RootHBox/InfoPanel/InfoVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="LicenseLabel" type="Label" parent="Margin/RootHBox/InfoPanel/InfoVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="AuthorLabel" type="Label" parent="Margin/RootHBox/InfoPanel/InfoVBox"]
+unique_name_in_owner = true
+modulate = Color(0.68, 0.72, 0.80, 1)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="ProfileLabel" type="Label" parent="Margin/RootHBox/InfoPanel/InfoVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ProfileOption" type="OptionButton" parent="Margin/RootHBox/InfoPanel/InfoVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ScaleRefHintLabel" type="Label" parent="Margin/RootHBox/InfoPanel/InfoVBox"]
+unique_name_in_owner = true
+modulate = Color(0.68, 0.78, 0.70, 1)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Spacer" type="Control" parent="Margin/RootHBox/InfoPanel/InfoVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ResetViewButton" type="Button" parent="Margin/RootHBox/InfoPanel/InfoVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CloseButton" type="Button" parent="Margin/RootHBox/InfoPanel/InfoVBox"]
+unique_name_in_owner = true
+layout_mode = 2

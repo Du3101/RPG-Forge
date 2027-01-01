@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rpgforge.local/schemas/project-document.v1.schema.json",
+  "title": "RPG Forge Project Document (v1)",
+  "description": "Esquema oficial para project.json e recent-projects.json no Marco M0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "createdAtUtc",
+    "updatedAtUtc",
+    "visualProfile",
+    "proofCharacter"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1,
+      "description": "Versão do schema do arquivo de projeto."
+    },
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Identificador estável do projeto (Guid)."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[^<>:\"/\\\\|?*\\x00-\\x1F]+$",
+      "description": "Nome legível do projeto (validado adicionalmente contra espaços vazios e nomes reservados no Domain)."
+    },
+    "createdAtUtc": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data/hora de criação em UTC (ISO-8601)."
+    },
+    "updatedAtUtc": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data/hora do último salvamento em UTC (ISO-8601)."
+    },
+    "visualProfile": {
+      "$ref": "#/$defs/visualProfile"
+    },
+    "proofCharacter": {
+      "$ref": "#/$defs/modularCharacterConfig"
+    }
+  },
+  "$defs": {
+    "visualProfile": {
+      "type": "string",
+      "enum": ["Clean", "PsxSoft", "PsxClassic"],
+      "description": "Perfil visual ativo no viewport 3D."
+    },
+    "modularCharacterConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "characterId",
+        "silhouetteId",
+        "upperPartId",
+        "lowerPartId",
+        "activeAccessoryIds"
+      ],
+      "properties": {
+        "characterId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "silhouetteId": {
+          "type": "string",
+          "enum": ["body_a", "body_b"]
+        },
+        "upperPartId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100
+        },
+        "lowerPartId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100
+        },
+        "activeAccessoryIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 100
+          }
+        }
+      }
+    },
+    "recentProjectsDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "entries"],
+      "properties": {
+        "schemaVersion": {
+          "type": "integer",
+          "const": 1
+        },
+        "entries": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["projectId", "name", "directoryPath", "lastOpenedAtUtc"],
+            "properties": {
+              "projectId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "directoryPath": {
+                "type": "string",
+                "minLength": 1
+              },
+              "lastOpenedAtUtc": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

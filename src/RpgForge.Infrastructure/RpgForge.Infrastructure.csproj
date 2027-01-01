@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>RpgForge.Infrastructure</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RpgForge.Domain\RpgForge.Domain.csproj" />
+    <ProjectReference Include="..\RpgForge.Application\RpgForge.Application.csproj" />
+  </ItemGroup>
+</Project>

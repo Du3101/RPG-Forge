@@ -1,0 +1,102 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/Viewport/OrbitCameraController.cs" id="1_cam"]
+[ext_resource type="Script" path="res://scripts/Characters/ModularCharacterView.cs" id="2_char"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dusk"]
+sky_top_color = Color(0.16, 0.14, 0.25, 1)
+sky_horizon_color = Color(0.55, 0.34, 0.31, 1)
+ground_bottom_color = Color(0.08, 0.09, 0.12, 1)
+ground_horizon_color = Color(0.24, 0.18, 0.22, 1)
+
+[sub_resource type="Sky" id="Sky_dusk"]
+sky_material = SubResource("ProceduralSkyMaterial_dusk")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_dusk")
+ambient_light_source = 3
+ambient_light_color = Color(0.32, 0.38, 0.48, 1)
+ambient_light_energy = 0.72
+fog_enabled = true
+fog_light_color = Color(0.26, 0.24, 0.34, 1)
+fog_density = 0.028
+fog_sky_affect = 0.35
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_floor"]
+top_radius = 6.5
+bottom_radius = 6.5
+height = 0.1
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.23, 0.24, 0.28, 1)
+roughness = 0.92
+metallic_specular = 0.1
+
+[sub_resource type="BoxMesh" id="BoxMesh_pillar"]
+size = Vector3(0.45, 2.6, 0.45)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pillar"]
+albedo_color = Color(0.20, 0.22, 0.27, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pedestal"]
+top_radius = 0.72
+bottom_radius = 0.8
+height = 0.04
+radial_segments = 12
+
+[node name="Viewport3DScene" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.82, -0.39, 0.41, 0, 0.72, 0.69, -0.57, -0.56, 0.59, 4, 6, 4)
+light_color = Color(1, 0.84, 0.68, 1)
+light_energy = 1.45
+shadow_enabled = true
+
+[node name="WarmRimLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 1.5, -1.9)
+light_color = Color(1, 0.54, 0.26, 1)
+light_energy = 2.8
+omni_range = 8.0
+
+[node name="CoolFillLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 1.8, 1.8)
+light_color = Color(0.32, 0.72, 0.86, 1)
+light_energy = 2.2
+omni_range = 8.5
+
+[node name="StageFloor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+mesh = SubResource("CylinderMesh_floor")
+surface_material_override/0 = SubResource("StandardMaterial3D_floor")
+
+[node name="StagePedestal" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+mesh = SubResource("CylinderMesh_pedestal")
+surface_material_override/0 = SubResource("StandardMaterial3D_pillar")
+
+[node name="BackdropPillarLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 1.3, -2.8)
+mesh = SubResource("BoxMesh_pillar")
+surface_material_override/0 = SubResource("StandardMaterial3D_pillar")
+
+[node name="BackdropPillarRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 1.3, -3.1)
+mesh = SubResource("BoxMesh_pillar")
+surface_material_override/0 = SubResource("StandardMaterial3D_pillar")
+
+[node name="ModularCharacterView" type="Node3D" parent="."]
+script = ExtResource("2_char")
+
+[node name="OrbitCameraController" type="Node3D" parent="."]
+script = ExtResource("1_cam")
+
+[node name="Camera3D" type="Camera3D" parent="OrbitCameraController"]
+fov = 48.0
+near = 0.05
+far = 100.0

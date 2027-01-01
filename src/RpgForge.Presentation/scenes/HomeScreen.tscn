@@ -1,0 +1,209 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/Home/HomeScreenController.cs" id="1_home"]
+
+[node name="HomeScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_home")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.07, 0.08, 0.1, 1)
+
+[node name="OuterMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 28
+
+[node name="RootVBox" type="VBoxContainer" parent="OuterMargin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="HeaderRow" type="HBoxContainer" parent="OuterMargin/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleBox" type="VBoxContainer" parent="OuterMargin/RootVBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AppTitleLabel" type="Label" parent="OuterMargin/RootVBox/HeaderRow/TitleBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+
+[node name="SubtitleLabel" type="Label" parent="OuterMargin/RootVBox/HeaderRow/TitleBox"]
+unique_name_in_owner = true
+modulate = Color(0.68, 0.72, 0.8, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+
+[node name="OfflineBadgeLabel" type="Label" parent="OuterMargin/RootVBox/HeaderRow"]
+unique_name_in_owner = true
+modulate = Color(0.55, 0.88, 0.68, 1)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 13
+
+[node name="FeedbackBanner" type="PanelContainer" parent="OuterMargin/RootVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="FeedbackLabel" type="Label" parent="OuterMargin/RootVBox/FeedbackBanner"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="ContentSplit" type="HBoxContainer" parent="OuterMargin/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="CreatePanel" type="PanelContainer" parent="OuterMargin/RootVBox/ContentSplit"]
+custom_minimum_size = Vector2(410, 0)
+layout_mode = 2
+
+[node name="CreateScroll" type="ScrollContainer" parent="OuterMargin/RootVBox/ContentSplit/CreatePanel"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="CreateVBox" type="VBoxContainer" parent="OuterMargin/RootVBox/ContentSplit/CreatePanel/CreateScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="WelcomeLabel" type="Label" parent="OuterMargin/RootVBox/ContentSplit/CreatePanel/CreateScroll/CreateVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+
+[node name="CreateSectionLabel" type="Label" parent="OuterMargin/RootVBox/ContentSplit/CreatePanel/CreateScroll/CreateVBox"]
+unique_name_in_owner = true
+modulate = Color(0.7, 0.78, 0.92, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+
+[node name="ProjectNameLabel" type="Label" parent="OuterMargin/RootVBox/ContentSplit/CreatePanel/CreateScroll/CreateVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ProjectNameEdit" type="LineEdit" parent="OuterMargin/RootVBox/ContentSplit/CreatePanel/CreateScroll/CreateVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+max_length = 80
+
+[node name="ParentFolderLabel" type="Label" parent="OuterMargin/RootVBox/ContentSplit/CreatePanel/CreateScroll/CreateVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="FolderRow" type="HBoxContainer" parent="OuterMargin/RootVBox/ContentSplit/CreatePanel/CreateScroll/CreateVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ParentFolderEdit" type="LineEdit" parent="OuterMargin/RootVBox/ContentSplit/CreatePanel/CreateScroll/CreateVBox/FolderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BrowseFolderButton" type="Button" parent="OuterMargin/RootVBox/ContentSplit/CreatePanel/CreateScroll/CreateVBox/FolderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="FinalPathPreviewLabel" type="Label" parent="OuterMargin/RootVBox/ContentSplit/CreatePanel/CreateScroll/CreateVBox"]
+unique_name_in_owner = true
+modulate = Color(0.68, 0.74, 0.84, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="CreateProjectButton" type="Button" parent="OuterMargin/RootVBox/ContentSplit/CreatePanel/CreateScroll/CreateVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="OpenProjectButton" type="Button" parent="OuterMargin/RootVBox/ContentSplit/CreatePanel/CreateScroll/CreateVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BusyLabel" type="Label" parent="OuterMargin/RootVBox/ContentSplit/CreatePanel/CreateScroll/CreateVBox"]
+unique_name_in_owner = true
+visible = false
+modulate = Color(0.62, 0.82, 1, 1)
+layout_mode = 2
+
+[node name="RecentsPanel" type="PanelContainer" parent="OuterMargin/RootVBox/ContentSplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RecentsVBox" type="VBoxContainer" parent="OuterMargin/RootVBox/ContentSplit/RecentsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="RecentTitleLabel" type="Label" parent="OuterMargin/RootVBox/ContentSplit/RecentsPanel/RecentsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+
+[node name="RecentRemoveHintLabel" type="Label" parent="OuterMargin/RootVBox/ContentSplit/RecentsPanel/RecentsVBox"]
+unique_name_in_owner = true
+modulate = Color(0.62, 0.66, 0.74, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="RecentEmptyLabel" type="Label" parent="OuterMargin/RootVBox/ContentSplit/RecentsPanel/RecentsVBox"]
+unique_name_in_owner = true
+visible = false
+modulate = Color(0.66, 0.7, 0.78, 1)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="RecentsScroll" type="ScrollContainer" parent="OuterMargin/RootVBox/ContentSplit/RecentsPanel/RecentsVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="RecentListContainer" type="VBoxContainer" parent="OuterMargin/RootVBox/ContentSplit/RecentsPanel/RecentsVBox/RecentsScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="CreateFolderDialog" type="FileDialog" parent="."]
+unique_name_in_owner = true
+file_mode = 2
+access = 2
+use_native_dialog = true
+size = Vector2i(760, 480)
+
+[node name="OpenFolderDialog" type="FileDialog" parent="."]
+unique_name_in_owner = true
+file_mode = 2
+access = 2
+use_native_dialog = true
+size = Vector2i(760, 480)
+
+[node name="RemoveRecentDialog" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+size = Vector2i(460, 160)
+
+[node name="BrokenRecentDialog" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+size = Vector2i(500, 190)

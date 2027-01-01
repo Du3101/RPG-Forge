@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "packId": "core-m0",
+  "packVersion": "1.0.0",
+  "displayNameKey": "asset.pack.core_m0",
+  "license": "Proprietary-Original",
+  "rigContractVersion": "1.0.0",
+  "assets": [
+    {
+      "id": "core.m0.silhouette.body_a",
+      "displayNameKey": "asset.silhouette.body_a",
+      "category": "CharacterSilhouette",
+      "settingTags": ["contemporary", "horror", "paranormal", "tactical"],
+      "compatibleSilhouettes": ["body_a"],
+      "modelRelativePath": "models/body_a_base.glb",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m0.silhouette.body_b",
+      "displayNameKey": "asset.silhouette.body_b",
+      "category": "CharacterSilhouette",
+      "settingTags": ["contemporary", "horror", "paranormal", "tactical"],
+      "compatibleSilhouettes": ["body_b"],
+      "modelRelativePath": "models/body_b_base.glb",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m0.upper.jacket",
+      "displayNameKey": "asset.upper.jacket",
+      "category": "CharacterSegment",
+      "settingTags": ["contemporary", "horror", "paranormal"],
+      "slot": "upper",
+      "compatibleSilhouettes": ["body_a", "body_b"],
+      "modelPathsBySilhouette": {
+        "body_a": "models/upper_jacket_body_a.glb",
+        "body_b": "models/upper_jacket_body_b.glb"
+      },
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py",
+      "sourceNotes": "Inspirada na silhueta de jaqueta e camisa de Ref1.webp"
+    },
+    {
+      "id": "core.m0.upper.tactical",
+      "displayNameKey": "asset.upper.tactical",
+      "category": "CharacterSegment",
+      "settingTags": ["tactical", "paranormal", "sci_fi", "cyberpunk"],
+      "slot": "upper",
+      "compatibleSilhouettes": ["body_a", "body_b"],
+      "modelPathsBySilhouette": {
+        "body_a": "models/upper_tactical_body_a.glb",
+        "body_b": "models/upper_tactical_body_b.glb"
+      },
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py",
+      "sourceNotes": "Inspirada na silhueta tática de Ref2.webp"
+    },
+    {
+      "id": "core.m0.lower.jeans",
+      "displayNameKey": "asset.lower.jeans",
+      "category": "CharacterSegment",
+      "settingTags": ["contemporary", "horror", "paranormal"],
+      "slot": "lower",
+      "compatibleSilhouettes": ["body_a", "body_b"],
+      "modelPathsBySilhouette": {
+        "body_a": "models/lower_jeans_body_a.glb",
+        "body_b": "models/lower_jeans_body_b.glb"
+      },
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m0.lower.tactical",
+      "displayNameKey": "asset.lower.tactical",
+      "category": "CharacterSegment",
+      "settingTags": ["tactical", "paranormal", "sci_fi", "cyberpunk"],
+      "slot": "lower",
+      "compatibleSilhouettes": ["body_a", "body_b"],
+      "modelPathsBySilhouette": {
+        "body_a": "models/lower_tactical_body_a.glb",
+        "body_b": "models/lower_tactical_body_b.glb"
+      },
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m0.acc.cap",
+      "displayNameKey": "asset.acc.cap",
+      "category": "CharacterAccessory",
+      "settingTags": ["contemporary", "horror", "tactical"],
+      "slot": "head",
+      "attachBone": "Head",
+      "compatibleSilhouettes": ["body_a", "body_b"],
+      "modelRelativePath": "models/acc_cap.glb",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    },
+    {
+      "id": "core.m0.acc.backpack",
+      "displayNameKey": "asset.acc.backpack",
+      "category": "CharacterAccessory",
+      "settingTags": ["contemporary", "horror", "paranormal", "tactical", "sci_fi"],
+      "slot": "back",
+      "attachBone": "Chest",
+      "compatibleSilhouettes": ["body_a", "body_b"],
+      "modelRelativePath": "models/acc_backpack.glb",
+      "license": "Proprietary-Original",
+      "author": "RPG Forge Team - tools/blender/generate_m0_rig_assets.py"
+    }
+  ]
+}

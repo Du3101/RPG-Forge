@@ -445,9 +445,182 @@ Responsável pela interface da aplicação e integração com a engine:
 
 ### 9.6. Organização conceitual
 
-```text
-VTT Application
-├── Presentation   (Engine / 3D Interface)
-├── Application    (Use Cases)
-├── Domain         (Entities and Business Rules)
-└── Infrastructure (Persistence, Asset Management, Import/Export)
+    VTT Application
+    ├── Presentation   (Engine / 3D Interface)
+    ├── Application    (Use Cases)
+    ├── Domain         (Entities and Business Rules)
+    └── Infrastructure (Persistence, Asset Management, Import/Export)
+
+Essa é uma proposta de separação de responsabilidades, e não uma obrigação de criar camadas excessivamente complexas. A organização final dos projetos, assemblies e namespaces deverá ser decidida no planejamento técnico.
+
+---
+
+## 10. Arquitetura de assets tridimensionais
+
+O gerenciamento de modelos será uma parte importante do projeto. A aplicação dependerá de uma biblioteca organizada de personagens, peças modulares e objetos de cenário.
+
+Deverá existir um padrão para:
+
+- Escala dos modelos.
+- Posicionamento e pontos de origem.
+- Materiais e texturas.
+- Slots de equipamentos.
+- Componentes de personagens.
+- Compatibilidade entre peças.
+- Esqueletos e animações, quando utilizados.
+- Identificação e metadados dos assets.
+
+A arquitetura deverá distinguir a definição de um asset de sua representação visual dentro da engine. Por exemplo, uma definição de personagem poderá referenciar um conjunto de componentes, enquanto a camada gráfica será responsável por instanciar esses componentes no modelo tridimensional.
+
+Formatos de arquivo, ferramentas de produção e fluxo de importação deverão ser definidos no planejamento técnico.
+
+---
+
+## 11. Preparação para multiplayer futuro
+
+O multiplayer não fará parte do primeiro produto funcional. Entretanto, a arquitetura deverá evitar que a lógica da sessão fique diretamente acoplada aos controles locais.
+
+As operações importantes deverão poder ser representadas como ações da aplicação, por exemplo:
+
+- Adicionar personagem à sessão.
+- Mover miniatura.
+- Alterar posição de objeto.
+- Realizar rolagem.
+- Alterar visibilidade de elementos.
+
+Em uma versão futura, essas operações poderão ser transmitidas entre um mestre e os jogadores conectados. O sistema de comunicação, hospedagem, sincronização, autenticação e permissões não será projetado definitivamente neste documento. A intenção é preservar a possibilidade de expansão, não implementar infraestrutura de rede antecipadamente.
+
+---
+
+## 12. Evolução prevista do produto
+
+A ordem abaixo representa uma proposta de desenvolvimento, sujeita ao refinamento do Grill-Me:
+
+| Etapa | Objetivo |
+| :--- | :--- |
+| Release 0 | Fundação técnica e protótipo visual |
+| Release 1 | Character Creator |
+| Release 2 | Scene Builder |
+| Release 3 | Session Mode e miniaturas |
+| Release 4 | Sistema de dados e ferramentas adicionais |
+| Release 5 | Aprimoramentos gráficos e funcionais |
+| Release 6 | Multiplayer e recursos online |
+
+Cada release deverá produzir uma entrega funcional, testável e demonstrável.
+
+---
+
+## 13. Questões deliberadamente abertas
+
+As questões abaixo não deverão ser respondidas por suposição. Elas deverão ser investigadas durante o Grill-Me.
+
+### Produto e experiência
+
+1. Qual será o nome oficial do produto?
+2. Qual será o público prioritário: mestres iniciantes, experientes ou ambos?
+3. A interface deverá seguir uma identidade moderna de software ou incorporar elementos visuais da estética retro?
+4. Qual será o idioma inicial da aplicação?
+5. A primeira versão será exclusiva para Windows ou deverá funcionar em outros sistemas desktop?
+
+### Criação de personagens
+
+6. Quantos modelos humanoides básicos deverão existir inicialmente?
+7. Como serão definidos os tipos corporais?
+8. O usuário poderá alterar proporções corporais e características faciais?
+9. As roupas e equipamentos serão peças independentes ou conjuntos predefinidos?
+10. Como será realizada a compatibilidade entre roupas, corpos e acessórios?
+11. Quais informações deverão aparecer na ficha do personagem?
+12. Haverá suporte a personagens não humanoides desde a primeira versão?
+
+### Cenários
+
+13. A construção será baseada em grade, posicionamento livre ou uma combinação dos dois?
+14. Como serão construídos terrenos, paredes e estruturas?
+15. Quais ferramentas serão necessárias para ambientes internos e externos?
+16. Como funcionarão os pavimentos?
+17. Como serão organizados os conjuntos de assets?
+18. Será possível importar modelos próprios?
+19. Quais formatos de arquivo serão aceitos?
+20. Qual será o tamanho inicial da biblioteca de objetos?
+
+### Mestragem
+
+21. Quais recursos são indispensáveis para conduzir uma sessão local?
+22. O sistema deverá controlar iniciativa, pontos de vida e condições?
+23. Como serão posicionadas as miniaturas?
+24. Será necessária uma grade quadrada, hexagonal ou ambas?
+25. Quais ferramentas de visibilidade e ocultação serão necessárias?
+26. Como serão organizadas campanhas, sessões, NPCs e personagens?
+
+### Sistema de dados
+
+27. Qual gramática de expressões será aceita inicialmente?
+28. Serão permitidas operações além de adição e subtração?
+29. Haverá suporte a vantagem, desvantagem, repetição e seleção de resultados?
+30. Os dados terão personalização visual individual ou por conjuntos?
+31. Como serão apresentados e armazenados os resultados?
+
+### Tecnologia e arquitetura
+
+32. Qual engine oferece o melhor equilíbrio entre C#, desenvolvimento 3D, interface e manutenção?
+33. Qual estratégia de persistência será adotada?
+34. Como serão armazenados projetos, personagens, cenas e assets?
+35. Como funcionará o versionamento dos arquivos de projeto?
+36. Qual será a estratégia de testes?
+37. Como será organizado o fluxo de criação e licenciamento de assets?
+38. Quais requisitos mínimos de hardware serão estabelecidos?
+39. Como a arquitetura será preparada para multiplayer sem antecipar complexidade desnecessária?
+
+### Expansão
+
+40. Como será realizada a instalação e distribuição da aplicação?
+41. Haverá suporte a pacotes de assets externos?
+42. Como serão disponibilizados novos conjuntos de ambientações?
+43. Quais funcionalidades deverão ser priorizadas depois do primeiro lançamento?
+
+---
+
+## 14. Orientações para a etapa Grill-Me
+
+A etapa Grill-Me deverá atuar como uma investigação dos requisitos e das decisões ainda não estabelecidas. As seguintes regras deverão ser respeitadas:
+
+1. As decisões explicitamente confirmadas neste documento deverão ser preservadas.
+2. Não transformar questões abertas em decisões definitivas sem consultar o usuário.
+3. Não ampliar o projeto para um sistema completo de regras de RPG.
+4. Não restringir o produto à fantasia medieval.
+5. Não substituir a estética PSX modernizada por realismo fotográfico.
+6. Não antecipar o desenvolvimento de multiplayer para o primeiro lançamento.
+7. Avaliar alternativas tecnológicas com vantagens, limitações e consequências.
+8. Identificar dependências entre funcionalidades.
+9. Separar requisitos essenciais, desejáveis e expansões futuras.
+10. Apontar riscos técnicos e de escopo.
+11. Evitar criar funcionalidades apenas porque são comuns em outros VTTs.
+12. Priorizar a experiência de criação de personagens, construção de cenários e utilização dos recursos na mesa virtual.
+
+Ao final do Grill-Me, deverá existir uma visão consolidada, com as principais ambiguidades resolvidas e as decisões necessárias identificadas.
+
+---
+
+## 15. Critérios gerais de sucesso
+
+O produto será considerado bem-sucedido quando conseguir entregar uma experiência integrada, na qual:
+
+- O usuário consiga criar personagens com aparência tridimensional personalizável.
+- Os personagens tenham uma identidade visual coerente com diferentes ambientações.
+- O usuário consiga construir cenários tridimensionais sem precisar utilizar uma ferramenta externa de modelagem para as tarefas básicas.
+- Os personagens possam ser utilizados diretamente nos cenários.
+- O mestre consiga conduzir uma sessão localmente dentro da própria aplicação.
+- O sistema de dados permita expressões personalizadas e apresente resultados compreensíveis.
+- Personagens e cenários possam ser salvos, carregados e reutilizados.
+- A aplicação mantenha uma identidade artística consistente.
+- A arquitetura possibilite futuras expansões sem exigir a reescrita de seus componentes fundamentais.
+
+---
+
+## Notas complementares para o Grill-Me
+
+- **Ponto crítico a investigar cedo:** dar atenção prioritária ao pipeline de criação, importação, compatibilidade e distribuição dos modelos 3D modulares (encaixe de roupas/corpos/acessórios, escalas, pivôs e materiais), pois isso impacta diretamente a arquitetura e a viabilidade do escopo.
+- **Verificação técnica obrigatória:** versões de engines, requisitos de .NET e restrições de exportação citadas em conversas anteriores devem ser confirmadas na documentação oficial atual antes de qualquer decisão técnica definitiva.
+- **Alinhamento de roadmap:** resolver a divergência entre a seção 5.2 / FR-015–FR-016 (que colocam o parser de dados no primeiro produto funcional) e a seção 12 (que empurra o sistema de dados para a Release 4).
+
+*Fim do documento — Visão do Produto v0.1. Este documento estabelece a direção inicial do produto e não substitui a Constituição, as especificações funcionais, o planejamento técnico ou as tarefas que serão produzidas posteriormente pelo Spec Kit.*

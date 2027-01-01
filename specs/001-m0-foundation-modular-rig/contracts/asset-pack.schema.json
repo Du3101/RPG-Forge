@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rpgforge.local/schemas/asset-pack.v1.schema.json",
+  "title": "RPG Forge Asset Pack Manifest (v1)",
+  "description": "Contrato aberto de manifesto pack.json para bibliotecas internas e futuras expansões offline.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "packId",
+    "packVersion",
+    "displayNameKey",
+    "license",
+    "assets"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "packId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$"
+    },
+    "packVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "displayNameKey": {
+      "type": "string",
+      "minLength": 1
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rigContractVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Versão do contrato de esqueleto modular quando o pacote inclui peças de personagem."
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/assetDefinition"
+      }
+    }
+  },
+  "$defs": {
+    "assetCategory": {
+      "type": "string",
+      "enum": [
+        "CharacterSilhouette",
+        "CharacterSegment",
+        "CharacterAccessory",
+        "SceneStructure",
+        "SceneProp",
+        "Creature"
+      ]
+    },
+    "relativeModelPath": {
+      "type": "string",
+      "pattern": "^(?!/)(?!\\\\)(?![A-Za-z]:)(?!.*\\.\\.)[A-Za-z0-9_./-]+\\.(glb|gltf)$"
+    },
+    "assetDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "displayNameKey",
+        "category",
+        "settingTags",
+        "license",
+        "author"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{2,99}$"
+        },
+        "displayNameKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "$ref": "#/$defs/assetCategory"
+        },
+        "settingTags": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$"
+          }
+        },
+        "slot": {
+          "type": "string",
+          "enum": ["upper", "lower", "head", "back", "right_hand"]
+        },
+        "compatibleSilhouettes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["body_a", "body_b"]
+          }
+        },
+        "attachBone": {
+          "type": "string",
+          "enum": ["Head", "Chest", "Hand.R"]
+        },
+        "modelRelativePath": {
+          "$ref": "#/$defs/relativeModelPath"
+        },
+        "modelPathsBySilhouette": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "body_a": { "$ref": "#/$defs/relativeModelPath" },
+            "body_b": { "$ref": "#/$defs/relativeModelPath" }
+          }
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceNotes": {
+          "type": "string"
+        }
+      },
+      "anyOf": [
+        { "required": ["modelRelativePath"] },
+        { "required": ["modelPathsBySilhouette"] }
+      ]
+    }
+  }
+}

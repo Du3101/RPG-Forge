@@ -1,0 +1,12 @@
+<Project Sdk="Godot.NET.Sdk/4.8.0">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <RootNamespace>RpgForge.Presentation</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RpgForge.Domain\RpgForge.Domain.csproj" />
+    <ProjectReference Include="..\RpgForge.Application\RpgForge.Application.csproj" />
+    <ProjectReference Include="..\RpgForge.Infrastructure\RpgForge.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>
